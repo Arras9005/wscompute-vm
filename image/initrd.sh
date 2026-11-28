@@ -15,8 +15,11 @@ cp "$bb" "$ird/bin/busybox"
 # 必须是静态的：initrd 里没有别的库
 info=$(LC_ALL=C file -b "$ird/bin/busybox")
 case $info in *'statically linked'*|*'static-pie linked'*) ;; *) echo "busybox 不是静态的：$info" >&2; exit 1 ;; esac
-for a in sh mount umount mkdir cat echo ls sleep switch_root insmod blkid poweroff dd tr wc head od \
+# 每个都要真在这个 busybox 里（Debian 的 busybox 没有 blkid：第四轮 CI 开机时才发现）
+applets=$("$ird/bin/busybox" --list)
+for a in sh mount umount mkdir cat echo ls sleep switch_root insmod poweroff dd tr wc head od \
          chroot chown cp grep hostname ip sync rm test true; do
+    grep -qx "$a" <<< "$applets" || { echo "busybox 里没有 $a" >&2; exit 1; }
     ln -s busybox "$ird/bin/$a"
 done
 

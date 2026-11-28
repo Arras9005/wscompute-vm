@@ -43,7 +43,9 @@ mount -t squashfs -o ro "$sysdev" /mnt/sys || die "挂系统盘失败"
 mount --bind /dev /mnt/sys/dev && mount --bind /proc /mnt/sys/proc || die "准备工具失败"
 
 work_state=clean
-if blkid "$workdev" | grep -q 'TYPE="ext4"'; then
+# 认盘用系统盘里 util-linux 的 blkid（busybox 里没有 blkid）；-p 直接读盘上的标记，不用缓存
+fstype=$(chroot /mnt/sys /sbin/blkid -p -o value -s TYPE "$workdev" 2>/dev/null)
+if [ "$fstype" = ext4 ]; then
     chroot /mnt/sys /sbin/e2fsck -p "$workdev" > /dev/console 2>&1
     rc=$?
     if [ $rc -ge 4 ]; then work_state=broken; elif [ $rc -ge 1 ]; then work_state=fixed; fi

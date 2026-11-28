@@ -6,14 +6,15 @@
 mode=${1:-normal}
 say() { echo "SMOKE $1=$2"; }
 say mode "$mode"
-say hostname "$(hostname)"
+say hostname "$(uname -n)"
 say ifaces "$(ls /sys/class/net | paste -sd, -)"
 say machine_id "$(cat /etc/machine-id)"
 say dmi_vendor "$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null)"
 say dmi_product "$(cat /sys/class/dmi/id/product_name 2>/dev/null)"
 say dmi_serial "$(cat /sys/class/dmi/id/product_serial 2>/dev/null)"
 say dmi_uuid "$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)"
-say disk_serials "$(cat /sys/block/vd*/serial 2>/dev/null | paste -sd, -)"
+# serial 文件末尾没有换行，逐个补上再连起来
+say disk_serials "$(for f in /sys/block/vd*/serial; do cat "$f" 2>/dev/null; echo; done | paste -sd, -)"
 say cpus "$(nproc)"
 say mem_kb "$(awk '/^MemTotal/{print $2}' /proc/meminfo)"
 say kernel "$(uname -r)"

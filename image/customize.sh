@@ -74,6 +74,9 @@ install -m 755 "$HERE/smoke-guest.sh" "$root/usr/local/lib/wscompute/smoke-guest
 echo "$SNAPSHOT" > "$root/etc/wscompute/snapshot"
 
 # 7、去掉每次构建都不一样的东西
+# mmdebstrap 把构建机的 resolv.conf 抄了进来（各台构建机的搜索域不同，也不该带进发布文件）；
+# 虚拟机没有网卡，不要 DNS 设置。99mmdebstrap 是构建时的 apt 选项（关了 Release 过期检查），运行时不要
+rm -f "$root/etc/resolv.conf" "$root/etc/apt/apt.conf.d/99mmdebstrap"
 rm -rf "$root"/tmp/* "$root"/var/tmp/* "$root"/var/cache/ldconfig/aux-cache
 find "$root/var/log" -type f -delete
 rm -f "$root"/var/lib/dpkg/*-old "$root"/var/cache/debconf/*-old "$root"/etc/*-
