@@ -1,0 +1,14 @@
+gpg: keybox '/tmp/tmp.NaGeSuPuzO/pubring.kbx' created
+gpg: /tmp/tmp.NaGeSuPuzO/trustdb.gpg: trustdb created
+gpg: key 3353C9CEF108B584: public key "Michael Roth <michael.roth@amd.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+gpg: Signature made Wed Oct 28 21:37:24 2026 UTC
+gpg:                using RSA key CEACC9E15534EBABB82D3FA03353C9CEF108B584
+gpg: Good signature from "Michael Roth <michael.roth@amd.com>" [unknown]
+gpg:                 aka "Michael Roth <mdroth@utexas.edu>" [unknown]
+gpg:                 aka "Michael Roth <flukshun@gmail.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: CEAC C9E1 5534 EBAB B82D  3FA0 3353 C9CE F108 B584
+签名核对通过（CEACC9E15534EBABB82D3FA03353C9CEF108B584），SHA-256 5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22
