@@ -77,6 +77,8 @@ echo "$SNAPSHOT" > "$root/etc/wscompute/snapshot"
 # mmdebstrap 把构建机的 resolv.conf 抄了进来（各台构建机的搜索域不同，也不该带进发布文件）；
 # 虚拟机没有网卡，不要 DNS 设置。99mmdebstrap 是构建时的 apt 选项（关了 Release 过期检查），运行时不要
 rm -f "$root/etc/resolv.conf" "$root/etc/apt/apt.conf.d/99mmdebstrap"
+# 第 1 步的 apt-cache 留下的 pkgcache.bin（44 MB，带生成时间，第六轮 CI 两次构建唯一的差别）；虚拟机里用到 apt 时会重建
+rm -f "$root"/var/cache/apt/*.bin
 rm -rf "$root"/tmp/* "$root"/var/tmp/* "$root"/var/cache/ldconfig/aux-cache
 find "$root/var/log" -type f -delete
 rm -f "$root"/var/lib/dpkg/*-old "$root"/var/cache/debconf/*-old "$root"/etc/*-
