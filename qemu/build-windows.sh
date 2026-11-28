@@ -6,8 +6,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 . "$here/config"
 src=$(realpath "$1") out=$(realpath -m "$2")
 work=$(mktemp -d)
-# roms/（固件源码）和 tests/lcitool/ 用不到，里面的符号链接在 Windows 上建不出来，不解压
-tar -C "$work" -xf "$src/qemu-$QEMU_VERSION.tar.xz" --exclude='qemu-*/roms/*' --exclude='qemu-*/tests/lcitool/*'
+# roms/（固件源码）和 tests/lcitool/libvirt-ci/ 用不到，里面的符号链接在 Windows 上建不出来，不解压。
+# tests/lcitool/ 本身要留着：顶层 Makefile 要 include 它的 Makefile.include（第二轮 CI）
+tar -C "$work" -xf "$src/qemu-$QEMU_VERSION.tar.xz" --exclude='qemu-*/roms/*' --exclude='qemu-*/tests/lcitool/libvirt-ci/*'
 cd "$work/qemu-$QEMU_VERSION"
 flags=(--target-list=x86_64-softmmu --without-default-features --enable-whpx --enable-tools --disable-docs --disable-werror)
 ./configure "${flags[@]}"

@@ -45,6 +45,7 @@ bash "$here/initrd.sh" "$work/rootfs" "$out" "$kver"
     cat "$out/kernel-package"
 } > "$out/BUILDINFO.txt"
 
-mksquashfs "$work/rootfs" "$out/system.img" -noappend -comp zstd -Xcompression-level 19 -b 1M \
+# mksquashfs 不许 SOURCE_DATE_EPOCH 和 -mkfs-time/-all-time 同时出现（第三轮 CI），这里只用参数
+env -u SOURCE_DATE_EPOCH mksquashfs "$work/rootfs" "$out/system.img" -noappend -comp zstd -Xcompression-level 19 -b 1M \
     -reproducible -mkfs-time "$SOURCE_DATE_EPOCH" -all-time "$SOURCE_DATE_EPOCH" -no-progress
 (cd "$out" && sha256sum system.img vmlinuz initrd.img > SHA256SUMS && ls -l system.img vmlinuz initrd.img)
