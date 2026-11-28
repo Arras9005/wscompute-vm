@@ -1,0 +1,90 @@
+# 第 0b 阶段三个样例项目。先联网取齐依赖，再以普通用户在无网络的 Debian 里验证发布包。
+name: vm0b
+on:
+  push:
+    branches: [main]
+    paths: ['vm0b/**', '.github/workflows/vm0b.yml', 'image/config', 'ci/publish-results.sh']
+    tags: ['vm0b-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: build offline bundle
+        shell: bash
+        run: |
+          mkdir logs
+          ver=vm0b-dev
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then ver=$GITHUB_REF_NAME; fi
+          bash vm0b/build.sh dist "$ver" 2>&1 | tee logs/build.log
+      - name: unpack and run without a network
+        shell: bash
+        run: |
+          . image/config
+          docker build -t vm0b-test - <<DOCKERFILE
+          FROM $BUILDER_IMAGE
+          RUN useradd --create-home --uid 1000 dev && apt-get update && apt-get install -y --no-install-recommends python3-venv unzip && rm -rf /var/lib/apt/lists/*
+          DOCKERFILE
+          (cd dist && sha256sum -c SHA256SUMS)
+          docker run --rm --network none --user dev -e HOME=/home/dev \
+            -v "$PWD/dist:/dist:ro" vm0b-test bash -euc '
+            cd "$HOME"
+            unzip -q /dist/*-offline.zip
+            sha256sum -c SHA256SUMS
+            tar -xzf vm0b.tar.gz
+            bash vm0b/run.sh node
+            bash vm0b/run.sh java
+            bash vm0b/run.sh python
+            ' 2>&1 | tee logs/offline.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vm0b-offline
+          path: dist
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vm0b-logs
+          path: logs
+  release:
+    if: startsWith(github.ref, 'refs/tags/vm0b-v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: vm0b-offline, path: dist }
+      - name: publish bundle and corresponding JDK source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          . vm0b/toolchains
+          cd dist
+          curl -fsSL --retry 4 -o "$jdk_source" "$jdk_release/$jdk_source"
+          echo "$jdk_source_sha256  $jdk_source" | sha256sum -c -
+          gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes "第 0b 阶段离线样例（Linux x86_64）。另附对应的 Temurin JDK 源码。"
+  results:
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: vm0b-logs, path: logs }
+      - name: publish results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "build=${{ needs.build.result }}" > logs/RESULT.txt
+          bash ci/publish-results.sh vm0b logs

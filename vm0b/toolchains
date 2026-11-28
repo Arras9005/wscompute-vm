@@ -1,0 +1,10 @@
+# SHA 值来自同版本 Node SHASUMS256.txt、Adoptium releases 和 Maven Central。
+node_url=https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz
+node_sha256=cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8
+jdk_release=https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2
+jdk_url=$jdk_release/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz
+jdk_sha256=bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e
+jdk_source=OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz
+jdk_source_sha256=427e3eaec042f61c93258b5a42c86f3ddbad45a2ba95132dd4a3e3c07414bc8c
+maven_url=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.tar.gz
+maven_sha512=831a8591fe20c8243b1dbe7d71e3244f31d1665b0804b2e825e38cbbe5ce0cafb8338851f90780735568773e0a6cd07bbec107cda0b896b008b861075358b6f6
