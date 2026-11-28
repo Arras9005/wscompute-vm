@@ -1,0 +1,7 @@
+af0a35eb18ab985196893bbc3bcc6ea7494dd6e7af94e295b78d014e17878cc4  system.img
+fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9  vmlinuz
+1eac8da3808f2b2497eaa2275f6fa0f433355973a53991ac6eeeea5a16400f7a  initrd.img
+842aec5277aa1664e59aae33aba7d787c41f75ee268dc1baa4d13afabd70dc2b  linux-v20261127.2-x86_64.zip
+total 180232
+-rw-r--r-- 1 runner runner       323 Nov 28 16:52 linux-v20261127.2-x86_64.SHA256SUMS
+-rw-r--r-- 1 runner runner 184551660 Nov 28 16:52 linux-v20261127.2-x86_64.zip
