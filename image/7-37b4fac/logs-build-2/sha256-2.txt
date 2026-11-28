@@ -1,0 +1,3 @@
+f5fa7ae587cf96c325db8ae2bb4d2a512fbd8ce8fb2eed6d78aedf5cbf75e202  system.img
+fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9  vmlinuz
+1eac8da3808f2b2497eaa2275f6fa0f433355973a53991ac6eeeea5a16400f7a  initrd.img
