@@ -1,0 +1,25 @@
+tar: qemu-11.1.3/roms/u-boot-sam460ex/COPYING: Cannot create symlink to ‘Licenses/gpl-2.0.txt’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/tools/binman/binman: Cannot create symlink to ‘main.py’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/tools/patman/patman: Cannot create symlink to ‘main.py’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/tools/dtoc/dtoc: Cannot create symlink to ‘main.py’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/tools/microcode-tool: Cannot create symlink to ‘microcode-tool.py’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/include/ctype.h: Cannot create symlink to ‘linux/ctype.h’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-mini-emmc1: Cannot create symlink to ‘zynqmp-zcu102-rev1.0’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-m-a2197-03-revA: Cannot create symlink to ‘zynqmp-a2197-revA’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-m-a2197-01-revA: Cannot create symlink to ‘zynqmp-a2197-revA’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-zcu104-revC: Cannot create symlink to ‘zynqmp-zcu104-revA’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-p-a2197-00-revA: Cannot create symlink to ‘zynqmp-a2197-revA’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-mini-qspi: Cannot create symlink to ‘zynqmp-zcu102-rev1.0’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/avnet-ultra96-rev1: Cannot create symlink to ‘zynqmp-zcu100-revC’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-mini: Cannot create symlink to ‘zynqmp-zcu102-rev1.0’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-mini-emmc0: Cannot create symlink to ‘zynqmp-zcu100-revC’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynqmp/zynqmp-g-a2197-00-revA: Cannot create symlink to ‘zynqmp-a2197-revA’: No such file or directory
+tar: qemu-11.1.3/roms/u-boot/board/xilinx/zynq/zynq-cse-nand: Cannot create symlink to ‘zynq-zc770-xm011’: No such file or directory
+tar: qemu-11.1.3/roms/skiboot/opal-ci/build-debian-unstable.sh: Cannot create symlink to ‘build-ubuntu-rolling.sh’: No such file or directory
+tar: qemu-11.1.3/tests/lcitool/libvirt-ci/ci/gitlab/all_mappings_prep_env/alpine-322-prep.sh: Cannot create symlink to ‘alpine-prep.sh’: No such file or directory
+tar: qemu-11.1.3/tests/lcitool/libvirt-ci/ci/gitlab/all_mappings_prep_env/fedora-43-prep.sh: Cannot create symlink to ‘fedora-prep.sh’: No such file or directory
+tar: qemu-11.1.3/tests/lcitool/libvirt-ci/ci/gitlab/all_mappings_prep_env/alpine-edge-prep.sh: Cannot create symlink to ‘alpine-prep.sh’: No such file or directory
+tar: qemu-11.1.3/tests/lcitool/libvirt-ci/ci/gitlab/all_mappings_prep_env/fedora-rawhide-prep.sh: Cannot create symlink to ‘fedora-prep.sh’: No such file or directory
+tar: qemu-11.1.3/tests/lcitool/libvirt-ci/ci/gitlab/all_mappings_prep_env/fedora-42-prep.sh: Cannot create symlink to ‘fedora-prep.sh’: No such file or directory
+tar: qemu-11.1.3/roms/edk2/EmulatorPkg/Unix/Host/X11IncludeHack: Cannot create symlink to ‘/opt/X11/include’: No such file or directory
+tar: Exiting with failure status due to previous errors
