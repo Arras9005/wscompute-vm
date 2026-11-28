@@ -10,7 +10,7 @@ out=$(realpath -m "${2:?输出目录}")
 [ "$arch" = amd64 ] || { echo "这一版只做 amd64" >&2; exit 2; }
 [ "$(id -u)" = 0 ] || { echo "要以 root 运行" >&2; exit 2; }
 SOURCE_DATE_EPOCH=$(date -u -d "${SNAPSHOT:0:4}-${SNAPSHOT:4:2}-${SNAPSHOT:6:2}" +%s)
-export SOURCE_DATE_EPOCH ARCH=$arch KARCH=$arch OUT=$out HERE=$here
+export SOURCE_DATE_EPOCH SNAPSHOT ARCH=$arch KARCH=$arch OUT=$out HERE=$here
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 rm -rf "$out"
