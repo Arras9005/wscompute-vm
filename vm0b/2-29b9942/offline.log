@@ -1,0 +1,70 @@
+vm0b.tar.gz: OK
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 267 packages in 834ms
+
+> vm0b-example@1.0.0 test
+> jest --runInBand
+
+PASS ./total.test.js
+  ✓ sum of signed integers (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.193 s
+Ran all test suites.
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< example:vm0b-example >------------------------
+[INFO] Building vm0b-example 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ vm0b-example ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ vm0b-example ---
+[INFO] skip non existing resourceDirectory /home/dev/vm0b/examples/java/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ vm0b-example ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ vm0b-example ---
+[INFO] skip non existing resourceDirectory /home/dev/vm0b/examples/java/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ vm0b-example ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ vm0b-example ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running vm0b.TotalTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in vm0b.TotalTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.342 s
+[INFO] Finished at: 2026-11-28T17:53:29Z
+[INFO] ------------------------------------------------------------------------
+Looking in links: /home/dev/vm0b/cache/wheels
+Processing /home/dev/vm0b/cache/wheels/pytest-8.4.2-py3-none-any.whl (from -r requirements.txt (line 1))
+Processing /home/dev/vm0b/cache/wheels/iniconfig-2.1.0-py3-none-any.whl (from -r requirements.txt (line 2))
+Processing /home/dev/vm0b/cache/wheels/packaging-25.0-py3-none-any.whl (from -r requirements.txt (line 3))
+Processing /home/dev/vm0b/cache/wheels/pluggy-1.6.0-py3-none-any.whl (from -r requirements.txt (line 4))
+Processing /home/dev/vm0b/cache/wheels/pygments-2.19.2-py3-none-any.whl (from -r requirements.txt (line 5))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.1.0 packaging-25.0 pluggy-1.6.0 pygments-2.19.2 pytest-8.4.2
+..                                                                       [100%]
+2 passed in 0.00s

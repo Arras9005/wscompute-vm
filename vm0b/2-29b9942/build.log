@@ -1,0 +1,252 @@
+/tmp/tmp.Ev9lugBeO3/tool.tar: OK
+/tmp/tmp.Ev9lugBeO3/tool.tar: OK
+/tmp/tmp.Ev9lugBeO3/tool.tar: OK
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 267 packages in 2s
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< example:vm0b-example >------------------------
+[INFO] Building vm0b-example 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.8.1:go-offline (default-cli) @ vm0b-example ---
+[INFO] Resolved plugin: jetty-servlet-9.4.46.v20220331.jar
+[INFO] Resolved plugin: maven-install-plugin-3.1.4.jar
+[INFO] Resolved plugin: commons-io-2.21.0.jar
+[INFO] Resolved plugin: surefire-extensions-spi-3.5.4.jar
+[INFO] Resolved plugin: aopalliance-1.0.jar
+[INFO] Resolved plugin: aether-spi-1.0.0.v20140518.jar
+[INFO] Resolved plugin: plexus-interpolation-1.26.jar
+[INFO] Resolved plugin: doxia-module-twiki-1.11.1.jar
+[INFO] Resolved plugin: velocity-tools-2.0.jar
+[INFO] Resolved plugin: maven-settings-builder-3.2.5.jar
+[INFO] Resolved plugin: httpcore-4.4.14.jar
+[INFO] Resolved plugin: flexmark-ext-gfm-tasklist-0.42.14.jar
+[INFO] Resolved plugin: commons-lang3-3.20.0.jar
+[INFO] Resolved plugin: flexmark-ext-admonition-0.42.14.jar
+[INFO] Resolved plugin: maven-resolver-api-1.9.22.jar
+[INFO] Resolved plugin: maven-surefire-common-3.5.4.jar
+[INFO] Resolved plugin: maven-artifact-3.2.5.jar
+[INFO] Resolved plugin: maven-core-3.2.5.jar
+[INFO] Resolved plugin: flexmark-ext-footnotes-0.42.14.jar
+[INFO] Resolved plugin: flexmark-ext-gfm-strikethrough-0.42.14.jar
+[INFO] Resolved plugin: plexus-compiler-javac-2.15.0.jar
+[INFO] Resolved plugin: flexmark-ext-enumerated-reference-0.42.14.jar
+[INFO] Resolved plugin: plexus-component-annotations-2.1.1.jar
+[INFO] Resolved plugin: flexmark-ext-media-tags-0.42.14.jar
+[INFO] Resolved plugin: doxia-module-xhtml-1.11.1.jar
+[INFO] Resolved plugin: flexmark-util-0.42.14.jar
+[INFO] Resolved plugin: flexmark-ext-anchorlink-0.42.14.jar
+[INFO] Resolved plugin: zstd-jni-1.5.7-6.jar
+[INFO] Resolved plugin: aether-api-1.0.0.v20140518.jar
+[INFO] Resolved plugin: maven-resolver-util-1.9.22.jar
+[INFO] Resolved plugin: autolink-0.6.0.jar
+[INFO] Resolved plugin: commons-logging-1.2.jar
+[INFO] Resolved plugin: flexmark-ext-escaped-character-0.42.14.jar
+[INFO] Resolved plugin: maven-jar-plugin-3.5.0.jar
+[INFO] Resolved plugin: doxia-skin-model-1.11.1.jar
+[INFO] Resolved plugin: dom4j-1.1.jar
+[INFO] Resolved plugin: plexus-compiler-api-2.15.0.jar
+[INFO] Resolved plugin: plexus-cipher-1.4.jar
+[INFO] Resolved plugin: commons-io-2.16.1.jar
+[INFO] Resolved plugin: flexmark-0.42.14.jar
+[INFO] Resolved plugin: maven-resources-plugin-3.4.0.jar
+[INFO] Resolved plugin: plexus-utils-3.4.2.jar
+[INFO] Resolved plugin: flexmark-ext-aside-0.42.14.jar
+[INFO] Resolved plugin: flexmark-ext-wikilink-0.42.14.jar
+[INFO] Resolved plugin: flexmark-youtrack-converter-0.42.14.jar
+[INFO] Resolved plugin: surefire-logger-api-3.5.4.jar
+[INFO] Resolved plugin: org.eclipse.sisu.inject-0.3.5.jar
+[INFO] Resolved plugin: flexmark-ext-gfm-tables-0.42.14.jar
+[INFO] Resolved plugin: aircompressor-0.27.jar
+[INFO] Resolved plugin: surefire-extensions-api-3.5.4.jar
+[INFO] Resolved plugin: httpclient-4.5.13.jar
+[INFO] Resolved plugin: flexmark-ext-toc-0.42.14.jar
+[INFO] Resolved plugin: surefire-api-3.5.4.jar
+[INFO] Resolved plugin: plexus-interpolation-1.27.jar
+[INFO] Resolved plugin: asm-9.8.jar
+[INFO] Resolved plugin: commons-io-2.11.0.jar
+[INFO] Resolved plugin: jetty-io-9.4.46.v20220331.jar
+[INFO] Resolved plugin: cdi-api-1.2.jar
+[INFO] Resolved plugin: commons-chain-1.1.jar
+[INFO] Resolved plugin: plexus-utils-4.0.2.jar
+[INFO] Resolved plugin: jetty-http-9.4.46.v20220331.jar
+[INFO] Resolved plugin: flexmark-html-parser-0.42.14.jar
+[INFO] Resolved plugin: flexmark-jira-converter-0.42.14.jar
+[INFO] Resolved plugin: maven-reporting-api-3.1.1.jar
+[INFO] Resolved plugin: maven-plugin-api-3.2.5.jar
+[INFO] Resolved plugin: sisu-guice-3.2.3-no_aop.jar
+[INFO] Resolved plugin: javax.inject-1.jar
+[INFO] Resolved plugin: flexmark-ext-attributes-0.42.14.jar
+[INFO] Resolved plugin: commons-lang3-3.8.1.jar
+[INFO] Resolved plugin: commons-lang3-3.18.0.jar
+[INFO] Resolved plugin: maven-shared-utils-3.3.4.jar
+[INFO] Resolved plugin: maven-aether-provider-3.2.5.jar
+[INFO] Resolved plugin: aether-util-1.0.0.v20140518.jar
+[INFO] Resolved plugin: javax.servlet-api-3.1.0.jar
+[INFO] Resolved plugin: jetty-util-ajax-9.4.46.v20220331.jar
+[INFO] Resolved plugin: jetty-security-9.4.46.v20220331.jar
+[INFO] Resolved plugin: maven-compiler-plugin-3.14.1.jar
+[INFO] Resolved plugin: maven-settings-3.2.5.jar
+[INFO] Resolved plugin: jsoup-1.10.2.jar
+[INFO] Resolved plugin: maven-common-artifact-filters-3.4.0.jar
+[INFO] Resolved plugin: oro-2.0.8.jar
+[INFO] Resolved plugin: org.eclipse.sisu.plexus-0.3.5.jar
+[INFO] Resolved plugin: plexus-archiver-4.10.4.jar
+[INFO] Resolved plugin: xz-1.9.jar
+[INFO] Resolved plugin: file-management-3.2.0.jar
+[INFO] Resolved plugin: aether-impl-1.0.0.v20140518.jar
+[INFO] Resolved plugin: doxia-core-1.11.1.jar
+[INFO] Resolved plugin: commons-text-1.3.jar
+[INFO] Resolved plugin: flexmark-ext-ins-0.42.14.jar
+[INFO] Resolved plugin: xz-1.10.jar
+[INFO] Resolved plugin: commons-lang-2.4.jar
+[INFO] Resolved plugin: slf4j-api-1.7.36.jar
+[INFO] Resolved plugin: google-collections-1.0.jar
+[INFO] Resolved plugin: doxia-module-apt-1.11.1.jar
+[INFO] Resolved plugin: maven-resolver-util-1.4.1.jar
+[INFO] Resolved plugin: flexmark-ext-gfm-issues-0.42.14.jar
+[INFO] Resolved plugin: jetty-util-9.4.46.v20220331.jar
+[INFO] Resolved plugin: maven-model-builder-3.2.5.jar
+[INFO] Resolved plugin: flexmark-ext-emoji-0.42.14.jar
+[INFO] Resolved plugin: plexus-archiver-4.2.7.jar
+[INFO] Resolved plugin: doxia-integration-tools-1.11.1.jar
+[INFO] Resolved plugin: maven-resolver-api-1.4.1.jar
+[INFO] Resolved plugin: commons-io-2.6.jar
+[INFO] Resolved plugin: plexus-compiler-manager-2.15.0.jar
+[INFO] Resolved plugin: flexmark-ext-youtube-embedded-0.42.14.jar
+[INFO] Resolved plugin: maven-repository-metadata-3.2.5.jar
+[INFO] Resolved plugin: flexmark-formatter-0.42.14.jar
+[INFO] Resolved plugin: maven-model-3.2.5.jar
+[INFO] Resolved plugin: flexmark-ext-jekyll-front-matter-0.42.14.jar
+[INFO] Resolved plugin: doxia-decoration-model-1.11.1.jar
+[INFO] Resolved plugin: flexmark-all-0.42.14.jar
+[INFO] Resolved plugin: maven-shared-incremental-1.1.jar
+[INFO] Resolved plugin: maven-archiver-3.6.5.jar
+[INFO] Resolved plugin: plexus-utils-4.0.1.jar
+[INFO] Resolved plugin: jetty-webapp-9.4.46.v20220331.jar
+[INFO] Resolved plugin: flexmark-profile-pegdown-0.42.14.jar
+[INFO] Resolved plugin: doxia-module-docbook-simple-1.11.1.jar
+[INFO] Resolved plugin: plexus-io-3.2.0.jar
+[INFO] Resolved plugin: xbean-reflect-3.7.jar
+[INFO] Resolved plugin: maven-reporting-exec-1.6.0.jar
+[INFO] Resolved plugin: doxia-sink-api-1.11.1.jar
+[INFO] Resolved plugin: jetty-xml-9.4.46.v20220331.jar
+[INFO] Resolved plugin: guava-16.0.1.jar
+[INFO] Resolved plugin: plexus-velocity-1.2.jar
+[INFO] Resolved plugin: plexus-container-default-2.1.0.jar
+[INFO] Resolved plugin: commons-codec-1.11.jar
+[INFO] Resolved plugin: plexus-interpolation-1.28.jar
+[INFO] Resolved plugin: flexmark-ext-typographic-0.42.14.jar
+[INFO] Resolved plugin: flexmark-ext-autolink-0.42.14.jar
+[INFO] Resolved plugin: snappy-0.4.jar
+[INFO] Resolved plugin: maven-deploy-plugin-3.1.4.jar
+[INFO] Resolved plugin: flexmark-ext-jekyll-tag-0.42.14.jar
+[INFO] Resolved plugin: flexmark-ext-gitlab-0.42.14.jar
+[INFO] Resolved plugin: doxia-module-xdoc-1.11.1.jar
+[INFO] Resolved plugin: plexus-build-api-0.0.7.jar
+[INFO] Resolved plugin: doxia-module-fml-1.11.1.jar
+[INFO] Resolved plugin: plexus-io-3.6.0.jar
+[INFO] Resolved plugin: doxia-site-renderer-1.11.1.jar
+[INFO] Resolved plugin: commons-digester-1.8.jar
+[INFO] Resolved plugin: jetty-server-9.4.46.v20220331.jar
+[INFO] Resolved plugin: maven-shared-utils-3.4.2.jar
+[INFO] Resolved plugin: flexmark-ext-abbreviation-0.42.14.jar
+[INFO] Resolved plugin: commons-beanutils-1.7.0.jar
+[INFO] Resolved plugin: maven-archiver-3.5.2.jar
+[INFO] Resolved plugin: commons-codec-1.19.0.jar
+[INFO] Resolved plugin: flexmark-ext-definition-0.42.14.jar
+[INFO] Resolved plugin: plexus-classworlds-2.5.2.jar
+[INFO] Resolved plugin: doxia-logging-api-1.11.1.jar
+[INFO] Resolved plugin: plexus-xml-3.0.1.jar
+[INFO] Resolved plugin: doxia-module-confluence-1.11.1.jar
+[INFO] Resolved plugin: doxia-module-xhtml5-1.11.1.jar
+[INFO] Resolved plugin: flexmark-ext-tables-0.42.14.jar
+[INFO] Resolved plugin: javax.annotation-api-1.2.jar
+[INFO] Resolved plugin: maven-clean-plugin-3.2.0.jar
+[INFO] Resolved plugin: flexmark-ext-macros-0.42.14.jar
+[INFO] Resolved plugin: flexmark-ext-yaml-front-matter-0.42.14.jar
+[INFO] Resolved plugin: maven-surefire-plugin-3.5.4.jar
+[INFO] Resolved plugin: maven-site-plugin-3.12.1.jar
+[INFO] Resolved plugin: plexus-sec-dispatcher-1.3.jar
+[INFO] Resolved plugin: plexus-java-1.5.0.jar
+[INFO] Resolved plugin: plexus-i18n-1.0-beta-10.jar
+[INFO] Resolved plugin: flexmark-ext-superscript-0.42.14.jar
+[INFO] Resolved plugin: commons-collections-3.2.2.jar
+[INFO] Resolved plugin: flexmark-ext-gfm-users-0.42.14.jar
+[INFO] Resolved plugin: surefire-shared-utils-3.5.4.jar
+[INFO] Resolved plugin: qdox-2.2.0.jar
+[INFO] Resolved plugin: doxia-module-markdown-1.11.1.jar
+[INFO] Resolved plugin: maven-filtering-3.4.0.jar
+[INFO] Resolved plugin: flexmark-ext-xwiki-macros-0.42.14.jar
+[INFO] Resolved plugin: surefire-booter-3.5.4.jar
+[INFO] Resolved plugin: commons-compress-1.20.jar
+[INFO] Resolved plugin: velocity-1.7.jar
+[INFO] Resolved plugin: commons-compress-1.28.0.jar
+[INFO] Resolved dependency: opentest4j-1.3.0.jar
+[INFO] Resolved dependency: junit-jupiter-api-5.11.4.jar
+[INFO] Resolved dependency: junit-platform-commons-1.11.4.jar
+[INFO] Resolved dependency: junit-jupiter-params-5.11.4.jar
+[INFO] Resolved dependency: junit-jupiter-engine-5.11.4.jar
+[INFO] Resolved dependency: junit-platform-engine-1.11.4.jar
+[INFO] Resolved dependency: apiguardian-api-1.1.2.jar
+[INFO] Resolved dependency: junit-jupiter-5.11.4.jar
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ vm0b-example ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ vm0b-example ---
+[INFO] skip non existing resourceDirectory /tmp/tmp.Ev9lugBeO3/vm0b/examples/java/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ vm0b-example ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ vm0b-example ---
+[INFO] skip non existing resourceDirectory /tmp/tmp.Ev9lugBeO3/vm0b/examples/java/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ vm0b-example ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ vm0b-example ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running vm0b.TotalTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in vm0b.TotalTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.286 s
+[INFO] Finished at: 2026-11-28T17:52:44Z
+[INFO] ------------------------------------------------------------------------
+Collecting pytest==8.4.2 (from -r /tmp/tmp.Ev9lugBeO3/vm0b/examples/python/requirements.txt (line 1))
+  Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.8/365.8 kB 12.3 MB/s eta 0:00:00
+Collecting iniconfig==2.1.0 (from -r /tmp/tmp.Ev9lugBeO3/vm0b/examples/python/requirements.txt (line 2))
+  Downloading iniconfig-2.1.0-py3-none-any.whl (6.0 kB)
+Collecting packaging==25.0 (from -r /tmp/tmp.Ev9lugBeO3/vm0b/examples/python/requirements.txt (line 3))
+  Downloading packaging-25.0-py3-none-any.whl (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.5/66.5 kB 27.3 MB/s eta 0:00:00
+Collecting pluggy==1.6.0 (from -r /tmp/tmp.Ev9lugBeO3/vm0b/examples/python/requirements.txt (line 4))
+  Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Collecting pygments==2.19.2 (from -r /tmp/tmp.Ev9lugBeO3/vm0b/examples/python/requirements.txt (line 5))
+  Downloading pygments-2.19.2-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 28.8 MB/s eta 0:00:00
+Saved /tmp/tmp.Ev9lugBeO3/vm0b/cache/wheels/pytest-8.4.2-py3-none-any.whl
+Saved /tmp/tmp.Ev9lugBeO3/vm0b/cache/wheels/iniconfig-2.1.0-py3-none-any.whl
+Saved /tmp/tmp.Ev9lugBeO3/vm0b/cache/wheels/packaging-25.0-py3-none-any.whl
+Saved /tmp/tmp.Ev9lugBeO3/vm0b/cache/wheels/pluggy-1.6.0-py3-none-any.whl
+Saved /tmp/tmp.Ev9lugBeO3/vm0b/cache/wheels/pygments-2.19.2-py3-none-any.whl
+Successfully downloaded pytest iniconfig packaging pluggy pygments
+89e049f49e0ddbdfa0830dbbe2d6496303436a77515fc66abd9dcc06a6202a84  vm0b-v1-offline.zip
