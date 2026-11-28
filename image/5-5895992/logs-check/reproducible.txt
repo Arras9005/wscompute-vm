@@ -1,0 +1,5 @@
+两次构建不一样：
+1c1
+< a49e1f58ccabd28ec3cfe2d628c092512721e534f3e6b8d155c7c84b08eaa863  system.img
+---
+> c70051f2860ee6b33f678b807fd142cb74a73a25a9b2d1f2ed8c235a4e03eec9  system.img
