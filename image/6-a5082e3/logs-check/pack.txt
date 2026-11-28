@@ -1,0 +1,7 @@
+6a6db2256696c45621537eaacc5dfd9eac22ba516ca5f88a611405c7c4f37b0e  system.img
+fd09ba2d352b222ed9dc5e5446d434b821d5b7eae0ba030cdd078e903a85cfb9  vmlinuz
+1eac8da3808f2b2497eaa2275f6fa0f433355973a53991ac6eeeea5a16400f7a  initrd.img
+1429b5533a9bc9847b0e774a845fe248ca277eb01bc077d6e6d1c43dba8b07ba  linux-dev-x86_64.zip
+total 362304
+-rw-r--r-- 1 runner runner       315 Nov 28 16:21 linux-dev-x86_64.SHA256SUMS
+-rw-r--r-- 1 runner runner 370993388 Nov 28 16:21 linux-dev-x86_64.zip

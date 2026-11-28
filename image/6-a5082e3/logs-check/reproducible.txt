@@ -1,0 +1,21 @@
+两次构建不一样：
+1c1
+< 6a6db2256696c45621537eaacc5dfd9eac22ba516ca5f88a611405c7c4f37b0e  system.img
+---
+> c049eeda374d1067c1af193c526a186b49cbbf75a843d4c00a716c52aae1d752  system.img
+== 超级块
+2c2
+< Filesystem size 357975441 bytes (349585.39 Kbytes / 341.39 Mbytes)
+---
+> Filesystem size 357975210 bytes (349585.17 Kbytes / 341.39 Mbytes)
+== 扩展属性
+== 内容不同的文件
+共 1 个
+      1 var/cache/apt
+== 前 15 个的差异
+--- ./var/cache/apt/pkgcache.bin（44510172 字节，5 个字节不同，APT cache data, version 16.0, little-endian, 160796 packages）
+     733 226 205
+     734 357 115
+     735 272 142
+     736 131  72
+ 1594577 361 354
