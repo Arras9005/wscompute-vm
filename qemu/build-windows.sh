@@ -16,6 +16,8 @@ make -j"$(nproc)" qemu-system-x86_64.exe qemu-img.exe
 rm -rf "$out"
 mkdir -p "$out/share"
 cp build/qemu-system-x86_64.exe build/qemu-img.exe "$out/"
+# 去掉调试符号（第三轮 CI：qemu-system-x86_64.exe 带着符号有 78 MB）
+strip "$out/qemu-system-x86_64.exe" "$out/qemu-img.exe"
 # 只带要用的固件：q35 开机的 SeaBIOS 和直接启动内核用的 linuxboot
 for f in bios-256k.bin linuxboot_dma.bin kvmvapic.bin multiboot_dma.bin; do cp "pc-bios/$f" "$out/share/"; done
 # 依赖的 DLL（只取 MSYS2 自己的，不带 Windows 系统的）
