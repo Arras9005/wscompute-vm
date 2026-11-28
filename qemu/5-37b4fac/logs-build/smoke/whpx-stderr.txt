@@ -1,0 +1,1 @@
+D:\a\wscompute-vm\wscompute-vm\out\qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0
