@@ -1,0 +1,9 @@
+两次构建不一样：
+1c1
+< 0a76654b9d8bdca41882346ff2aa17798a26c1de54d56b6aa4508dc5a3222921  system.img
+---
+> 5a9f2c4804d970cf03cd6dae931ec50ab5598b1d2240021d28f38d02899c7405  system.img
+177c177
+< -rw-r--r-- root/root               298 2026-11-27 00:00 squashfs-root/etc/resolv.conf
+---
+> -rw-r--r-- root/root               268 2026-11-27 00:00 squashfs-root/etc/resolv.conf
