@@ -1,0 +1,122 @@
+# 精简版 QEMU（Windows x64）：Linux 上下载源码、核对官方签名；Windows 上用 MSYS2 编译、核对；打标签 qemu-v* 时发布（连源码一起，GPL）。
+# 日志推到 ci-results 分支。
+name: qemu
+on:
+  push:
+    branches: [main]
+    paths: ['qemu/**', 'ci/**', '.github/workflows/qemu.yml']
+    tags: ['qemu-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qemu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and verify the official source
+        shell: bash
+        run: |
+          mkdir -p logs
+          bash qemu/fetch-source.sh src 2>&1 | tee logs/source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: src
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-source
+          path: logs
+  build:
+    needs: source
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            base-devel git bison flex diffutils tar xz zip
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-glib2
+            mingw-w64-ucrt-x86_64-pixman
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-ntldd
+      - uses: actions/download-artifact@v4
+        with: { name: source, path: src }
+      - name: build
+        run: |
+          set -eo pipefail
+          mkdir -p logs
+          bash qemu/build-windows.sh src out 2>&1 | tee logs/build.txt
+      - name: smoke
+        shell: pwsh
+        run: |
+          pwsh qemu/smoke-windows.ps1 out logs/smoke 2>&1 | Tee-Object logs/smoke.txt
+          exit $LASTEXITCODE
+      - name: pack
+        run: |
+          set -eo pipefail
+          ver=${GITHUB_REF_NAME}
+          case $ver in qemu-v*) ;; *) ver=qemu-dev ;; esac
+          mkdir -p dist
+          (cd out && zip -q -X -r "../dist/$ver-windows-x64.zip" .)
+          cp src/qemu-*.tar.xz src/qemu-*.tar.xz.sig dist/
+          (cd dist && sha256sum ./* > "$ver.SHA256SUMS" && cat "$ver.SHA256SUMS") | tee logs/pack.txt
+          ls -l dist out | tee -a logs/pack.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-build
+          path: logs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+  release:
+    if: startsWith(github.ref, 'refs/tags/qemu-v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes "精简版 QEMU（Windows x64，只有 x86_64、WHPX、qemu-img），附官方源码和签名（GPL-2.0）。算力站只认 envBuilder 里写死的哈希。"
+  results:
+    if: always()
+    needs: [source, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: logs-*
+          path: all-logs
+      - name: push logs to ci-results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "source=${{ needs.source.result }} build=${{ needs.build.result }}" > all-logs/RESULT.txt
+          bash ci/publish-results.sh qemu all-logs

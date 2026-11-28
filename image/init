@@ -1,0 +1,94 @@
+#!/bin/sh
+# 虚拟机的开机脚本（initrd 里的 /init，envBuilder 设计 30 十七·4）。
+# 只做：加载模块、找到两块盘、挂系统盘和工作盘、合成根目录、新的 machine-id，然后交给 vm-agent。
+# 出任何错都关机，不进 shell。
+PATH=/bin
+export PATH
+die() {
+    echo "wscompute-init: $*" > /dev/console 2>/dev/null
+    sync
+    poweroff -f
+    while true; do sleep 60; done
+}
+mount -t devtmpfs -o mode=0755,nosuid devtmpfs /dev || die "挂 /dev 失败"
+mount -t proc -o nosuid,nodev,noexec proc /proc || die "挂 /proc 失败"
+mount -t sysfs -o nosuid,nodev,noexec sysfs /sys || die "挂 /sys 失败"
+while read -r m; do
+    insmod "/lib/modules/$m" || die "加载模块 $m 失败"
+done < /etc/modules.order
+
+test_mode=
+for a in $(cat /proc/cmdline); do
+    case $a in wscompute.test=*) test_mode=${a#wscompute.test=} ;; esac
+done
+
+# 按 virtio 盘的序列号找盘（等最多 10 秒）
+find_disk() {
+    for d in /sys/block/vd*; do
+        [ -e "$d/serial" ] || continue
+        [ "$(cat "$d/serial")" = "$1" ] && { echo "/dev/${d##*/}"; return 0; }
+    done
+    return 1
+}
+nap() { sleep 0.1 2>/dev/null || sleep 1; }
+i=0
+until sysdev=$(find_disk wscompute-sys) && workdev=$(find_disk wscompute-work); do
+    i=$((i + 1))
+    [ $i -gt 100 ] && die "找不到系统盘或工作盘"
+    nap
+done
+
+mount -t squashfs -o ro "$sysdev" /mnt/sys || die "挂系统盘失败"
+# mkfs、e2fsck 用系统盘里的 e2fsprogs
+mount --bind /dev /mnt/sys/dev && mount --bind /proc /mnt/sys/proc || die "准备工具失败"
+
+work_state=clean
+if blkid "$workdev" | grep -q 'TYPE="ext4"'; then
+    chroot /mnt/sys /sbin/e2fsck -p "$workdev" > /dev/console 2>&1
+    rc=$?
+    if [ $rc -ge 4 ]; then work_state=broken; elif [ $rc -ge 1 ]; then work_state=fixed; fi
+elif [ "$(dd if="$workdev" bs=1M count=1 2>/dev/null | tr -d '\000' | wc -c)" = 0 ]; then
+    # 只格式化开头全是 0 的新盘：不认识的盘一律不动，免得把数据格式化掉
+    chroot /mnt/sys /sbin/mkfs.ext4 -q -L wscompute-work -E lazy_itable_init=1,lazy_journal_init=1 "$workdev" \
+        > /dev/console 2>&1 || die "格式化工作盘失败"
+    work_state=new
+else
+    work_state=broken
+fi
+umount /mnt/sys/proc /mnt/sys/dev
+
+if [ "$work_state" = broken ]; then
+    # 工作盘坏了：不挂它，用内存盘把系统起来，让 vm-agent 报告「请在配置里清空工作盘」
+    mount -t tmpfs -o size=256m tmpfs /mnt/work || die "挂内存盘失败"
+else
+    mount -t ext4 -o noatime "$workdev" /mnt/work || die "挂工作盘失败"
+fi
+mkdir -p /mnt/work/sys/upper /mnt/work/sys/work /mnt/work/home /mnt/work/opt-tools
+if [ ! -d /mnt/work/home/dev ]; then
+    cp -a /mnt/sys/etc/skel /mnt/work/home/dev && chown -R 1000:1000 /mnt/work/home/dev || die "建家目录失败"
+fi
+mount -t overlay overlay \
+    -o lowerdir=/mnt/sys,upperdir=/mnt/work/sys/upper,workdir=/mnt/work/sys/work /mnt/root || die "合成根目录失败"
+mount --bind /mnt/work/home /mnt/root/home || die "挂 /home 失败"
+mount --bind /mnt/work/opt-tools /mnt/root/opt/tools || die "挂 /opt/tools 失败"
+mount -t tmpfs -o mode=0755,nosuid,nodev,size=64m tmpfs /mnt/root/run || die "挂 /run 失败"
+mount -t tmpfs -o mode=1777,nosuid,nodev,size=25% tmpfs /mnt/root/tmp || die "挂 /tmp 失败"
+
+# 每次开机新的 machine-id（内存盘上），盖到系统盘里那个空文件上
+head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n' > /mnt/root/run/machine-id
+echo >> /mnt/root/run/machine-id
+mount --bind /mnt/root/run/machine-id /mnt/root/etc/machine-id || die "machine-id 失败"
+mkdir -p /mnt/root/run/wscompute
+echo "$work_state" > /mnt/root/run/wscompute/work-state
+
+hostname compute
+ip link set lo up
+
+mount --move /dev /mnt/root/dev
+mount --move /proc /mnt/root/proc
+mount --move /sys /mnt/root/sys
+if [ -n "$test_mode" ]; then
+    exec switch_root /mnt/root /usr/local/lib/wscompute/smoke-guest.sh "$test_mode"
+fi
+[ -x /mnt/root/usr/local/sbin/vm-agent ] || die "系统盘里没有 vm-agent"
+exec switch_root /mnt/root /usr/local/sbin/vm-agent

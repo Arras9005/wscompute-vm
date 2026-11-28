@@ -1,0 +1,26 @@
+# 系统盘里装的包（envBuilder 设计 30 十七·1）。
+# JDK、Node 等语言不在这里：用到时在虚拟机里 pc toolchain add。
+# 故意不装：systemd、sshd、sudo、cron、网络管理、桌面、显卡驱动、Docker。
+ca-certificates
+curl
+git
+build-essential
+pkg-config
+unzip
+zip
+xz-utils
+bzip2
+python3
+python3-venv
+libssl-dev
+zlib1g-dev
+libffi-dev
+e2fsprogs
+kmod
+busybox-static
+procps
+iproute2
+less
+file
+tzdata
+locales

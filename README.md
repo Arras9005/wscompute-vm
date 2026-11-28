@@ -1,0 +1,40 @@
+# wscompute-vm
+
+本地算力站「③ 原生运行」用的 Linux 虚拟机的**构建脚本**，以及由 GitHub Actions 构建出来的**发布文件**（Releases）。
+
+本地算力站让隔离区里的智能体把重活交给用户自己的电脑。③ 原生运行（装依赖、编译、跑测试、起网页服务）不直接在 Windows / macOS 上跑，而是放进算力站自带的一台小 Linux 虚拟机：虚拟机**没有网卡、没有共享文件夹、没有显卡**，程序读不到用户电脑的信息；联网只经隔离区。虚拟机**只是运行环境**，智能体本身不在里面运行。
+
+## 这里有什么
+
+| 目录 | 内容 |
+|---|---|
+| `image/` | 虚拟机的系统盘（只读 squashfs）、内核、initrd 的构建脚本：Debian 13 最小系统，固定日期的快照源；initrd 的开机脚本；开机核对脚本 |
+| `qemu/` | Windows 版精简 QEMU 的构建脚本：只要 x86_64、WHPX（Windows 虚拟机监控程序平台）、qemu-img，关掉图形、声音、USB、网络后端 |
+| `inputs/` | 构建时带进系统盘的程序（vm-agent），按 `SHA256SUMS` 核对 |
+| `ci/` | 自动任务用的小脚本（日志推到 `ci-results` 分支） |
+| `LICENSES/` | 发布文件里各部分的许可证说明 |
+
+这里**没有**算力站、网关、vm-agent 的源码，也没有任何服务器地址、主机名或钥匙。
+
+## 发布
+
+- 打标签触发：`linux-v<年月日>.<序号>`（系统盘）、`qemu-v<QEMU 版本>-<序号>`（QEMU）。
+- 系统盘在两台测试机上各构建一次，**逐字节一样**才发布；发布前用 QEMU 开机核对四次（包括写文件时强制结束、再开机自动修好）。
+- QEMU 的源码包核对官方签名（指纹写在 `qemu/config`），和编好的程序放在同一个 Release 里。
+- 每个 Release 带 `SHA256SUMS`。**本地算力站只认它自己代码里写死的哈希**，这里的 `SHA256SUMS` 只作参考：仓库公开，算力站不信任它。
+
+## 自己构建
+
+系统盘（要 Docker，以能用 `--privileged` 的账号）：
+
+```bash
+. image/config
+docker run --rm --privileged -v "$PWD:/src" -w /src "$BUILDER_IMAGE" bash image/ci-build.sh amd64 out
+bash image/smoke.sh out logs        # 要 qemu-system-x86_64、qemu-img
+```
+
+QEMU：见 `.github/workflows/qemu.yml`（MSYS2 的 UCRT64 环境）。
+
+## 许可证
+
+构建脚本：MIT（见 `LICENSES/README.md`）。发布文件里的各部分按各自的许可证，见 `LICENSES/README.md`。

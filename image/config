@@ -1,0 +1,6 @@
+# 构建系统盘用的 Debian：固定日期的快照（envBuilder 设计 30 第十七节第 1 小节）。
+# 改这里的日期，就是出一版新的系统盘；同样的日期，构建两次结果逐字节一样。
+SUITE=trixie
+SNAPSHOT=20261127T000000Z
+# 构建用的容器；容器里的 apt 也指到同一个快照，构建工具的版本跟着固定。
+BUILDER_IMAGE=debian:trixie-20261123-slim

@@ -1,0 +1,48 @@
+#!/bin/bash
+# 只在内核命令行带 wscompute.test=… 时由 init 启动（算力站从不这样启动）：作为 1 号进程，
+# 打印虚拟机里能看到的东西（每行 SMOKE 键=值），给 image/smoke.sh 核对，然后关机。
+# 参数：normal（查一遍）或 hang（写文件写到一半停住，给外面强制结束 QEMU 用）。
+# 是 1 号进程：不能 set -e，退出就是内核崩溃。
+mode=${1:-normal}
+say() { echo "SMOKE $1=$2"; }
+say mode "$mode"
+say hostname "$(hostname)"
+say ifaces "$(ls /sys/class/net | paste -sd, -)"
+say machine_id "$(cat /etc/machine-id)"
+say dmi_vendor "$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null)"
+say dmi_product "$(cat /sys/class/dmi/id/product_name 2>/dev/null)"
+say dmi_serial "$(cat /sys/class/dmi/id/product_serial 2>/dev/null)"
+say dmi_uuid "$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)"
+say disk_serials "$(cat /sys/block/vd*/serial 2>/dev/null | paste -sd, -)"
+say cpus "$(nproc)"
+say mem_kb "$(awk '/^MemTotal/{print $2}' /proc/meminfo)"
+say kernel "$(uname -r)"
+say os "$(. /etc/os-release; echo "$ID $VERSION_ID")"
+say root_fs "$(awk '$2=="/"{print $3}' /proc/mounts)"
+say home_fs "$(awk '$2=="/home"{print $3}' /proc/mounts)"
+say work_state "$(cat /run/wscompute/work-state 2>/dev/null)"
+say sudo "$(command -v sudo || echo none)"
+say dev_uid "$(id -u dev 2>/dev/null)"
+seed=/sys/firmware/qemu_fw_cfg/by_name/opt/org.wscompute/seed/raw
+say seed_root "$( [ -r "$seed" ] && head -c 32 "$seed" | wc -c || echo none)"
+say seed_mode "$(stat -c %a "$seed" 2>/dev/null || echo none)"
+say seed_dev "$(setpriv --reuid=1000 --regid=1000 --clear-groups cat "$seed" >/dev/null 2>&1 && echo readable || echo denied)"
+say dns "$(getent hosts deb.debian.org >/dev/null 2>&1 && echo resolved || echo fail)"
+say net "$(curl -s -m 5 -o /dev/null https://1.1.1.1 && echo connected || echo fail)"
+say python "$(python3 -c 'print(6*7)' 2>&1)"
+say gcc "$(printf 'int main(){return 0;}' | gcc -x c -o /tmp/t - 2>&1 && /tmp/t && echo ok)"
+say lang_zh "$(LANG=zh_CN.UTF-8 locale 2>&1 | grep -c 'Cannot set' )"
+n=$(cat /home/dev/.smoke-boots 2>/dev/null || echo 0)
+n=$((n + 1))
+echo "$n" > /home/dev/.smoke-boots
+sync
+say boots "$n"
+if [ "$mode" = hang ]; then
+    # 一直写，等外面强制结束 QEMU（模拟断电）
+    say hang writing
+    while true; do dd if=/dev/urandom of=/home/dev/.smoke-big bs=1M count=64 conv=fsync 2>/dev/null; done
+fi
+say done yes
+sync
+busybox poweroff -f
+sleep 60
