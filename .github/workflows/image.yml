@@ -62,9 +62,11 @@ jobs:
             echo "两次构建逐字节一样" | tee logs/reproducible.txt; echo "ok=1" >> "$GITHUB_OUTPUT"
           else
             { echo "两次构建不一样："; diff image-1/SHA256SUMS image-2/SHA256SUMS || true; } | tee logs/reproducible.txt
-            sudo apt-get -qq update && sudo apt-get -qq install -y squashfs-tools >/dev/null
+            sudo apt-get -qq update && sudo apt-get -qq install -y squashfs-tools attr >/dev/null
             for n in 1 2; do unsquashfs -lls image-$n/system.img > /tmp/ls-$n.txt; done
             diff /tmp/ls-1.txt /tmp/ls-2.txt | head -200 >> logs/reproducible.txt || true
+            # 清单一样、内容不同时：逐个文件比哈希，列出不同的文件和前几处差异
+            sudo bash image/repro-diff.sh image-1/system.img image-2/system.img >> logs/reproducible.txt 2>&1 || true
             echo "ok=0" >> "$GITHUB_OUTPUT"
           fi
       - name: boot four times with QEMU
