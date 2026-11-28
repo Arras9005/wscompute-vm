@@ -1,0 +1,10 @@
+  ✓ 能运行：QEMU emulator version 11.1.3
+
+  ✓ 有 whpx
+  ✓ 有 tcg
+  ✓ QEMU 建好了两个 AF_UNIX 套接字
+  ✓ QMP 打招呼
+  ✓ QMP 回答状态：{"return": {"status": "prelaunch", "running": false}}
+  ✓ 连上了通道（virtio 串口）的套接字
+  ✓ QEMU 按 quit 退出
+  · WHPX：能用（QEMU 起来了）

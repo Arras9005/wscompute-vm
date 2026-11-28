@@ -1,0 +1,25 @@
+5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22 *./qemu-11.1.3.tar.xz
+362dc9aacb38575aea217380b55065416843dc84cbaf0dd58aab5a5e44d41c8f *./qemu-11.1.3.tar.xz.sig
+a92cfcc61d25f62f872d0572723ec6097ad5d9c18d9614187ab0c81d3f6b77e2 *./qemu-dev-windows-x64.zip
+dist:
+total 168098
+-rw-r--r-- 1 runneradmin None 141819712 Nov 28 16:18 qemu-11.1.3.tar.xz
+-rw-r--r-- 1 runneradmin None       310 Nov 28 16:18 qemu-11.1.3.tar.xz.sig
+-rw-r--r-- 1 runneradmin None       271 Nov 28 16:18 qemu-dev.SHA256SUMS
+-rw-r--r-- 1 runneradmin None  30307793 Nov 28 16:18 qemu-dev-windows-x64.zip
+
+out:
+total 90612
+-rw-r--r-- 1 runneradmin None     4238 Nov 28 16:18 BUILDINFO.txt
+-rw-r--r-- 1 runneradmin None    17880 Nov 28 16:18 COPYING.txt
+-rwxr-xr-x 1 runneradmin None  1568604 Nov 28 16:18 libglib-2.0-0.dll
+-rwxr-xr-x 1 runneradmin None  1139262 Nov 28 16:18 libiconv-2.dll
+-rwxr-xr-x 1 runneradmin None   298164 Nov 28 16:18 libintl-8.dll
+-rwxr-xr-x 1 runneradmin None   706022 Nov 28 16:18 libpcre2-8-0.dll
+-rwxr-xr-x 1 runneradmin None    73308 Nov 28 16:18 libwinpthread-1.dll
+-rwxr-xr-x 1 runneradmin None   148154 Nov 28 16:18 libz-1.dll
+-rw-r--r-- 1 runneradmin None     1177 Nov 28 16:18 LICENSE.txt
+-rwxr-xr-x 1 runneradmin None 10984091 Nov 28 16:18 qemu-img.exe
+-rwxr-xr-x 1 runneradmin None 77818358 Nov 28 16:18 qemu-system-x86_64.exe
+-rw-r--r-- 1 runneradmin None     1026 Nov 28 16:18 SHA256SUMS
+drwxr-xr-x 1 runneradmin None        0 Nov 28 16:18 share

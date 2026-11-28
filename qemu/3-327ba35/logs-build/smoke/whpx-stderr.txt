@@ -1,0 +1,2 @@
+D:\a\wscompute-vm\wscompute-vm\out\qemu-system-x86_64.exe: warning: host doesn't support requested feature: CPUID[eax=80000001h].ECX.svm [bit 2]
+D:\a\wscompute-vm\wscompute-vm\out\qemu-system-x86_64.exe: warning: Ignoring request for interrupt vector 0
