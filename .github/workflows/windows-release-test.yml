@@ -1,0 +1,69 @@
+# 在公开仓库直接测试已经发布的两个文件，不重编 QEMU/系统盘。
+name: windows-release-test
+on:
+  push:
+    branches: [main]
+    paths: ['windows-release-test/**', '.github/workflows/windows-release-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boot:
+    if: github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 35
+    outputs:
+      summary: ${{ steps.summary.outputs.text }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download published QEMU and Linux image and verify both hashes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Get-ReleaseZip($tag, $suffix, $sha, $out) {
+            $zip = Join-Path $env:RUNNER_TEMP "$tag.zip"
+            $url = "https://github.com/Arras9005/wscompute-vm/releases/download/$tag/$tag-$suffix.zip"
+            curl.exe --fail --silent --show-error --location --retry 3 --output $zip $url
+            if ($LASTEXITCODE -ne 0) { throw 'Release download failed' }
+            if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $sha) { throw 'Release digest mismatch' }
+            Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP $out)
+          }
+          Get-ReleaseZip 'qemu-v11.1.3-1' 'windows-x64' 'ec0f23ededcf0109defa38da9c9798db32ef4f5e32594565d64d59ce367054cb' 'qemu'
+          Get-ReleaseZip 'linux-v20261127.3' 'x86_64' 'c890d0fe17b7b3e0f6f20ec6636bb8db2d69269d770c85282af08f9bcad15af9' 'image'
+      - name: Boot the release as a local standard user
+        shell: pwsh
+        run: |
+          ./windows-release-test/run-ordinary-windows.ps1 -QemuDir "$env:RUNNER_TEMP/qemu" -ImageDir "$env:RUNNER_TEMP/image" -Logs "$env:RUNNER_TEMP/release-results"
+      - name: Record public boot checks
+        if: always()
+        id: summary
+        shell: pwsh
+        run: |
+          $p = Join-Path $env:RUNNER_TEMP 'release-results/result.txt'
+          $rows = if (Test-Path -LiteralPath $p) { Get-Content -LiteralPath $p } else { 'No guest results' }
+          $rows | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+          "text<<END_BOOT_CHECKS" >> $env:GITHUB_OUTPUT
+          $rows >> $env:GITHUB_OUTPUT
+          "END_BOOT_CHECKS" >> $env:GITHUB_OUTPUT
+  results:
+    if: always() && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    needs: boot
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the test verdict
+        env:
+          BOOT: ${{ needs.boot.result }}
+          SUMMARY: ${{ needs.boot.outputs.summary }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release-results
+          printf 'boot=%s\n' "$BOOT" > release-results/RESULT.txt
+          printf '%s\n' "$SUMMARY" > release-results/boot.txt
+          bash ci/publish-results.sh windows-release-test release-results

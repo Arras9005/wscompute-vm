@@ -23,6 +23,10 @@
 - QEMU 的源码包核对官方签名（指纹写在 `qemu/config`），和编好的程序放在同一个 Release 里。
 - 每个 Release 带 `SHA256SUMS`。**本地算力站只认它自己代码里写死的哈希**，这里的 `SHA256SUMS` 只作参考：仓库公开，算力站不信任它。
 
+## 在 Windows 上测试发布版本
+
+`windows-release-test` 在标准 Windows 测试机上下载指定版本的 QEMU 和系统镜像，核对两个 ZIP 的 SHA-256，以临时普通账号连续开机两次，使用镜像自带的开机核对模式检查工作盘、网卡和隔离设置。结果在 `ci-results` 分支的 `windows-release-test/LATEST` 指向的目录。每次记录实际使用 WHPX 或 TCG。
+
 ## 自己构建
 
 系统盘（要 Docker，以能用 `--privileged` 的账号）：
