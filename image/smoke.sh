@@ -81,6 +81,8 @@ for n in 1 2 4; do
     expect $n python 42
     expect $n gcc ok
     expect $n lang_zh 0
+    expect $n apt_leftover 0
+    expect $n resolv none
 done
 expect 1 work_state new
 expect 2 work_state clean

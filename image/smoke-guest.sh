@@ -32,6 +32,9 @@ say dns "$(getent hosts deb.debian.org >/dev/null 2>&1 && echo resolved || echo 
 say net "$(curl -s -m 5 -o /dev/null https://1.1.1.1 && echo connected || echo fail)"
 say python "$(python3 -c 'print(6*7)' 2>&1)"
 say gcc "$(printf 'int main(){return 0;}' | gcc -x c -o /tmp/t - 2>&1 && /tmp/t && echo ok)"
+# 构建时的东西不能带进来：下载的安装包、包列表、构建机的 resolv.conf
+say apt_leftover "$(ls /var/cache/apt/archives/*.deb /var/lib/apt/lists/*_Packages* 2>/dev/null | wc -l)"
+say resolv "$( [ -e /etc/resolv.conf ] && echo present || echo none)"
 say lang_zh "$(LANG=zh_CN.UTF-8 locale 2>&1 | grep -c 'Cannot set' )"
 n=$(cat /home/dev/.smoke-boots 2>/dev/null || echo 0)
 n=$((n + 1))
