@@ -1,0 +1,588 @@
+Using './build' as the directory for build output
+python determined to be '/ucrt64/bin/python3'
+python version: Python 3.14.10
+mkvenv: Creating non-isolated virtual environment at 'pyvenv'
+mkvenv: checking for meson>=1.5.0
+mkvenv: checking for pycotap>=1.1.0
+mkvenv: installing meson==1.11.1, pycotap==1.3.1
+mkvenv: checking for qemu.qmp>=0.0.5
+mkvenv: checking for setuptools>=44.1.1
+mkvenv: checking for wheel>=0.34.2
+mkvenv: checking for pip>=20.3.4
+mkvenv: installing qemu.qmp==0.0.6, setuptools>=44.1.1, wheel>=0.34.2, pip>=20.3.4
+mkvenv: installing D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/python
+Initialized empty Git repository in /tmp/tmp.gYntijUl3y/qemu-11.1.3/subprojects/dtc/.git/
+From https://gitlab.com/qemu-project/dtc
+ * branch            b6910bec11614980a21e46fbccc35934b671bd81 -> FETCH_HEAD
+HEAD is now at b6910be Bump version to v1.6.1
+The Meson build system
+Version: 1.11.1
+Source dir: D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3
+Build dir: D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build
+Build type: native build
+Project name: qemu
+Project version: 11.1.3
+C compiler for the host machine: cc -m64 (gcc 16.2.0 "cc (Rev7, Built by MSYS2 project) 16.2.0")
+C linker for the host machine: cc -m64 ld.bfd 2.47.20260726
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program scripts/symlink-install-tree.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/symlink-install-tree.py)
+Program sh found: YES (D:\a\_temp\msys64\usr\bin/sh.EXE)
+Program python3 found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe)
+C++ compiler for the host machine: c++ -m64 (gcc 16.2.0 "c++ (Rev7, Built by MSYS2 project) 16.2.0")
+C++ linker for the host machine: c++ -m64 ld.bfd 2.47.20260726
+Compiler for language rust skipped: feature rust disabled
+Program iasl found: NO
+Program bzip2 found: YES (D:\a\_temp\msys64\ucrt64\bin/bzip2.EXE)
+Checking for size of "void *" : 8 
+Compiler for C supports arguments -fno-link-libatomic: YES 
+Compiler for C supports arguments -fno-pie: YES 
+Compiler for C supports arguments -no-pie: YES 
+Compiler for C supports link arguments -Wl,-z,relro: NO 
+Compiler for C supports link arguments -Wl,-z,now: NO 
+Compiler for C supports link arguments -Wl,--no-seh: YES 
+Compiler for C supports link arguments -Wl,--nxcompat: YES 
+Compiler for C supports link arguments -Wl,--dynamicbase: YES 
+Compiler for C supports link arguments -Wl,--high-entropy-va: YES 
+Checking if "-fzero-call-used-regs=used-gpr" compiles: YES 
+Compiler for C supports arguments -mcx16: YES 
+Compiler for C supports arguments -msse2: YES 
+Compiler for C supports arguments -fno-link-libatomic: YES (cached)
+Compiler for C supports arguments -D_GNU_SOURCE: YES 
+Compiler for C supports arguments -D_FILE_OFFSET_BITS=64: YES 
+Compiler for C supports arguments -D_LARGEFILE_SOURCE: YES 
+Compiler for C supports arguments -fno-strict-aliasing: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -fwrapv: YES 
+Compiler for C supports arguments -fno-pie: YES (cached)
+Compiler for C supports arguments -no-pie: YES (cached)
+Compiler for C supports arguments -ftrivial-auto-var-init=zero: YES 
+Compiler for C supports arguments -fzero-init-padding-bits=all: YES 
+Compiler for C supports arguments -fzero-call-used-regs=used-gpr: YES 
+Compiler for C supports arguments -Wempty-body: YES 
+Compiler for C supports arguments -Wendif-labels: YES 
+Compiler for C supports arguments -Wexpansion-to-defined: YES 
+Compiler for C supports arguments -Wformat-overflow=2: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Wformat-y2k: YES 
+Compiler for C supports arguments -Wignored-qualifiers: YES 
+Compiler for C supports arguments -Wimplicit-fallthrough=2: YES 
+Compiler for C supports arguments -Winit-self: YES 
+Compiler for C supports arguments -Wmissing-format-attribute: YES 
+Compiler for C supports arguments -Wmissing-prototypes: YES 
+Compiler for C supports arguments -Wnested-externs: YES 
+Compiler for C supports arguments -Wold-style-declaration: YES 
+Compiler for C supports arguments -Wold-style-definition: YES 
+Compiler for C supports arguments -Wredundant-decls: YES 
+Compiler for C supports arguments -Wshadow=local: YES 
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Compiler for C supports arguments -Wtype-limits: YES 
+Compiler for C supports arguments -Wundef: YES 
+Compiler for C supports arguments -Wvla: YES 
+Compiler for C supports arguments -Wwrite-strings: YES 
+Compiler for C supports arguments -Wno-gnu-variable-sized-type-not-at-end: NO 
+Compiler for C supports arguments -Wno-initializer-overrides: NO 
+Compiler for C supports arguments -Wno-missing-include-dirs: YES 
+Compiler for C supports arguments -Wno-psabi: YES 
+Compiler for C supports arguments -Wno-shift-negative-value: YES 
+Compiler for C supports arguments -Wno-string-plus-int: NO 
+Compiler for C supports arguments -Wno-tautological-type-limit-compare: NO 
+Compiler for C supports arguments -Wno-typedef-redefinition: NO 
+Compiler for C++ supports arguments -mcx16: YES 
+Compiler for C++ supports arguments -msse2: YES 
+Compiler for C++ supports arguments -fno-link-libatomic: YES 
+Compiler for C++ supports arguments -D_GNU_SOURCE: YES 
+Compiler for C++ supports arguments -D_FILE_OFFSET_BITS=64: YES 
+Compiler for C++ supports arguments -D_LARGEFILE_SOURCE: YES 
+Compiler for C++ supports arguments -fno-strict-aliasing: YES 
+Compiler for C++ supports arguments -fno-common: YES 
+Compiler for C++ supports arguments -fwrapv: YES 
+Compiler for C++ supports arguments -fno-pie: YES 
+Compiler for C++ supports arguments -no-pie: YES 
+Compiler for C++ supports arguments -ftrivial-auto-var-init=zero: YES 
+Compiler for C++ supports arguments -fzero-init-padding-bits=all: YES 
+Compiler for C++ supports arguments -fzero-call-used-regs=used-gpr: YES 
+Compiler for C++ supports arguments -D__STDC_LIMIT_MACROS: YES 
+Compiler for C++ supports arguments -D__STDC_CONSTANT_MACROS: YES 
+Compiler for C++ supports arguments -D__STDC_FORMAT_MACROS: YES 
+Compiler for C++ supports arguments -Wempty-body: YES 
+Compiler for C++ supports arguments -Wendif-labels: YES 
+Compiler for C++ supports arguments -Wexpansion-to-defined: YES 
+Compiler for C++ supports arguments -Wformat-overflow=2: YES 
+Compiler for C++ supports arguments -Wformat-security: YES 
+Compiler for C++ supports arguments -Wformat-y2k: YES 
+Compiler for C++ supports arguments -Wignored-qualifiers: YES 
+Compiler for C++ supports arguments -Wimplicit-fallthrough=2: YES 
+Compiler for C++ supports arguments -Winit-self: YES 
+Compiler for C++ supports arguments -Wmissing-format-attribute: YES 
+Compiler for C++ supports arguments -Wmissing-prototypes: NO 
+Compiler for C++ supports arguments -Wnested-externs: NO 
+Compiler for C++ supports arguments -Wold-style-declaration: NO 
+Compiler for C++ supports arguments -Wold-style-definition: NO 
+Compiler for C++ supports arguments -Wredundant-decls: YES 
+Compiler for C++ supports arguments -Wshadow=local: YES 
+Compiler for C++ supports arguments -Wstrict-prototypes: NO 
+Compiler for C++ supports arguments -Wtype-limits: YES 
+Compiler for C++ supports arguments -Wundef: YES 
+Compiler for C++ supports arguments -Wvla: YES 
+Compiler for C++ supports arguments -Wwrite-strings: YES 
+Compiler for C++ supports arguments -Wno-gnu-variable-sized-type-not-at-end: NO 
+Compiler for C++ supports arguments -Wno-initializer-overrides: NO 
+Compiler for C++ supports arguments -Wno-missing-include-dirs: YES 
+Compiler for C++ supports arguments -Wno-psabi: YES 
+Compiler for C++ supports arguments -Wno-shift-negative-value: YES 
+Compiler for C++ supports arguments -Wno-string-plus-int: NO 
+Compiler for C++ supports arguments -Wno-tautological-type-limit-compare: NO 
+Compiler for C++ supports arguments -Wno-typedef-redefinition: NO 
+Program cgcc skipped: feature sparse disabled
+Library m found: YES
+Run-time dependency threads found: YES
+Library util found: NO
+Program midl found: NO
+Program widl found: NO
+Library pathcch found: YES
+Library synchronization found: YES
+Library ws2_32 found: YES
+Library winmm found: YES
+Windows resource compiler: GNU windres (GNU Binutils) 2.47.20260726
+Has header "winhvplatform.h" : YES 
+Found pkg-config: YES (D:\a\_temp\msys64\ucrt64\bin/pkg-config.EXE) 3.0.11
+Run-time dependency glib-2.0 found: YES 2.90.2
+Dependency gio-2.0 for host machine skipped: feature gio disabled
+Program scripts/xml-preprocess.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/xml-preprocess.py)
+Dependency pixman-1 for host machine skipped: feature pixman disabled
+Run-time dependency zlib found: YES 1.4
+Library aio skipped: feature linux_aio disabled
+Dependency liburing for host machine skipped: feature linux_io_uring disabled
+Dependency libnfs for host machine skipped: feature libnfs disabled
+Dependency appleframeworks(modules: Cocoa, CoreVideo, QuartzCore) for host machine skipped: feature cocoa disabled
+Dependency appleframeworks(modules: vmnet) for host machine skipped: feature vmnet disabled
+Dependency libseccomp for host machine skipped: feature seccomp disabled
+Library cap-ng skipped: feature cap_ng disabled
+Dependency xkbcommon for host machine skipped: feature xkbcommon disabled
+Dependency slirp for host machine skipped: feature slirp disabled
+Library vdeplug skipped: feature vde disabled
+Dependency libpulse for host machine skipped: feature pa disabled
+Dependency alsa for host machine skipped: feature alsa disabled
+Dependency jack for host machine skipped: feature jack disabled
+Dependency libpipewire-0.3 for host machine skipped: feature pipewire disabled
+Dependency sndio for host machine skipped: feature sndio disabled
+Dependency spice-protocol for host machine skipped: feature spice_protocol disabled
+Dependency libiscsi for host machine skipped: feature libiscsi disabled
+Dependency libzstd for host machine skipped: feature zstd disabled
+Dependency qpl for host machine skipped: feature qpl disabled
+Dependency libwd for host machine skipped: feature uadk disabled
+Dependency libwd_comp for host machine skipped: feature uadk disabled
+Dependency qatzip for host machine skipped: feature qatzip disabled
+Dependency virglrenderer for host machine skipped: feature virglrenderer disabled
+Dependency rutabaga_gfx_ffi for host machine skipped: feature rutabaga_gfx disabled
+Dependency blkio for host machine skipped: feature blkio disabled
+Dependency libcurl for host machine skipped: feature curl disabled
+Dependency igvm for host machine skipped: feature igvm disabled
+Library brlapi skipped: feature brlapi disabled
+Dependency sdl2 for host machine skipped: feature sdl disabled
+Library rados skipped: feature rbd disabled
+Library rbd skipped: feature rbd disabled
+Dependency libssh for host machine skipped: feature libssh disabled
+Library bz2 skipped: feature bzip2 disabled
+Library lzfse skipped: feature lzfse disabled
+Has header "dsound.h" : YES 
+Dependency appleframeworks(modules: CoreAudio) for host machine skipped: feature coreaudio disabled
+Dependency epoxy for host machine skipped: feature opengl disabled
+Has header "epoxy/egl.h" with dependency epoxy: NO 
+Dependency libcbor for host machine skipped: feature libcbor disabled
+Dependency libgcrypt for host machine skipped: feature gcrypt disabled
+Dependency nettle for host machine skipped: feature nettle disabled
+Dependency capstone for host machine skipped: feature capstone disabled
+Run-time dependency gmp found: YES 6.3.0
+Run-time dependency x11 found: NO  (tried pkg-config)
+Library pam skipped: feature auth_pam disabled
+Library snappy skipped: feature snappy disabled
+Library lzo2 skipped: feature lzo disabled
+Library numa skipped: feature numa disabled
+Library fdt found: NO
+
+Executing subproject dtc 
+
+dtc| Project name: dtc
+dtc| Project version: 1.6.0
+dtc| C compiler for the host machine: cc -m64 (gcc 16.2.0 "cc (Rev7, Built by MSYS2 project) 16.2.0")
+dtc| C linker for the host machine: cc -m64 ld.bfd 2.47.20260726
+dtc| Compiler for C supports arguments -Wpointer-arith: YES
+dtc| Compiler for C supports arguments -Wcast-qual: YES
+dtc| Compiler for C supports arguments -Wnested-externs: YES (cached)
+dtc| Compiler for C supports arguments -Wstrict-prototypes: YES (cached)
+dtc| Compiler for C supports arguments -Wmissing-prototypes: YES (cached)
+dtc| Compiler for C supports arguments -Wredundant-decls: YES (cached)
+dtc| Compiler for C supports arguments -Wshadow: YES
+dtc| Dependency yaml-0.1 for host machine skipped: feature yaml disabled
+dtc| Dependency valgrind for host machine skipped: feature valgrind disabled
+dtc| Program python found: NO (disabled by: python )
+dtc| Program swig skipped: feature python disabled
+dtc| Found git repository at D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/subprojects/dtc
+dtc| Compiler for C supports link arguments -Wl,--version-script=D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/subprojects/dtc/libfdt/version.lds: YES
+dtc| Found pkg-config: YES (D:\a\_temp\msys64\ucrt64\bin/pkg-config.EXE) 3.0.11
+dtc| Build targets in project: 3
+dtc| Subproject dtc finished.
+
+Library rdmacm skipped: feature rdma disabled
+Library ibverbs skipped: feature rdma disabled
+Dependency libcacard for host machine skipped: feature smartcard disabled
+Dependency u2f-emu for host machine skipped: feature u2f disabled
+Dependency canokey-qemu for host machine skipped: feature canokey disabled
+Dependency libusbredirparser-0.5 for host machine skipped: feature usb_redir disabled
+Dependency libusb-1.0 for host machine skipped: feature libusb disabled
+Dependency libpmem for host machine skipped: feature libpmem disabled
+Dependency libdaxctl for host machine skipped: feature libdaxctl disabled
+Dependency libkeyutils for host machine skipped: feature libkeyutils disabled
+Checking for function "gettid" : NO 
+Dependency libselinux for host machine skipped: feature selinux disabled
+Dependency fuse3 for host machine skipped: feature fuse disabled
+Dependency libbpf for host machine skipped: feature bpf disabled
+Dependency libdw for host machine skipped: feature libdw disabled
+Has header "linux/magic.h" : NO 
+Has header "linux/btrfs.h" : NO 
+Has header "libdrm/drm.h" : NO 
+Has header "linux/openat2.h" : NO 
+Has header "pty.h" : NO 
+Has header "sys/disk.h" : NO 
+Has header "sys/ioccom.h" : NO 
+Has header "sys/kcov.h" : NO 
+Has header "afunix.h" : YES 
+Checking for function "close_range" : NO 
+Checking for function "accept4" : NO 
+Checking for function "clock_adjtime" : NO 
+Checking for function "dup3" : NO 
+Checking for function "fallocate" : NO 
+Checking for function "posix_fallocate" : NO 
+Checking for function "sched_getcpu" : NO 
+Checking for function "posix_memalign" : NO 
+Checking for function "_aligned_malloc" : YES 
+Checking for function "valloc" : NO 
+Checking for function "memalign" : NO 
+Checking for function "ppoll" : NO 
+Checking for function "preadv" : NO 
+Checking for function "pthread_fchdir_np" : NO 
+Checking for function "sendfile" : NO 
+Checking for function "setns" : NO 
+Checking for function "syncfs" : NO 
+Checking for function "sync_file_range" : NO 
+Checking for function "timerfd_create" : NO 
+Checking for function "getloadavg" : NO 
+Checking for function "htonll" : NO 
+Checking for function "copy_file_range" : NO 
+Checking for function "getifaddrs" : NO 
+Checking for function "openpty" with dependency -lutil: NO 
+Checking for function "strchrnul" : NO 
+Checking for function "system" : YES 
+Header "sys/inotify.h" has symbol "inotify_init1" : NO 
+Header "linux/blkzoned.h" has symbol "BLKOPENZONE" : NO 
+Header "linux/falloc.h" has symbol "FALLOC_FL_PUNCH_HOLE" : NO 
+Header "linux/falloc.h" has symbol "FALLOC_FL_ZERO_RANGE" : NO 
+Has header "linux/fiemap.h" : NO 
+Header "sched.h" has symbol "getcpu" : NO 
+Checking for function "getrandom" : NO 
+Header "sys/prctl.h" has symbol "PR_SET_TIMERSLACK" : NO 
+Header "linux/rtnetlink.h" has symbol "IFLA_PROTO_DOWN" : NO 
+Header "sys/sysmacros.h" has symbol "makedev" : NO 
+Header "getopt.h" has symbol "optreset" : NO 
+Header "netinet/in.h" has symbol "IPPROTO_MPTCP" : NO 
+Header "netinet/tcp.h" has symbol "TCP_KEEPCNT" : NO 
+Checking if "Win32 TCP_KEEPCNT" compiles: YES 
+Header "netinet/tcp.h" has symbol "TCP_KEEPIDLE" : NO 
+Header "netinet/tcp.h" has symbol "TCP_KEEPALIVE" : NO 
+Checking if "Win32 TCP_KEEPIDLE" compiles: YES 
+Header "netinet/tcp.h" has symbol "TCP_KEEPINTVL" : NO 
+Checking if "Win32 TCP_KEEPINTVL" compiles: YES 
+Checking whether type "struct sigevent" has member "sigev_notify_thread_id" : NO 
+Checking whether type "struct stat" has member "st_atim" : NO 
+Checking whether type "struct blk_zone" has member "capacity" : NO 
+Checking for type "struct iovec" : NO 
+Checking for type "struct utmpx" : NO 
+Header "asm/hwprobe.h" has symbol "RISCV_HWPROBE_EXT_ZBA" : NO 
+Header "linux/vm_sockets.h" has symbol "AF_VSOCK" : NO 
+Has header "vscoordint.h" : NO 
+Checking if "_lock_file and _unlock_file" links: YES 
+Checking if "mingw setjmp and longjmp" links: NO 
+Program scripts/minikconf.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/minikconf.py)
+Configuring x86_64-softmmu-config-target.h using configuration
+Configuring x86_64-softmmu-config-devices.mak with command
+Reading depfile: D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/meson-private/x86_64-softmmu-config-devices.mak.d
+Configuring x86_64-softmmu-config-devices.h using configuration
+Program scripts/make-config-poison.sh found: YES (sh D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/make-config-poison.sh)
+Configuring config-host.h using configuration
+Configuring run using configuration
+Program scripts/hxtool found: YES (sh D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/hxtool)
+Program scripts/shaderinclude.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/shaderinclude.py)
+Program scripts/qapi-gen.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/qapi-gen.py)
+Program scripts/qemu-version.sh found: YES (sh D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/qemu-version.sh)
+
+Executing subproject keycodemapdb 
+
+keycodemapdb| Project name: keycodemapdb
+keycodemapdb| Project version: undefined
+keycodemapdb| Program tools/keymap-gen found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/subprojects/keycodemapdb/tools/keymap-gen)
+keycodemapdb| Build targets in project: 449
+keycodemapdb| Subproject keycodemapdb finished.
+
+Program scripts/decodetree.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/decodetree.py)
+Program ../scripts/feature_to_c.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/gdbstub/../scripts/feature_to_c.py)
+Program ../scripts/modules/module_block.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/block/../scripts/modules/module_block.py)
+Program ../scripts/block-coroutine-wrapper.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/block/../scripts/block-coroutine-wrapper.py)
+Program scripts/modinfo-collect.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/modinfo-collect.py)
+Program scripts/modinfo-generate.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/modinfo-generate.py)
+Program scripts/rust/rust_root_crate.sh found: YES (sh D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/rust/rust_root_crate.sh)
+Configuring 50-edk2-i386-secure.json using configuration
+Configuring 50-edk2-x86_64-secure.json using configuration
+Configuring 60-edk2-aarch64.json using configuration
+Configuring 60-edk2-arm.json using configuration
+Configuring 60-edk2-i386.json using configuration
+Configuring 60-edk2-x86_64.json using configuration
+Configuring 60-edk2-loongarch64.json using configuration
+Configuring 60-edk2-riscv64.json using configuration
+Program dtc found: NO
+Program qemu-keymap found: NO
+Program D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/sphinx-build skipped: feature docs disabled
+Program D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/decodetree.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/decodetree.py)
+Program diff found: YES (D:\a\_temp\msys64\usr\bin/diff.EXE)
+Program dbus-daemon found: NO
+Run-time dependency sysprof-capture-4 found: NO  (tried pkg-config)
+Run-time dependency glib-2.0 found: YES 2.90.2
+Program initrd-stress.sh found: YES (sh D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/tests/migration-stress/initrd-stress.sh)
+Program scripts/nsis.py found: YES (D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/nsis.py)
+Build targets in project: 714
+
+qemu 11.1.3
+
+  Build environment
+    Build directory                 : D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build
+    Source path                     : D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3
+    Download dependencies           : YES
+
+  Directories
+    Install prefix                  : c:/
+    BIOS directory                  : share/
+    firmware path                   : share/qemu-firmware
+    binary directory                : c:/.
+    library directory               : c:/lib
+    module directory                : lib/
+    libexec directory               : c:/libexec
+    include directory               : c:/include
+    config directory                : c:/etc
+    local state directory           : queried at runtime
+    Doc directory                   : c:/share/doc
+
+  Host binaries
+    python                          : D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe (version: 3.14)
+    sphinx-build                    : NO
+    gdb                             : 
+    iasl                            : NO
+    genisoimage                     : 
+
+  Configurable features
+    Documentation                   : NO
+    system-mode emulation           : YES
+    user-mode emulation             : NO
+    block layer                     : YES
+    Install blobs                   : YES
+    module support                  : NO
+    fuzzing support                 : NO
+    Audio drivers                   : dsound
+    Trace backends                  : log
+    QOM debugging                   : YES
+    Relocatable install             : YES
+    vhost-kernel support            : NO
+    vhost-net support               : NO
+    vhost-user support              : NO
+    vhost-user-crypto support       : NO
+    vhost-user-blk server support   : NO
+    vhost-vdpa support              : NO
+    build guest agent               : NO
+
+  Compilation
+    host CPU                        : x86_64
+    host endianness                 : little
+    C compiler                      : cc -m64
+    Host C compiler                 : cc -m64
+    C++ compiler                    : c++ -m64
+    Objective-C compiler            : NO
+    Rust support                    : NO
+    CFLAGS                          : -g -O2
+    CXXFLAGS                        : -g -O2
+    QEMU_CFLAGS                     : -mcx16 -msse2 -fno-link-libatomic -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -fno-pie -no-pie -ftrivial-auto-var-init=zero -fzero-init-padding-bits=all -fzero-call-used-regs=used-gpr
+    QEMU_CXXFLAGS                   : -mcx16 -msse2 -fno-link-libatomic -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -fno-pie -no-pie -ftrivial-auto-var-init=zero -fzero-init-padding-bits=all -fzero-call-used-regs=used-gpr -D__STDC_LIMIT_MACROS -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS
+    QEMU_LDFLAGS                    : -Wl,--no-seh -Wl,--nxcompat -Wl,--dynamicbase -Wl,--high-entropy-va
+    link-time optimization (LTO)    : NO
+    PIE                             : NO
+    static build                    : NO
+    malloc trim support             : NO
+    membarrier                      : NO
+    debug graph lock                : NO
+    debug stack usage               : NO
+    mutex debugging                 : NO
+    memory allocator                : system
+    avx2 optimization               : YES
+    avx512bw optimization           : YES
+    gcov                            : NO
+    thread sanitizer                : NO
+    CFI support                     : NO
+    strip binaries                  : NO
+    sparse                          : NO
+    mingw32 support                 : YES
+
+  Cross compilers
+    x86_64                          : cc
+
+  Targets and accelerators
+    KVM support                     : NO
+    Nitro support                   : NO
+    HVF support                     : NO
+    WHPX support                    : YES
+    NVMM support                    : NO
+    MSHV support                    : NO
+    Xen support                     : NO
+    Xen emulation                   : NO
+    TCG support                     : YES
+    TCG backend                     : native (x86_64)
+    TCG plugins                     : NO
+    TCG debug enabled               : NO
+    target list                     : x86_64-softmmu
+    default devices                 : YES
+    out of process emulation        : NO
+    vfio-user server                : NO
+
+  Block layer support
+    coroutine backend               : windows
+    coroutine pool                  : YES
+    Block whitelist (rw)            : 
+    Block whitelist (ro)            : 
+    Use block whitelist in tools    : NO
+    VirtFS (9P) support             : NO
+    replication support             : NO
+    bochs support                   : NO
+    cloop support                   : NO
+    dmg support                     : NO
+    qcow v1 support                 : NO
+    vdi support                     : NO
+    vhdx support                    : NO
+    vmdk support                    : NO
+    vpc support                     : NO
+    vvfat support                   : NO
+    qed support                     : NO
+    parallels support               : NO
+    FUSE exports                    : NO
+    VDUSE block exports             : NO
+
+  Crypto
+    TLS priority                    : NORMAL
+    GNUTLS support                  : NO
+    libgcrypt                       : NO
+    nettle                          : NO
+    SM4 ALG support                 : NO
+    SM3 ALG support                 : NO
+    AF_ALG support                  : NO
+    rng-none                        : NO
+    Linux keyring                   : NO
+    Linux keyutils                  : NO
+
+  User interface
+    D-Bus display                   : NO
+    SDL support                     : NO
+    SDL image support               : NO
+    GTK support                     : NO
+    pixman                          : NO
+    VTE support                     : NO
+    PNG support                     : NO
+    VNC support                     : NO
+    VNC D-Bus server (qemu-vnc)     : NO
+    spice protocol support          : NO
+    curses support                  : NO
+    brlapi support                  : NO
+
+  Graphics backends
+    VirGL support                   : NO
+    Rutabaga support                : NO
+
+  Audio backends
+    DirectSound support             : YES
+    PipeWire support                : NO
+    JACK support                    : NO
+
+  Network backends
+    AF_XDP support                  : NO
+    passt support                   : NO
+    slirp support                   : NO
+    vde support                     : NO
+    netmap support                  : NO
+    l2tpv3 support                  : NO
+
+  Dependencies
+    libtasn1                        : NO
+    PAM                             : NO
+    iconv support                   : NO
+    blkio support                   : NO
+    curl support                    : NO
+    Multipath support               : NO
+    Linux AIO support               : NO
+    Linux io_uring support          : NO
+    ATTR/XATTR support              : NO
+    RDMA support                    : NO
+    fdt support                     : internal
+    libcap-ng support               : NO
+    bpf support                     : NO
+    rbd support                     : NO
+    smartcard support               : NO
+    U2F support                     : NO
+    libusb                          : NO
+    usb net redir                   : NO
+    OpenGL support (epoxy)          : NO
+    GBM                             : NO
+    libiscsi support                : NO
+    libnfs support                  : NO
+    seccomp support                 : NO
+    hv-balloon support              : NO
+    TPM support                     : NO
+    IGVM support                    : NO
+    libssh support                  : NO
+    lzo support                     : NO
+    snappy support                  : NO
+    bzip2 support                   : NO
+    lzfse support                   : NO
+    zstd support                    : NO
+    Query Processing Library support: NO
+    UADK Library support            : NO
+    qatzip support                  : NO
+    NUMA host support               : NO
+    capstone                        : NO
+    libpmem support                 : NO
+    libdaxctl support               : NO
+    libcbor support                 : NO
+    libudev                         : NO
+    FUSE lseek                      : NO
+    selinux                         : NO
+    libdw                           : NO
+    valgrind                        : NO
+
+  Subprojects
+    dtc                             : YES
+    keycodemapdb                    : YES
+
+  User defined options
+    Native files                    : config-meson.cross
+                                      D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/configs/meson/windows.txt
+    auto_features                   : disabled
+    b_pie                           : false
+    docs                            : disabled
+    tools                           : enabled
+    werror                          : false
+    whpx                            : enabled
+
+Found ninja-1.13.2 at D:/a/_temp/msys64/ucrt64/bin/ninja.EXE
+Running postconf script 'D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/build/pyvenv/bin/python.exe D:/a/_temp/msys64/tmp/tmp.gYntijUl3y/qemu-11.1.3/scripts/symlink-install-tree.py'
+changing dir to build for make "qemu-system-x86_64.exe qemu-img.exe"...
+make[1]: Entering directory '/tmp/tmp.gYntijUl3y/qemu-11.1.3/build'
+Makefile:284: /tmp/tmp.gYntijUl3y/qemu-11.1.3/tests/lcitool/Makefile.include: No such file or directory
+make[1]: *** No rule to make target '/tmp/tmp.gYntijUl3y/qemu-11.1.3/tests/lcitool/Makefile.include'.  Stop.
+make[1]: *** Waiting for unfinished jobs....
+make[1]: Leaving directory '/tmp/tmp.gYntijUl3y/qemu-11.1.3/build'
+make: *** [GNUmakefile:6: build] Error 2
