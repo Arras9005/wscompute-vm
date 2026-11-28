@@ -14,7 +14,9 @@ $report = Join-Path $reportDir 'result.txt'
 $phase = 'setup'
 $user = $null
 $baseCreated = $false
-$taskCreated = $false
+$child = $null
+$secure = $null
+$diagnostics = @()
 $haveReport = $false
 $passed = $false
 $clean = $true
@@ -25,7 +27,14 @@ try {
     $password = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)) + 'aA1!'
     $secure = ConvertTo-SecureString $password -AsPlainText -Force
     $user = New-LocalUser -Name $name -Password $secure
+    $password = $null
     $sid = $user.SID.Value
+    $phase = 'ordinary-group'
+    $users = Get-LocalGroup -SID 'S-1-5-32-545'
+    if (!(Get-LocalGroupMember -Group $users -Member $user -ErrorAction SilentlyContinue)) {
+        Add-LocalGroupMember -Group $users -Member $user
+    }
+    $phase = 'acl'
     # 不继承宿主配置。普通账号只能读取程序、固件和只读系统盘，只能在 work 里写。
     icacls $base /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' "*${sid}:(OI)(CI)RX" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'acl' }
@@ -38,26 +47,22 @@ try {
     Copy-Item -LiteralPath $ImageDir -Destination (Join-Path $base 'image') -Recurse
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'boot-release-windows.ps1') -Destination (Join-Path $base 'boot.ps1')
 
-    $phase = 'register'
-    $pwsh = (Get-Command pwsh.exe -CommandType Application | Select-Object -First 1).Source
-    $action = New-ScheduledTaskAction -Execute $pwsh -WorkingDirectory $base -Argument '-NoLogo -NoProfile -NonInteractive -File boot.ps1 -QemuDir qemu -ImageDir image -RunDir work'
-    $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 25) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-    Register-ScheduledTask -TaskName $name -User ".\$name" -Password $password -RunLevel Limited -Action $action -Settings $settings | Out-Null
-    $taskCreated = $true
-    $password = $null
-    $secure.Dispose()
-
+    $phase = 'ordinary-logon'
+    $start = [Diagnostics.ProcessStartInfo]::new()
+    $start.FileName = (Get-Command pwsh.exe -CommandType Application | Select-Object -First 1).Source
+    $start.Domain = '.'
+    $start.UserName = $name
+    $start.Password = $secure
+    $start.LoadUserProfile = $true
+    $start.UseShellExecute = $false
+    $start.WorkingDirectory = $base
+    $start.Arguments = '-NoLogo -NoProfile -NonInteractive -File boot.ps1 -QemuDir qemu -ImageDir image -RunDir work'
+    $child = [Diagnostics.Process]::Start($start)
     $phase = 'run'
-    $earliest = (Get-Date).AddSeconds(-2)
-    $deadline = (Get-Date).AddMinutes(26)
-    Start-ScheduledTask -TaskName $name
-    do {
-        Start-Sleep -Seconds 2
-        $info = Get-ScheduledTaskInfo -TaskName $name
-        $state = (Get-ScheduledTask -TaskName $name).State
-        if ($info.LastRunTime -ge $earliest -and $state -eq 'Ready') { break }
-        if ((Get-Date) -gt $deadline) { throw 'timeout' }
-    } while ($true)
+    if (!$child.WaitForExit(25 * 60 * 1000)) {
+        $phase = 'timeout'
+        throw 'timeout'
+    }
 
     $phase = 'report'
     $summary = Get-Item -LiteralPath (Join-Path $run 'result.txt')
@@ -67,17 +72,23 @@ try {
     if (!$records.Count -or @($records | Where-Object { $_ -cnotmatch $allow }).Count) { throw 'invalid summary' }
     Set-Content -LiteralPath $report -Value $records
     $haveReport = $true
-    $passed = $info.LastTaskResult -eq 0 -and $records -ccontains 'result=pass'
+    $passed = $child.ExitCode -eq 0 -and $records -ccontains 'result=pass'
 } catch {
-    # Windows 的原始异常通常含本地目录、临时账号或用户名，仅留下固定步骤名。
+    # 仅转交数值错误码，原始异常可能带临时账号或本地路径。
+    $cause = $_.Exception.GetBaseException()
+    $diagnostics = @("hresult=$($cause.HResult)")
+    if ($cause -is [ComponentModel.Win32Exception]) {
+        $diagnostics += "win32_error=$($cause.NativeErrorCode)"
+    }
     Write-Host "release check failed at $phase"
 } finally {
-    if ($taskCreated) {
+    if ($child) {
         try {
-            if ((Get-ScheduledTask -TaskName $name).State -ne 'Ready') { Stop-ScheduledTask -TaskName $name }
-            Unregister-ScheduledTask -TaskName $name -Confirm:$false
+            if (!$child.HasExited) { $child.Kill($true); $null = $child.WaitForExit(10000) }
         } catch { $clean = $false }
+        $child.Dispose()
     }
+    if ($secure) { $secure.Dispose() }
     if ($user) {
         try {
             # 若任务超时，终止该测试账号自己的 QEMU；不要匹配别的用户的虚拟机。
@@ -104,7 +115,7 @@ try {
         try { Remove-Item -LiteralPath $base -Force -Recurse } catch { $clean = $false }
     }
 }
-if (!$haveReport) { Set-Content -LiteralPath $report -Value "wrapper=$phase-failed" }
+if (!$haveReport) { Set-Content -LiteralPath $report -Value (@("wrapper=$phase-failed") + $diagnostics) }
 if (!$clean) { Add-Content -LiteralPath $report -Value 'cleanup=failed' }
 if (!$passed -or !$clean) { exit 1 }
 exit 0
