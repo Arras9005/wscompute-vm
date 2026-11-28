@@ -5,13 +5,18 @@ root=$1
 
 # 1、内核：单独下载、解包，不装 initramfs-tools（initrd 我们自己做，见 initrd.sh）
 meta=linux-image-cloud-$KARCH
-kpkg=$(chroot "$root" apt-cache depends "$meta" | awk '/Depends: linux-image-/{print $2; exit}')
+# awk 不提前退出：开着 pipefail，提前退出会让 apt-cache 收到 SIGPIPE、整条算失败
+kpkg=$(chroot "$root" apt-cache depends "$meta" | awk '/Depends: linux-image-/ && !p {print $2; p=1}')
 [ -n "$kpkg" ] || { echo "找不到 $meta 依赖的内核包" >&2; exit 1; }
 mkdir -p "$root/tmp/k"
 chroot "$root" sh -c "cd /tmp/k && apt-get -q download $kpkg"
 deb=$(ls "$root"/tmp/k/*.deb)
 dpkg-deb -x "$deb" "$root/tmp/k/x"
-moddir=$(ls -d "$root"/tmp/k/x/lib/modules/* "$root"/tmp/k/x/usr/lib/modules/* 2>/dev/null | head -1)
+moddir=
+for d in "$root"/tmp/k/x/usr/lib/modules/* "$root"/tmp/k/x/lib/modules/*; do
+    [ -d "$d" ] && { moddir=$d; break; }
+done
+[ -n "$moddir" ] || { echo "内核包里没有模块目录" >&2; exit 1; }
 kver=$(basename "$moddir")
 cp "$root/tmp/k/x/boot/vmlinuz-$kver" "$OUT/vmlinuz"
 cp "$root/tmp/k/x/boot/config-$kver" "$OUT/kernel-config"

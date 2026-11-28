@@ -13,7 +13,8 @@ bb="$root/usr/bin/busybox"
 [ -f "$bb" ] || bb="$root/bin/busybox"
 cp "$bb" "$ird/bin/busybox"
 # 必须是静态的：initrd 里没有别的库
-if LC_ALL=C file "$ird/bin/busybox" | grep -q 'dynamically linked'; then echo "busybox 不是静态的" >&2; exit 1; fi
+info=$(LC_ALL=C file -b "$ird/bin/busybox")
+case $info in *'statically linked'*|*'static-pie linked'*) ;; *) echo "busybox 不是静态的：$info" >&2; exit 1 ;; esac
 for a in sh mount umount mkdir cat echo ls sleep switch_root insmod blkid poweroff dd tr wc head od \
          chroot chown cp grep hostname ip sync rm test true; do
     ln -s busybox "$ird/bin/$a"
@@ -34,7 +35,7 @@ resolve() {
 for name in $want; do
     pat="/${name//_/[_-]}\\.ko(\\.(xz|zst|gz))?\$"
     if grep -qE "$pat" "$mdir/modules.builtin"; then echo "内建：$name"; continue; fi
-    rel=$(cut -d: -f1 "$mdir/modules.dep" | grep -E "$pat" | head -1)
+    rel=$(cut -d: -f1 "$mdir/modules.dep" | grep -m1 -E "$pat" || true)
     [ -n "$rel" ] || { echo "找不到模块 $name" >&2; exit 1; }
     resolve "$rel"
 done

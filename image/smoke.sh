@@ -41,12 +41,13 @@ boot() {  # boot <序号> <normal|hang>
         kill -9 "$pid"; wait "$pid" || true
         echo "第 $n 次：写文件时强制结束（$((SECONDS - start)) 秒）"
     else
-        timeout 900 qemu-system-x86_64 "${args[@]}"
+        timeout 900 qemu-system-x86_64 "${args[@]}" || echo "第 $n 次：QEMU 退出码 $?"
         echo "第 $n 次：$((SECONDS - start)) 秒关机"
     fi
     tr -d '\r' < "$log" | grep '^SMOKE ' | sed 's/^SMOKE //' > "$logs/smoke-$n.txt" || true
 }
-val() { grep -m1 "^$2=" "$logs/smoke-$1.txt" | cut -d= -f2-; }
+# 少了某一项时报 ✗，不让整个脚本退出
+val() { { grep -m1 "^$2=" "$logs/smoke-$1.txt" 2>/dev/null || true; } | cut -d= -f2-; }
 fail=0
 expect() {  # expect <序号> <键> <期望值>
     local got; got=$(val "$1" "$2")

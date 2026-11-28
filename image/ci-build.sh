@@ -22,5 +22,5 @@ Check-Valid-Until: no
 SRC
 apt-get -o Acquire::Retries=5 update
 DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
-    mmdebstrap squashfs-tools cpio xz-utils zstd gzip zip kmod
+    mmdebstrap squashfs-tools cpio xz-utils zstd gzip zip kmod file
 exec bash "$here/build.sh" "$@"
