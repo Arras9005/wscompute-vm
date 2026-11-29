@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>客机键盘核对</title>
+<style>body{font:26px sans-serif;margin:2rem}input{box-sizing:border-box;width:100%;height:50vh;font:44px sans-serif;padding:1rem}</style>
+<h1>中文、英文键盘输入核对</h1><input aria-label="测试输入" autocomplete="off">
+<script>
+const tab = new URL(location.href).searchParams.get("tab");
+const field = document.querySelector("input");
+function report(value) { fetch("/?seen=" + encodeURIComponent(tab + ":" + value)); }
+field.addEventListener("focus", () => report("focused"));
+field.addEventListener("input", () => report(field.value));
+field.addEventListener("compositionend", () => setTimeout(() => report(field.value), 0));
+report("loaded");
+</script></html>

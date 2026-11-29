@@ -1,0 +1,28 @@
+name: desktop-release-input
+on:
+  push:
+    branches: [main]
+    paths: ['tests/desktop-release/**', '.github/workflows/desktop-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require KVM and install QEMU
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get -qq update && sudo apt-get -qq install -y qemu-system-x86 e2fsprogs unzip >/dev/null
+      - name: Boot releases and type into Chromium
+        run: bash tests/desktop-release/run.sh logs
+      - name: Publish check log and screenshot
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p logs
+          bash ci/publish-results.sh desktop-input logs
