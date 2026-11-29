@@ -2,6 +2,8 @@
 # 桌面层的开机核对：只在测试开机时，由系统盘的 smoke-guest.sh 调（envBuilder 设计 30 二十六·4）。
 # 以 root 在系统盘的根目录里运行，$1 是挂好的桌面层。每行 SMOKE 键=值；截图的 base64 夹在
 # SMOKE-PNG-BEGIN 和 SMOKE-PNG-END 之间。照 Claude 的用法：dev 在 127.0.0.1:3000 起网页服务，桌面的 Chromium 打开它。
+# initrd 可能只导出 /bin。挂载及切根工具在 /usr/sbin。
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 R=$1
 say() { echo "SMOKE $1=$2"; }
 as_dev() { setpriv --reuid=1000 --regid=1000 --clear-groups "$@"; }
@@ -16,7 +18,8 @@ chown -R 1000:1000 /home/dev/site
 as_dev python3 -m http.server 3000 --bind 127.0.0.1 --directory /home/dev/site > /tmp/http.log 2>&1 &
 # 正式版由 vm-agent 建：desk 的家目录在工作盘上（0700），运行目录在内存盘上（0700）
 install -d -m 0700 -o 1001 -g 1001 /home/desk /run/desk
-[ -e /home/desk/.config ] || { cp -a "$R/etc/skel/." /home/desk/ && chown -R 1001:1001 /home/desk; }
+[ -e /home/desk/.config ] || { cp -a "$R/etc/skel/." /home/desk/ && chmod 0700 /home/desk && chown -R 1001:1001 /home/desk; }
+mkfifo -m 0600 /run/desk/open-url && chown 1001:1001 /run/desk/open-url
 LANG=zh_CN.UTF-8 TZ=America/Los_Angeles unshare --mount --propagation private \
     bash "$R/usr/local/lib/wscompute/desk-enter.sh" "$R" /home/desk /run/desk 1920x1080 96 http://127.0.0.1:3000/ > /tmp/desk.log 2>&1 &
 
@@ -26,6 +29,12 @@ say vnc_sock "$(stat -c '%a %u' /run/desk/vnc.sock 2>&1)"
 i=0
 until grep -q 'GET / ' /tmp/http.log 2>/dev/null; do i=$((i + 1)); [ $i -gt 180 ] && break; sleep 1; done
 say page_loaded "$(grep -q 'GET / ' /tmp/http.log && echo yes || echo no)"
+# 一次桌面会话中打开第二个页面，检查已运行的 Chromium 实例实际收到了地址。
+if grep -q 'GET / ' /tmp/http.log; then
+    timeout 5 sh -c 'echo "http://127.0.0.1:3000/?opened=1" > /run/desk/open-url'
+    for _ in $(seq 1 30); do grep -q 'GET /?opened=1 ' /tmp/http.log && break; sleep 1; done
+fi
+say url_opened "$(grep -q 'GET /?opened=1 ' /tmp/http.log && echo yes || echo no)"
 sleep 10
 
 running() {  # running <程序名>：desk 名下有没有这个进程
@@ -42,7 +51,8 @@ for p in /proc/[0-9]*; do
     [ "$(readlink "$p/ns/user")" != "$(readlink /proc/1/ns/user)" ] && sandbox=yes && break
 done
 say chromium_sandbox "$sandbox"
-say chromium_nosandbox_msg "$(grep -c 'No usable sandbox' "/proc/$(pgrep -u 1001 -o -x Xvnc 2>/dev/null || echo 1)/root/tmp/chromium.log" 2>/dev/null || echo 0)"
+clog="/proc/$(pgrep -u 1001 -o -x Xvnc)/root/tmp/chromium.log"
+say chromium_nosandbox_msg "$(if [ -r "$clog" ]; then grep -c 'No usable sandbox' "$clog"; else echo missing; fi)"
 # 虚拟机里只有 dev 的网页服务在听 TCP：Xvnc、输入法、浏览器都不开端口
 say tcp_listen "$(for f in /proc/net/tcp /proc/net/tcp6; do awk 'NR>1 && $4=="0A" {split($2,a,":"); print a[2]}' "$f"; done | while read -r h; do printf '%d\n' "0x$h"; done | sort -un | paste -sd, -)"
 # dev（Claude 的代码）碰不到桌面

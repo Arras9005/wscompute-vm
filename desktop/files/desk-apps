@@ -9,6 +9,15 @@ xsetroot -solid '#2b3a4a'
 fcitx5 -d > /tmp/fcitx5.log 2>&1
 xfwm4 --compositor=off > /tmp/xfwm4.log 2>&1 &
 xfce4-panel > /tmp/panel.log 2>&1 &
+# vm-agent 先检查回环网址，再写入仅 desk 可读的 FIFO。复用当前的用户目录以打开新标签。
+(
+    # Linux 上以读写方式打开 FIFO，最后一个写方退出时仍保持监听。
+    exec 3<>/run/desk/open-url || exit 1
+    while IFS= read -r target <&3; do
+        case "$target" in http://*|https://*) ;; *) continue ;; esac
+        chromium --user-data-dir="$HOME/.config/chromium" --new-tab "$target" 3>&- >> /tmp/chromium.log 2>&1
+    done
+) &
 while :; do
     chromium --user-data-dir="$HOME/.config/chromium" --no-first-run --no-default-browser-check \
         --password-store=basic --start-maximized --force-device-scale-factor="$scale" "$url" >> /tmp/chromium.log 2>&1

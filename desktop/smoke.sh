@@ -35,7 +35,7 @@ timeout 900 qemu-system-x86_64 \
     -rtc base=utc -serial "file:$log" || echo "QEMU 退出码 $?"
 echo "开机到关机 $((SECONDS - start)) 秒"
 tr -d '\r' < "$log" > "$run/console.txt"
-grep '^SMOKE [a-z_A-Z0-9]*=' "$run/console.txt" | sed 's/^SMOKE //' > "$logs/smoke.txt" || true
+grep '^SMOKE [-a-z_A-Z0-9]*=' "$run/console.txt" | sed 's/^SMOKE //' > "$logs/smoke.txt" || true
 grep '^LOG ' "$run/console.txt" > "$logs/desk-logs.txt" || true
 sed -n '/^SMOKE-PNG-BEGIN$/,/^SMOKE-PNG-END$/p' "$run/console.txt" | grep -E '^[A-Za-z0-9+/=]+$' | base64 -d > "$logs/desktop.png" 2>/dev/null || true
 
@@ -50,6 +50,7 @@ expect desk_os "debian 13"
 expect desk_font_zh "Noto Sans CJK SC"
 expect vnc_sock "600 1001"
 expect page_loaded yes
+expect url_opened yes
 for p in Xvnc xfwm4 xfce4-panel fcitx5 chromium; do expect "run_$p" yes; done
 expect chromium_sandbox yes
 expect chromium_nosandbox_msg 0

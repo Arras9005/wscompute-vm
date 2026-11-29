@@ -6,6 +6,8 @@
 # 环境里的 LANG、TZ 原样交给桌面（跟隔离区的设置）。
 # 用 pivot_root 而不是 chroot：在 chroot 里建不了用户命名空间，Chromium 的沙箱要用它。
 set -euo pipefail
+# initrd 可能只导出 /bin。挂载及切根工具在 /usr/sbin。
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 R=$1 home=$2 rund=$3 geo=$4 dpi=$5 url=${6:-about:blank}
 lang=${LANG:-C.UTF-8} tz=${TZ:-UTC}
 case $geo in 1600x900|1920x1080|2560x1440) ;; *) echo "分辨率只能是固定的几档" >&2; exit 2 ;; esac
