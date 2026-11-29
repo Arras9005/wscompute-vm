@@ -19,7 +19,8 @@ verify() (
         --bind 127.0.0.1 --directory /opt/input-check >/tmp/keys-http.log 2>&1 &
     timeout 150 python3 -u /opt/input-check/keys.py
 )
-if verify; then result=pass; else result=fail; fi
+verify
+if [ "$?" = 0 ]; then result=pass; else result=fail; fi
 echo "KEYS=$result"
 tail -30 /tmp/keys-http.log
 # Save the actual desktop pixels in either case for diagnosis.

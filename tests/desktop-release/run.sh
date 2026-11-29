@@ -25,6 +25,7 @@ install -m 0644 "$here/keys.py" "$here/index.html" "$upper/opt/input-check/"
 truncate -s 4G work.raw
 sudo chown -R 0:0 stage
 sudo mkfs.ext4 -q -F -L wscompute-work -d stage work.raw
+sudo rm -rf -- stage
 head -c 32 /dev/urandom > seed
 test -w /dev/kvm || { echo 'KVM unavailable'; exit 1; }
 echo 'QEMU acceleration: KVM (required)'
