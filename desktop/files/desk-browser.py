@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import select
+import signal
 import sys
 import time
 
@@ -23,6 +24,10 @@ def profile_owner():
 
 
 class Disconnected(Exception):
+    pass
+
+
+class CommandError(Exception):
     pass
 
 
@@ -59,18 +64,25 @@ class BrowserPipe:
             reply = self.receive()
             if reply.get("id") == self.seq:
                 if "error" in reply:
-                    raise RuntimeError(method + ": " + str(reply["error"].get("code")))
+                    raise CommandError(method + ": " + str(reply["error"].get("code")))
                 return reply["result"]
 
     def open(self, url):
         target = self.call("Target.createTarget", url=url, background=False)
-        self.call("Target.activateTarget", targetId=target["targetId"])
+        # The owner may close this tab between creation and activation.
+        try:
+            self.call("Target.activateTarget", targetId=target["targetId"])
+        except CommandError:
+            pass
 
     def ready(self):
         while True:
             for t in self.call("Target.getTargets")["targetInfos"]:
                 if t["type"] == "page":
-                    window = self.call("Browser.getWindowForTarget", targetId=t["targetId"])
+                    try:
+                        window = self.call("Browser.getWindowForTarget", targetId=t["targetId"])
+                    except CommandError:
+                        continue
                     if isinstance(window.get("windowId"), int):
                         return
             time.sleep(.2)
@@ -102,7 +114,10 @@ def run_browser(scale, initial, pending):
             partial = b""
             while True:
                 while pending:
-                    browser.open(pending[0])
+                    try:
+                        browser.open(pending[0])
+                    except CommandError as err:
+                        print("桌面未能打开此标签:", err, file=sys.stderr, flush=True)
                     pending.pop(0)
                 ready, _, _ = select.select([read_reply, fifo], [], [])
                 if read_reply in ready:
@@ -113,6 +128,16 @@ def run_browser(scale, initial, pending):
                     for item in records:
                         if len(item) < MAX_URL and item.startswith((b"http://", b"https://")):
                             pending.append(item.decode("utf-8"))
+    except Disconnected:
+        pass
+    except BaseException:
+        # An unexpected controller failure must not wait on a live browser
+        # indefinitely. Kill only the child we started in this desk session.
+        try:
+            os.kill(proc, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        raise
     finally:
         os.close(write_command)
         os.close(read_reply)
@@ -129,9 +154,7 @@ def main():
             time.sleep(.5)
         try:
             run_browser(scale, initial, pending)
-        except Disconnected:
-            pass
-        except (OSError, RuntimeError, ValueError) as err:
+        except (OSError, CommandError, ValueError) as err:
             print("桌面浏览器:", type(err).__name__, str(err)[:160], file=sys.stderr, flush=True)
         initial = "about:blank"
         time.sleep(1)
