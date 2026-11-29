@@ -45,7 +45,9 @@ say font_zh_sans "$(fc-match -f '%{family[0]}' 'sans-serif:lang=zh-cn' 2>&1)"
 say font_zh_serif "$(fc-match -f '%{family[0]}' 'serif:lang=zh-cn' 2>&1)"
 say font_mono "$(fc-match -f '%{family[0]}' monospace 2>&1)"
 fcdir=$(mktemp -d) && chown dev:dev "$fcdir"
-setpriv --reuid=1000 --regid=1000 --clear-groups env HOME="$fcdir" XDG_CACHE_HOME="$fcdir/cache" fc-list >/dev/null 2>&1
+# 先确认 dev 真的列出了中文字体，免得命令没跑起来时「没写缓存」也算过
+zh=$(setpriv --reuid=1000 --regid=1000 --clear-groups env HOME="$fcdir" XDG_CACHE_HOME="$fcdir/cache" fc-list ':lang=zh-cn' family 2>/dev/null | grep -c 'Noto Sans CJK SC')
+say font_dev_zh "$([ "${zh:-0}" -gt 0 ] && echo listed || echo none)"
 say font_user_cache "$(find "$fcdir" -type f | wc -l)"
 rm -rf "$fcdir"
 n=$(cat /home/dev/.smoke-boots 2>/dev/null || echo 0)

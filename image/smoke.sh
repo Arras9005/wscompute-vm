@@ -105,6 +105,7 @@ for n in 1 2 4; do
     expect $n font_zh_sans "Noto Sans CJK SC"
     expect $n font_zh_serif "Noto Serif CJK SC"
     expect $n font_mono "DejaVu Sans Mono"
+    expect $n font_dev_zh listed
     expect $n font_user_cache 0
     expect $n base_packages 3
     expect $n resize2fs present
