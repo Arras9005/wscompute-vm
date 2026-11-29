@@ -22,6 +22,17 @@ var rows = [['屏幕', screen.width + '×' + screen.height + '，缩放 ' + devi
   ['时区', Intl.DateTimeFormat().resolvedOptions().timeZone], ['语言', navigator.languages.join(', ')],
   ['核数', navigator.hardwareConcurrency], ['内存档', navigator.deviceMemory + ' GB'], ['显卡（WebGL）', r],
   ['系统', navigator.platform], ['现在', new Date().toString()]];
+// 回传核对结果，不把客机以外的数据写到日志。
+var checks = {
+  screen: screen.width === 1920 && screen.height === 1080 && devicePixelRatio === 1,
+  locale: navigator.language.toLowerCase() === 'zh-cn',
+  zone: Intl.DateTimeFormat().resolvedOptions().timeZone === 'America/Los_Angeles',
+  gpu: !gl || /swiftshader|llvmpipe|software rasterizer/i.test(r),
+  os: navigator.platform === 'Linux x86_64',
+  cpus: navigator.hardwareConcurrency === 2
+};
+var results = Object.entries(checks).map(function (pair) { return pair[0] + '-' + Number(pair[1]); });
+fetch('/?guest-check=' + results.join('_'));
 var t = document.getElementById('t');
 rows.forEach(function (x) { var tr = t.insertRow(); tr.insertCell().textContent = x[0]; tr.insertCell().textContent = x[1]; });
 </script>

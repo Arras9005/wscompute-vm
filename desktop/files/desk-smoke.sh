@@ -37,6 +37,7 @@ if grep -q 'GET / ' /tmp/http.log; then
 fi
 say url_opened "$(grep -q 'GET /?opened=1 ' /tmp/http.log && echo yes || echo no)"
 sleep 10
+say browser_checks "$(sed -n 's|.*"GET /?guest-check=\([a-z0-9_-]*\) HTTP.*|\1|p' /tmp/http.log | tail -1)"
 say proxy_used "$(grep -q 'CONNECT wscompute-proxy-check.invalid:443 ' /tmp/proxy.log && echo yes || echo no)"
 # 用会话的真实根目录和 desk 的可写缓存查字体，避免只读层内 root 家目录产生诊断。
 x=$(pgrep -u 1001 -o -x Xvnc)
