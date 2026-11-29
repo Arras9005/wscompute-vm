@@ -14,7 +14,7 @@ if (!$mt) { throw 'The Windows 10 or 11 SDK manifest tool is required' }
 $asm1 = 'urn:schemas-microsoft-com:asm.v1'
 $asm3 = 'urn:schemas-microsoft-com:asm.v3'
 $smi = 'http://schemas.microsoft.com/SMI/2019/WindowsSettings'
-$tmp = [IO.Directory]::CreateTempSubdirectory('qemu-manifest-')
+$tmp = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('qemu-manifest-' + [guid]::NewGuid().ToString('N')))
 try {
     foreach ($name in 'qemu-img.exe', 'qemu-system-x86_64.exe') {
         $exe = Join-Path $dir $name
