@@ -38,7 +38,8 @@ if grep -q 'GET / ' /tmp/http.log; then
     for _ in $(seq 1 30); do grep -q 'GET /?opened=1 ' /tmp/http.log && break; sleep 1; done
 fi
 say url_opened "$(grep -q 'GET /?opened=1 ' /tmp/http.log && echo yes || echo no)"
-sleep 10
+for _ in $(seq 1 35); do grep -q 'GET /?foreground=' /tmp/http.log && break; sleep 1; done
+say foreground "$(grep -q 'GET /?foreground=1 ' /tmp/http.log && echo yes || echo no)"
 say browser_checks "$(sed -n 's|.*"GET /?guest-check=\([a-z0-9_-]*\) HTTP.*|\1|p' /tmp/http.log | tail -1)"
 say proxy_used "$(grep -q 'CONNECT wscompute-proxy-check.invalid:443 ' /tmp/proxy.log && echo yes || echo no)"
 # 用会话的真实根目录和 desk 的可写缓存查字体，避免只读层内 root 家目录产生诊断。

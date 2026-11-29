@@ -31,7 +31,7 @@ install -m 0644 "$f/chromium-policy.json" "$root/etc/chromium/policies/managed/w
 
 # 5、开桌面的脚本和测试用的东西
 install -d -m 0755 "$root/usr/local/lib/wscompute" "$root/usr/local/share/wscompute"
-install -m 0755 "$f/desk-enter.sh" "$f/desk-session" "$f/desk-apps" "$f/desk-smoke.sh" "$f/rfbshot.py" "$root/usr/local/lib/wscompute/"
+install -m 0755 "$f/desk-enter.sh" "$f/desk-session" "$f/desk-apps" "$f/desk-browser.py" "$f/desk-smoke.sh" "$f/rfbshot.py" "$root/usr/local/lib/wscompute/"
 install -m 0644 "$f/desk-test.html" "$root/usr/local/share/wscompute/"
 echo "$SNAPSHOT" > "$root/usr/local/share/wscompute/snapshot"
 

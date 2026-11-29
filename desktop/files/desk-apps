@@ -9,31 +9,5 @@ xsetroot -solid '#2b3a4a'
 fcitx5 -d > /tmp/fcitx5.log 2>&1
 xfwm4 --compositor=off > /tmp/xfwm4.log 2>&1 &
 xfce4-panel > /tmp/panel.log 2>&1 &
-# vm-agent 先检查回环网址，再写入仅 desk 可读的 FIFO。复用当前的用户目录以打开新标签。
-listen_urls() (
-    # Linux 上以读写方式打开 FIFO，最后一个写方退出时仍保持监听。
-    exec 3<>/run/desk/open-url || exit 1
-    while IFS= read -r target <&3; do
-        case "$target" in http://*|https://*) ;; *) continue ;; esac
-        chromium --user-data-dir="$HOME/.config/chromium" --new-tab "$target" 3>&- >> /tmp/chromium.log 2>&1
-    done
-)
-while :; do
-    chromium --user-data-dir="$HOME/.config/chromium" --no-first-run --no-default-browser-check \
-        --password-store=basic --start-maximized --force-device-scale-factor="$scale" "$url" >> /tmp/chromium.log 2>&1 &
-    browser=$!
-    # 新配置生成 SingletonSocket 后，--new-tab 才能稳定交给这个主进程。
-    # 若两个 Chromium 冷启动竞争同一个用户目录，转发进程可能反而成为主浏览器。
-    while kill -0 "$browser" 2>/dev/null && [ ! -S "$HOME/.config/chromium/SingletonSocket" ]; do sleep 0.1; done
-    if kill -0 "$browser" 2>/dev/null; then
-        listen_urls &
-        listener=$!
-        wait "$browser"
-        kill "$listener" 2>/dev/null || :
-        wait "$listener" 2>/dev/null || :
-    else
-        wait "$browser" 2>/dev/null || :
-    fi
-    url=about:blank
-    sleep 1
-done
+# Private inherited pipes identify the live browser across every navigation.
+exec /usr/bin/python3 /usr/local/lib/wscompute/desk-browser.py "$scale" "$url" >> /tmp/chromium.log 2>&1

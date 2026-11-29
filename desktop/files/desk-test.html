@@ -16,6 +16,12 @@ input { font-size: 18px; padding: 6px; width: 420px; }
 <img hidden alt="" src="https://wscompute-proxy-check.invalid/check">
 <table id="t"></table>
 <script>
+if (location.search === '?opened=1') {
+  document.title = '第二个本地标签';
+  setTimeout(function () {
+    fetch('/?foreground=' + Number(!document.hidden && document.hasFocus()));
+  }, 12000);
+}
 var gl = document.createElement('canvas').getContext('webgl'), r = '没有 WebGL';
 if (gl) { var e = gl.getExtension('WEBGL_debug_renderer_info'); r = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }
 var rows = [['屏幕', screen.width + '×' + screen.height + '，缩放 ' + devicePixelRatio],

@@ -13,6 +13,7 @@ dbus-session-bus-common
 dbus-x11
 chromium
 chromium-l10n
+python3
 fcitx5
 fcitx5-pinyin
 fcitx5-frontend-gtk3

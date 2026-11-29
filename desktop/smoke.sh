@@ -51,6 +51,7 @@ expect desk_font_zh "Noto Sans CJK SC"
 expect vnc_sock "600 1001"
 expect page_loaded yes
 expect url_opened yes
+expect foreground yes
 for p in Xvnc xfwm4 xfce4-panel fcitx5 chromium; do expect "run_$p" yes; done
 expect chromium_sandbox yes
 expect chromium_nosandbox_msg 0
