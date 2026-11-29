@@ -76,6 +76,10 @@ say tools_marker "$(cat /opt/tools/.wscompute-smoke-sdk 2>/dev/null || echo abse
 if [ "$n" = 1 ]; then
     echo first-layer > /etc/wscompute-smoke-layer
     echo persistent-sdk > /opt/tools/.wscompute-smoke-sdk
+elif [ "$n" = 6 ]; then
+    echo before-reset > /etc/wscompute-smoke-layer
+elif [ "$n" = 7 ]; then
+    echo after-reset > /etc/wscompute-smoke-layer
 elif [ "$mode" = upgrade ]; then
     echo second-layer > /etc/wscompute-smoke-layer
 fi

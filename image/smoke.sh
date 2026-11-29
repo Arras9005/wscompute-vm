@@ -16,12 +16,14 @@ echo "加速：${accel[*]}"
 
 boot() {  # boot <序号> <normal|hang|upgrade> [系统盘目录]
     local n=$1 mode=$2 bootimg=${3:-$img} log="$logs/console-$1.log"
+    local reset=
+    if [ "$mode" = reset ]; then reset=" wscompute.reset-system=1"; fi
     local args=(
         -nodefaults -no-user-config -display none -vga none -monitor none -parallel none
         -nic none -no-reboot
         -machine q35 "${accel[@]}" -smp 2 -m 1024
         -kernel "$bootimg/vmlinuz" -initrd "$bootimg/initrd.img"
-        -append "console=ttyS0 panic=1 wscompute.test=$mode"
+        -append "console=ttyS0 panic=1 lockdown=integrity wscompute.test=$mode$reset"
         -drive "if=none,id=sys,file=$bootimg/system.img,format=raw,readonly=on"
         -device virtio-blk-pci,drive=sys,serial=wscompute-sys
         -drive "if=none,id=work,file=$run/work.qcow2,format=qcow2,discard=unmap,cache=writeback"
@@ -78,6 +80,8 @@ ln -s "$img/vmlinuz" "$up/vmlinuz"
 )
 boot 5 upgrade "$up"
 boot 6 normal
+boot 7 reset
+boot 8 normal
 
 for n in 1 2 4; do
     expect $n done yes
@@ -131,6 +135,14 @@ for n in 5 6; do
     expect "$n" system_marker absent
     expect "$n" tools_marker persistent-sdk
 done
+expect 7 done yes
+expect 7 boots 7
+expect 7 system_marker absent
+expect 7 tools_marker persistent-sdk
+expect 8 done yes
+expect 8 boots 8
+expect 8 system_marker after-reset
+expect 8 tools_marker persistent-sdk
 expect 5 lower_variant changed
 expect 6 lower_variant original
 m1=$(val 1 machine_id) m2=$(val 2 machine_id)
