@@ -1,0 +1,105 @@
+加速：-accel kvm -accel tcg
+第 1 次：7 秒关机
+第 2 次：3 秒关机
+image/smoke.sh: line 41:  3935 Killed                  qemu-system-x86_64 "${args[@]}"
+第 3 次：写文件时强制结束（6 秒）
+第 4 次：3 秒关机
+第 5 次：3 秒关机
+第 6 次：3 秒关机
+  ✓ 第 1 次 done=yes
+  ✓ 第 1 次 hostname=compute
+  ✓ 第 1 次 ifaces=lo
+  ✓ 第 1 次 dmi_vendor=wscompute
+  ✓ 第 1 次 dmi_product=compute
+  ✓ 第 1 次 dmi_serial=compute
+  ✓ 第 1 次 dmi_uuid=3f6b2c7e-1d4a-4c59-9b2e-5a1f0c7d8e91
+  ✓ 第 1 次 disk_serials=wscompute-sys,wscompute-work
+  ✓ 第 1 次 cpus=2
+  ✓ 第 1 次 root_fs=overlay
+  ✓ 第 1 次 home_fs=ext4
+  ✓ 第 1 次 sudo=none
+  ✓ 第 1 次 dev_uid=1000
+  ✓ 第 1 次 seed_root=32
+  ✓ 第 1 次 seed_mode=400
+  ✓ 第 1 次 seed_dev=denied
+  ✓ 第 1 次 dns=fail
+  ✓ 第 1 次 net=fail
+  ✓ 第 1 次 python=42
+  ✓ 第 1 次 gcc=ok
+  ✓ 第 1 次 lang_zh=0
+  ✓ 第 1 次 apt_leftover=0
+  ✓ 第 1 次 apt_proxy=2
+  ✓ 第 1 次 resolv=none
+  ✓ 第 2 次 done=yes
+  ✓ 第 2 次 hostname=compute
+  ✓ 第 2 次 ifaces=lo
+  ✓ 第 2 次 dmi_vendor=wscompute
+  ✓ 第 2 次 dmi_product=compute
+  ✓ 第 2 次 dmi_serial=compute
+  ✓ 第 2 次 dmi_uuid=3f6b2c7e-1d4a-4c59-9b2e-5a1f0c7d8e91
+  ✓ 第 2 次 disk_serials=wscompute-sys,wscompute-work
+  ✓ 第 2 次 cpus=2
+  ✓ 第 2 次 root_fs=overlay
+  ✓ 第 2 次 home_fs=ext4
+  ✓ 第 2 次 sudo=none
+  ✓ 第 2 次 dev_uid=1000
+  ✓ 第 2 次 seed_root=32
+  ✓ 第 2 次 seed_mode=400
+  ✓ 第 2 次 seed_dev=denied
+  ✓ 第 2 次 dns=fail
+  ✓ 第 2 次 net=fail
+  ✓ 第 2 次 python=42
+  ✓ 第 2 次 gcc=ok
+  ✓ 第 2 次 lang_zh=0
+  ✓ 第 2 次 apt_leftover=0
+  ✓ 第 2 次 apt_proxy=2
+  ✓ 第 2 次 resolv=none
+  ✓ 第 4 次 done=yes
+  ✓ 第 4 次 hostname=compute
+  ✓ 第 4 次 ifaces=lo
+  ✓ 第 4 次 dmi_vendor=wscompute
+  ✓ 第 4 次 dmi_product=compute
+  ✓ 第 4 次 dmi_serial=compute
+  ✓ 第 4 次 dmi_uuid=3f6b2c7e-1d4a-4c59-9b2e-5a1f0c7d8e91
+  ✓ 第 4 次 disk_serials=wscompute-sys,wscompute-work
+  ✓ 第 4 次 cpus=2
+  ✓ 第 4 次 root_fs=overlay
+  ✓ 第 4 次 home_fs=ext4
+  ✓ 第 4 次 sudo=none
+  ✓ 第 4 次 dev_uid=1000
+  ✓ 第 4 次 seed_root=32
+  ✓ 第 4 次 seed_mode=400
+  ✓ 第 4 次 seed_dev=denied
+  ✓ 第 4 次 dns=fail
+  ✓ 第 4 次 net=fail
+  ✓ 第 4 次 python=42
+  ✓ 第 4 次 gcc=ok
+  ✓ 第 4 次 lang_zh=0
+  ✓ 第 4 次 apt_leftover=0
+  ✓ 第 4 次 apt_proxy=2
+  ✓ 第 4 次 resolv=none
+  ✓ 第 1 次 work_state=new
+  ✓ 第 2 次 work_state=clean
+  ✓ 第 1 次 boots=1
+  ✓ 第 2 次 boots=2
+  ✓ 第 3 次 boots=3
+  ✓ 第 4 次 boots=4
+  ✓ 第 4 次 work_state=clean
+  ✓ 第 1 次 system_marker=absent
+  ✓ 第 2 次 system_marker=first-layer
+  ✓ 第 4 次 system_marker=first-layer
+  ✓ 第 4 次 tools_marker=persistent-sdk
+  ✓ 第 5 次 done=yes
+  ✓ 第 5 次 boots=5
+  ✓ 第 5 次 work_state=clean
+  ✓ 第 5 次 system_marker=absent
+  ✓ 第 5 次 tools_marker=persistent-sdk
+  ✓ 第 6 次 done=yes
+  ✓ 第 6 次 boots=6
+  ✓ 第 6 次 work_state=clean
+  ✓ 第 6 次 system_marker=absent
+  ✓ 第 6 次 tools_marker=persistent-sdk
+  ✓ 第 5 次 lower_variant=changed
+  ✓ 第 6 次 lower_variant=original
+  ✓ 两次开机 machine-id 不同
+看到的内核、系统：6.12.118+deb13-cloud-amd64，debian 13；内存 990884 kB
