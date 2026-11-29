@@ -1,0 +1,135 @@
+# 虚拟机的桌面层 desktop.img（x86_64）：两台测试机各构建一次、逐字节比对；用已发布的系统盘在 QEMU 里开机，
+# 起桌面、用 Chromium 打开虚拟机里的网页、截图核对；打标签 desktop-v* 时发布。日志和截图推到 ci-results 分支。
+name: desktop
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'image/config', 'LICENSES/**', 'ci/**', '.github/workflows/desktop.yml']
+    tags: ['desktop-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: build in the pinned Debian container
+        shell: bash
+        run: |
+          . image/config
+          mkdir -p logs
+          docker run --rm --privileged -v "$PWD:/src" -w /src "$BUILDER_IMAGE" bash desktop/ci-build.sh amd64 out 2>&1 | tee logs/build-${{ matrix.n }}.log
+          sudo chown -R "$(id -u):$(id -g)" out
+          cp out/SHA256SUMS logs/sha256-${{ matrix.n }}.txt
+          cp out/BUILDINFO.txt logs/buildinfo-${{ matrix.n }}.txt
+          ls -l out | tee -a logs/build-${{ matrix.n }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-build-${{ matrix.n }}
+          path: logs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.n }}
+          path: out
+          retention-days: 7
+  check:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: desktop-1, path: desktop-1 }
+      - uses: actions/download-artifact@v4
+        with: { name: desktop-2, path: desktop-2 }
+      - name: reproducible?
+        id: repro
+        shell: bash
+        run: |
+          mkdir -p logs
+          if cmp -s desktop-1/SHA256SUMS desktop-2/SHA256SUMS; then
+            echo "两次构建逐字节一样" | tee logs/reproducible.txt; echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            { echo "两次构建不一样："; diff desktop-1/SHA256SUMS desktop-2/SHA256SUMS || true; } | tee logs/reproducible.txt
+            sudo apt-get -qq update && sudo apt-get -qq install -y squashfs-tools attr >/dev/null
+            for n in 1 2; do unsquashfs -lls desktop-$n/desktop.img > /tmp/ls-$n.txt; done
+            diff /tmp/ls-1.txt /tmp/ls-2.txt | head -200 >> logs/reproducible.txt || true
+            sudo bash image/repro-diff.sh desktop-1/desktop.img desktop-2/desktop.img >> logs/reproducible.txt 2>&1 || true
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: boot with the released system image and open a page on the desktop
+        id: smoke
+        if: always()
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
+          sudo apt-get -qq update && sudo apt-get -qq install -y qemu-system-x86 qemu-utils unzip >/dev/null
+          bash desktop/smoke.sh desktop-1 logs/smoke 2>&1 | tee logs/smoke.txt
+      - name: pack
+        if: always()
+        shell: bash
+        run: |
+          ver=${GITHUB_REF_NAME}
+          case $ver in desktop-v*) ;; *) ver=desktop-dev ;; esac
+          bash desktop/pack.sh desktop-1 dist "$ver" | tee logs/pack.txt
+          ls -l dist | tee -a logs/pack.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-check
+          path: logs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+      - name: verdict
+        if: always()
+        shell: bash
+        run: |
+          [ "${{ steps.repro.outputs.ok }}" = 1 ] || { echo "两次构建不一样"; exit 1; }
+          [ "${{ steps.smoke.outcome }}" = success ] || { echo "开机核对没过"; exit 1; }
+  release:
+    if: startsWith(github.ref, 'refs/tags/desktop-v')
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes "虚拟机的桌面层（x86_64）。算力站只认 envBuilder 里写死的哈希；这里的 SHA256SUMS 只作参考。"
+  results:
+    if: always()
+    needs: [build, check]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: logs-*
+          path: all-logs
+      - name: push logs to ci-results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "build=${{ needs.build.result }} check=${{ needs.check.result }}" > all-logs/RESULT.txt
+          bash ci/publish-results.sh desktop all-logs

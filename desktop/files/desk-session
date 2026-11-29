@@ -1,0 +1,23 @@
+#!/bin/sh
+# 以 desk 启动桌面（envBuilder 设计 30 二十六·4）：Xvnc 只听运行目录里的套接字文件，不开 TCP、不开抽象套接字；
+# 不收发剪贴板、不许改尺寸、不要口令（套接字只有 desk 和 root 能连，认证在电脑上的算力站那头）。
+# 用法：desk-session <分辨率> <dpi> <起始网址>
+set -eu
+geo=$1 dpi=$2 url=$3
+umask 077
+export DISPLAY=:1 XAUTHORITY=/tmp/.Xauthority XDG_RUNTIME_DIR=/tmp/xdg
+mkdir -p "$XDG_RUNTIME_DIR"
+: > "$XAUTHORITY"
+xauth -q -f "$XAUTHORITY" add :1 . "$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+Xvnc :1 -auth "$XAUTHORITY" -nolisten tcp -nolisten local \
+    -rfbport -1 -rfbunixpath /run/desk/vnc.sock -rfbunixmode 0600 -SecurityTypes None \
+    -AcceptCutText=0 -SendCutText=0 -SetPrimary=0 -SendPrimary=0 -AcceptSetDesktopSize=0 \
+    -geometry "$geo" -depth 24 -dpi "$dpi" -desktop "Linux 桌面" > /tmp/xvnc.log 2>&1 &
+i=0
+until [ -S /tmp/.X11-unix/X1 ] && [ -S /run/desk/vnc.sock ]; do
+    i=$((i + 1))
+    [ "$i" -le 300 ] || { cat /tmp/xvnc.log >&2; exit 1; }
+    sleep 0.1
+done
+export GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx XMODIFIERS=@im=fcitx
+exec dbus-run-session -- /usr/local/lib/wscompute/desk-apps "$dpi" "$url"

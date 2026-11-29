@@ -1,0 +1,25 @@
+# 桌面层（envBuilder 设计 30 第二十六·4）：单独的只读根目录，自带全部的库，和系统盘的版本无关。
+# 只给人在本机看虚拟机里的网页：Xvnc、Xfce 的窗口管理器和面板、Chromium、拼音输入法、字体。
+# 故意不装：终端（终端在查看窗口的「终端」标签里）、云拼音、显卡驱动、显示管理器、sudo。
+tigervnc-standalone-server
+xauth
+x11-xserver-utils
+xfonts-base
+xfwm4
+xfce4-panel
+xfconf
+dbus-daemon
+dbus-session-bus-common
+dbus-x11
+chromium
+chromium-l10n
+fcitx5
+fcitx5-pinyin
+fcitx5-frontend-gtk3
+fontconfig
+fonts-dejavu-core
+fonts-liberation
+fonts-noto-cjk
+locales
+tzdata
+ca-certificates

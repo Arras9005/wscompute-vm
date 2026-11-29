@@ -1,0 +1,60 @@
+#!/bin/bash
+# 桌面层的开机核对：只在测试开机时，由系统盘的 smoke-guest.sh 调（envBuilder 设计 30 二十六·4）。
+# 以 root 在系统盘的根目录里运行，$1 是挂好的桌面层。每行 SMOKE 键=值；截图的 base64 夹在
+# SMOKE-PNG-BEGIN 和 SMOKE-PNG-END 之间。照 Claude 的用法：dev 在 127.0.0.1:3000 起网页服务，桌面的 Chromium 打开它。
+R=$1
+say() { echo "SMOKE $1=$2"; }
+as_dev() { setpriv --reuid=1000 --regid=1000 --clear-groups "$@"; }
+say desk_os "$(. "$R/etc/os-release"; echo "$ID $VERSION_ID")"
+say desk_snapshot "$(cat "$R/usr/local/share/wscompute/snapshot")"
+say desk_chromium "$(chroot "$R" dpkg-query -W -f '${Version}' chromium 2>&1)"
+say desk_font_zh "$(chroot "$R" fc-match -f '%{family[0]}' 'sans-serif:lang=zh-cn' 2>&1)"
+
+mkdir -p /home/dev/site
+cp "$R/usr/local/share/wscompute/desk-test.html" /home/dev/site/index.html
+chown -R 1000:1000 /home/dev/site
+as_dev python3 -m http.server 3000 --bind 127.0.0.1 --directory /home/dev/site > /tmp/http.log 2>&1 &
+# 正式版由 vm-agent 建：desk 的家目录在工作盘上（0700），运行目录在内存盘上（0700）
+install -d -m 0700 -o 1001 -g 1001 /home/desk /run/desk
+[ -e /home/desk/.config ] || { cp -a "$R/etc/skel/." /home/desk/ && chown -R 1001:1001 /home/desk; }
+LANG=zh_CN.UTF-8 TZ=America/Los_Angeles unshare --mount --propagation private \
+    bash "$R/usr/local/lib/wscompute/desk-enter.sh" "$R" /home/desk /run/desk 1920x1080 96 http://127.0.0.1:3000/ > /tmp/desk.log 2>&1 &
+
+i=0
+until [ -S /run/desk/vnc.sock ]; do i=$((i + 1)); [ $i -gt 600 ] && break; sleep 0.1; done
+say vnc_sock "$(stat -c '%a %u' /run/desk/vnc.sock 2>&1)"
+i=0
+until grep -q 'GET / ' /tmp/http.log 2>/dev/null; do i=$((i + 1)); [ $i -gt 180 ] && break; sleep 1; done
+say page_loaded "$(grep -q 'GET / ' /tmp/http.log && echo yes || echo no)"
+sleep 10
+
+running() {  # running <程序名>：desk 名下有没有这个进程
+    for p in /proc/[0-9]*; do
+        [ "$(cat "$p/comm" 2>/dev/null)" = "$1" ] && [ "$(stat -c %u "$p")" = 1001 ] && { echo yes; return; }
+    done
+    echo no
+}
+for prog in Xvnc xfwm4 xfce4-panel fcitx5 chromium; do say "run_$prog" "$(running "$prog")"; done
+# Chromium 的沙箱：渲染进程在自己的用户命名空间里
+sandbox=no
+for p in /proc/[0-9]*; do
+    tr '\0' ' ' < "$p/cmdline" 2>/dev/null | grep -q -- '--type=renderer' || continue
+    [ "$(readlink "$p/ns/user")" != "$(readlink /proc/1/ns/user)" ] && sandbox=yes && break
+done
+say chromium_sandbox "$sandbox"
+say chromium_nosandbox_msg "$(grep -c 'No usable sandbox' "/proc/$(pgrep -u 1001 -o -x Xvnc 2>/dev/null || echo 1)/root/tmp/chromium.log" 2>/dev/null || echo 0)"
+# 虚拟机里只有 dev 的网页服务在听 TCP：Xvnc、输入法、浏览器都不开端口
+say tcp_listen "$(for f in /proc/net/tcp /proc/net/tcp6; do awk 'NR>1 && $4=="0A" {split($2,a,":"); print a[2]}' "$f"; done | while read -r h; do printf '%d\n' "0x$h"; done | sort -un | paste -sd, -)"
+# dev（Claude 的代码）碰不到桌面
+say dev_vnc "$(as_dev python3 -c "import socket; socket.socket(socket.AF_UNIX).connect('/run/desk/vnc.sock')" >/dev/null 2>&1 && echo connected || echo denied)"
+say dev_x_abstract "$(as_dev python3 -c "import socket; socket.socket(socket.AF_UNIX).connect('\0/tmp/.X11-unix/X1')" >/dev/null 2>&1 && echo connected || echo denied)"
+say dev_home "$(as_dev ls /home/desk >/dev/null 2>&1 && echo readable || echo denied)"
+size=$(python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/shot.png 2>&1)
+say shot "$size"
+echo SMOKE-PNG-BEGIN
+base64 -w 76 /tmp/shot.png 2>/dev/null
+echo SMOKE-PNG-END
+for f in desk.log http.log; do sed "s/^/LOG $f: /" "/tmp/$f" | tail -20; done
+x=$(pgrep -u 1001 -o -x Xvnc 2>/dev/null) && for f in xvnc.log chromium.log fcitx5.log panel.log xfwm4.log; do
+    sed "s/^/LOG $f: /" "/proc/$x/root/tmp/$f" 2>/dev/null | tail -15
+done

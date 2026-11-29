@@ -1,0 +1,21 @@
+{
+  "ProxyMode": "fixed_servers",
+  "ProxyServer": "http://127.0.0.1:3128",
+  "ProxyBypassList": "localhost,127.0.0.1,[::1]",
+  "WebRtcIPHandlingPolicy": "disable_non_proxied_udp",
+  "QuicAllowed": false,
+  "DnsOverHttpsMode": "off",
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "MetricsReportingEnabled": false,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false,
+  "DefaultBrowserSettingEnabled": false,
+  "PromotionsEnabled": false,
+  "BackgroundModeEnabled": false,
+  "HardwareAccelerationModeEnabled": false,
+  "NetworkPredictionOptions": 2,
+  "SpellcheckEnabled": false,
+  "TranslateEnabled": false,
+  "DownloadDirectory": "/home/desk/下载",
+  "PromptForDownloadLocation": false
+}

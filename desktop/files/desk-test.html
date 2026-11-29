@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>虚拟机里的网页服务</title>
+<style>
+body { font-family: sans-serif; margin: 40px; background: #f6f7f9; color: #1d2330; }
+h1 { font-size: 34px; } .serif { font-family: serif; font-size: 22px; } .mono { font-family: monospace; }
+table { border-collapse: collapse; margin-top: 16px; } td { border: 1px solid #c8ccd4; padding: 6px 12px; }
+input { font-size: 18px; padding: 6px; width: 420px; }
+</style></head>
+<body>
+<h1>中文显示正常：虚拟机里的网页服务（127.0.0.1:3000）</h1>
+<p class="serif">宋体（衬线）：天地玄黄，宇宙洪荒。The quick brown fox jumps over the lazy dog.</p>
+<p class="mono">等宽：0123456789 abcdef ABCDEF 中文等宽</p>
+<p><input placeholder="在这里试拼音输入：Ctrl+空格切换中英文"></p>
+<p>网页脚本能读到的（应当全是虚拟机自己的，和电脑无关）：</p>
+<table id="t"></table>
+<script>
+var gl = document.createElement('canvas').getContext('webgl'), r = '没有 WebGL';
+if (gl) { var e = gl.getExtension('WEBGL_debug_renderer_info'); r = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }
+var rows = [['屏幕', screen.width + '×' + screen.height + '，缩放 ' + devicePixelRatio],
+  ['时区', Intl.DateTimeFormat().resolvedOptions().timeZone], ['语言', navigator.languages.join(', ')],
+  ['核数', navigator.hardwareConcurrency], ['内存档', navigator.deviceMemory + ' GB'], ['显卡（WebGL）', r],
+  ['系统', navigator.platform], ['现在', new Date().toString()]];
+var t = document.getElementById('t');
+rows.forEach(function (x) { var tr = t.insertRow(); tr.insertCell().textContent = x[0]; tr.insertCell().textContent = x[1]; });
+</script>
+</body></html>

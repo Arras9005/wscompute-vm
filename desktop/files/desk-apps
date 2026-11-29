@@ -1,0 +1,17 @@
+#!/bin/sh
+# 桌面里的程序（在 desk 的会话总线里）：背景、输入法、窗口管理器、面板、Chromium。
+# Chromium 被关掉时重新打开一个空白页，桌面不会只剩一块底色。
+set -u
+dpi=$1 url=$2
+case $dpi in 120) scale=1.25 ;; 144) scale=1.5 ;; *) scale=1 ;; esac
+printf 'Xft.dpi: %s\n' "$dpi" | xrdb -merge
+xsetroot -solid '#2b3a4a'
+fcitx5 -d > /tmp/fcitx5.log 2>&1
+xfwm4 --compositor=off > /tmp/xfwm4.log 2>&1 &
+xfce4-panel > /tmp/panel.log 2>&1 &
+while :; do
+    chromium --user-data-dir="$HOME/.config/chromium" --no-first-run --no-default-browser-check \
+        --password-store=basic --start-maximized --force-device-scale-factor="$scale" "$url" >> /tmp/chromium.log 2>&1
+    url=about:blank
+    sleep 1
+done
