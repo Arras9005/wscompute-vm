@@ -65,12 +65,25 @@ if [ "$work_state" = broken ]; then
 else
     mount -t ext4 -o noatime "$workdev" /mnt/work || die "挂工作盘失败"
 fi
-mkdir -p /mnt/work/sys/upper /mnt/work/sys/work /mnt/work/home /mnt/work/opt-tools
+# Do not combine a dpkg database or overridden system program from an earlier
+# image with a different read-only lower layer. Home and installed SDKs have
+# independent mounts. The pre-versioned sys/upper stays available for rollback.
+base=$(cat /etc/system-image-sha256) || die "缺少系统盘标识"
+case "$base" in *[!a-f0-9]*|'') die "无效的系统盘标识" ;; esac
+[ "${#base}" = 64 ] || die "无效的系统盘标识长度"
+layer=/mnt/work/sys/images/$base
+mkdir -p "$layer/upper" "$layer/work" /mnt/work/home /mnt/work/opt-tools || die "无法准备工作盘目录"
 if [ ! -d /mnt/work/home/dev ]; then
     cp -a /mnt/sys/etc/skel /mnt/work/home/dev && chown -R 1000:1000 /mnt/work/home/dev || die "建家目录失败"
 fi
 mount -t overlay overlay \
-    -o lowerdir=/mnt/sys,upperdir=/mnt/work/sys/upper,workdir=/mnt/work/sys/work /mnt/root || die "合成根目录失败"
+    -o "lowerdir=/mnt/sys,upperdir=$layer/upper,workdir=$layer/work" /mnt/root || die "合成根目录失败"
+for old in /mnt/work/sys/images/*; do
+    [ -d "$old" ] && [ "$old" != "$layer" ] || continue
+    name=${old##*/}
+    case "$name" in *[!a-f0-9]*) continue ;; esac
+    [ "${#name}" != 64 ] || rm -rf "$old" || die "清理旧系统改动层失败"
+done
 mount --bind /mnt/work/home /mnt/root/home || die "挂 /home 失败"
 mount --bind /mnt/work/opt-tools /mnt/root/opt/tools || die "挂 /opt/tools 失败"
 mount -t tmpfs -o mode=0755,nosuid,nodev,size=64m tmpfs /mnt/root/run || die "挂 /run 失败"

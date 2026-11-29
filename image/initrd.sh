@@ -55,6 +55,8 @@ for rel in "${order[@]}"; do
 done
 echo "initrd 里的模块：$(paste -sd' ' "$ird/etc/modules.order")"
 
+# The immutable lower filesystem identifies the matching writable system layer.
+(cd "$out" && sha256sum system.img | cut -d' ' -f1) > "$ird/etc/system-image-sha256"
 install -m 755 "$here/init" "$ird/init"
 (
     cd "$ird"

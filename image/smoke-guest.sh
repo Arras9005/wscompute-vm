@@ -40,6 +40,16 @@ say lang_zh "$(LANG=zh_CN.UTF-8 locale 2>&1 | grep -c 'Cannot set' )"
 n=$(cat /home/dev/.smoke-boots 2>/dev/null || echo 0)
 n=$((n + 1))
 echo "$n" > /home/dev/.smoke-boots
+# 比对同一工作盘在同版、换版及换回系统盘三个场景的独立数据。
+say lower_variant "$(cat /wscompute-smoke-lower 2>/dev/null || echo original)"
+say system_marker "$(cat /etc/wscompute-smoke-layer 2>/dev/null || echo absent)"
+say tools_marker "$(cat /opt/tools/.wscompute-smoke-sdk 2>/dev/null || echo absent)"
+if [ "$n" = 1 ]; then
+    echo first-layer > /etc/wscompute-smoke-layer
+    echo persistent-sdk > /opt/tools/.wscompute-smoke-sdk
+elif [ "$mode" = upgrade ]; then
+    echo second-layer > /etc/wscompute-smoke-layer
+fi
 sync
 say boots "$n"
 if [ "$mode" = hang ]; then

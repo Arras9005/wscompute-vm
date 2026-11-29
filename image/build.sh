@@ -33,7 +33,6 @@ mmdebstrap --variant=minbase --architectures="$arch" --mode=root \
     "deb $mirror $SUITE main" "deb $mirror $SUITE-updates main" "deb $security $SUITE-security main"
 
 kver=$(cat "$out/kernel-version")
-bash "$here/initrd.sh" "$work/rootfs" "$out" "$kver"
 
 # 包清单记进 BUILDINFO（构建两次比对、查许可证都用它）
 {
@@ -55,4 +54,5 @@ find "$work/rootfs/var/lib/apt/lists" -mindepth 1 -maxdepth 1 ! -name partial ! 
 # mksquashfs 不许 SOURCE_DATE_EPOCH 和 -mkfs-time/-all-time 同时出现（第三轮 CI），这里只用参数
 env -u SOURCE_DATE_EPOCH mksquashfs "$work/rootfs" "$out/system.img" -noappend -comp zstd -Xcompression-level 19 -b 1M \
     -reproducible -mkfs-time "$SOURCE_DATE_EPOCH" -all-time "$SOURCE_DATE_EPOCH" -no-progress
+bash "$here/initrd.sh" "$work/rootfs" "$out" "$kver"
 (cd "$out" && sha256sum system.img vmlinuz initrd.img > SHA256SUMS && ls -l system.img vmlinuz initrd.img)

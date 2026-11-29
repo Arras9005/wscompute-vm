@@ -1,7 +1,7 @@
 #!/bin/bash
 # 在 Linux 上用 QEMU 开机核对系统盘（envBuilder 设计 30 第三节、十七·2、十七·4）。CI 里跑；有 /dev/kvm 用 KVM，没有用纯软件。
 # 用法：image/smoke.sh <system.img 等所在目录> <日志目录>
-# 开四次：①正常 ②正常（工作盘留着、machine-id 换了）③写文件时强制结束 QEMU（模拟断电）④正常（工作盘自动修好、数据还在）
+# ①②同版，③写盘中断电，④恢复，⑤换只读系统盘，⑥换回原盘。六次共用一块工作盘。
 set -euo pipefail
 img=$(realpath "$1")
 logs=$(realpath -m "$2")
@@ -14,15 +14,15 @@ accel=(-accel tcg)
 if [ -w /dev/kvm ]; then accel=(-accel kvm -accel tcg); fi
 echo "加速：${accel[*]}"
 
-boot() {  # boot <序号> <normal|hang>
-    local n=$1 mode=$2 log="$logs/console-$1.log"
+boot() {  # boot <序号> <normal|hang|upgrade> [系统盘目录]
+    local n=$1 mode=$2 bootimg=${3:-$img} log="$logs/console-$1.log"
     local args=(
         -nodefaults -no-user-config -display none -vga none -monitor none -parallel none
         -nic none -no-reboot
         -machine q35 "${accel[@]}" -smp 2 -m 1024
-        -kernel "$img/vmlinuz" -initrd "$img/initrd.img"
+        -kernel "$bootimg/vmlinuz" -initrd "$bootimg/initrd.img"
         -append "console=ttyS0 panic=1 wscompute.test=$mode"
-        -drive "if=none,id=sys,file=$img/system.img,format=raw,readonly=on"
+        -drive "if=none,id=sys,file=$bootimg/system.img,format=raw,readonly=on"
         -device virtio-blk-pci,drive=sys,serial=wscompute-sys
         -drive "if=none,id=work,file=$run/work.qcow2,format=qcow2,discard=unmap,cache=writeback"
         -device virtio-blk-pci,drive=work,serial=wscompute-work
@@ -59,6 +59,26 @@ boot 2 normal
 boot 3 hang
 boot 4 normal
 
+# 给只读 SquashFS 加一个可从客机观察的新文件，并将新盘的实际 SHA-256
+# 写入配套 initrd。只改临时副本，发布物仍用上面的原始文件。
+up="$run/new-image"
+mkdir -p "$up" "$run/lower-change" "$run/initrd"
+printf '%s\n' changed > "$run/lower-change/wscompute-smoke-lower"
+cp --reflink=auto "$img/system.img" "$up/system.img"
+mksquashfs "$run/lower-change" "$up/system.img" -no-progress -processors 2 -no-recovery > "$logs/new-lower.txt"
+ln -s "$img/vmlinuz" "$up/vmlinuz"
+(
+    cd "$run/initrd"
+    gzip -dc "$img/initrd.img" | cpio --quiet -id
+    original=$(sha256sum "$img/system.img" | cut -d' ' -f1)
+    new=$(sha256sum "$up/system.img" | cut -d' ' -f1)
+    [[ "$(cat etc/system-image-sha256)" = "$original" && "$new" != "$original" ]]
+    printf '%s\n' "$new" > etc/system-image-sha256
+    find . -mindepth 1 -print0 | LC_ALL=C sort -z | cpio --quiet --null -o -H newc -R 0:0 | gzip -n > "$up/initrd.img"
+)
+boot 5 upgrade "$up"
+boot 6 normal
+
 for n in 1 2 4; do
     expect $n done yes
     expect $n hostname compute
@@ -92,6 +112,19 @@ expect 2 boots 2
 expect 3 boots 3
 expect 4 boots 4
 case $(val 4 work_state) in clean|fixed) echo "  ✓ 第 4 次 work_state=$(val 4 work_state)" ;; *) echo "  ✗ 第 4 次 work_state=$(val 4 work_state)"; fail=1 ;; esac
+expect 1 system_marker absent
+expect 2 system_marker first-layer
+expect 4 system_marker first-layer
+expect 4 tools_marker persistent-sdk
+for n in 5 6; do
+    expect "$n" done yes
+    expect "$n" boots "$n"
+    expect "$n" work_state clean
+    expect "$n" system_marker absent
+    expect "$n" tools_marker persistent-sdk
+done
+expect 5 lower_variant changed
+expect 6 lower_variant original
 m1=$(val 1 machine_id) m2=$(val 2 machine_id)
 if [ -n "$m1" ] && [ "$m1" != "$m2" ]; then echo "  ✓ 两次开机 machine-id 不同"; else echo "  ✗ machine-id 没换：$m1 / $m2"; fail=1; fi
 echo "看到的内核、系统：$(val 1 kernel)，$(val 1 os)；内存 $(val 1 mem_kb) kB"
