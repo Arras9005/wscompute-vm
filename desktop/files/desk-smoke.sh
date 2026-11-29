@@ -10,11 +10,12 @@ as_dev() { setpriv --reuid=1000 --regid=1000 --clear-groups "$@"; }
 say desk_os "$(. "$R/etc/os-release"; echo "$ID $VERSION_ID")"
 say desk_snapshot "$(cat "$R/usr/local/share/wscompute/snapshot")"
 say desk_chromium "$(chroot "$R" dpkg-query -W -f '${Version}' chromium 2>&1)"
-say desk_font_zh "$(chroot "$R" fc-match -f '%{family[0]}' 'sans-serif:lang=zh-cn' 2>&1)"
 
 mkdir -p /home/dev/site
 cp "$R/usr/local/share/wscompute/desk-test.html" /home/dev/site/index.html
 chown -R 1000:1000 /home/dev/site
+# 模拟系统代理：看到指定 CONNECT 就证明 Chromium 遵守策略，测试不需要外网。
+as_dev python3 -m http.server 3128 --bind 127.0.0.1 --directory /home/dev/site > /tmp/proxy.log 2>&1 &
 as_dev python3 -m http.server 3000 --bind 127.0.0.1 --directory /home/dev/site > /tmp/http.log 2>&1 &
 # 正式版由 vm-agent 建：desk 的家目录在工作盘上（0700），运行目录在内存盘上（0700）
 install -d -m 0700 -o 1001 -g 1001 /home/desk /run/desk
@@ -36,6 +37,10 @@ if grep -q 'GET / ' /tmp/http.log; then
 fi
 say url_opened "$(grep -q 'GET /?opened=1 ' /tmp/http.log && echo yes || echo no)"
 sleep 10
+say proxy_used "$(grep -q 'CONNECT wscompute-proxy-check.invalid:443 ' /tmp/proxy.log && echo yes || echo no)"
+# 用会话的真实根目录和 desk 的可写缓存查字体，避免只读层内 root 家目录产生诊断。
+x=$(pgrep -u 1001 -o -x Xvnc)
+say desk_font_zh "$(chroot --userspec=1001:1001 "/proc/$x/root" /usr/bin/env HOME=/home/desk fc-match -f '%{family[0]}' 'sans-serif:lang=zh-cn')"
 
 running() {  # running <程序名>：desk 名下有没有这个进程
     for p in /proc/[0-9]*; do
@@ -53,7 +58,7 @@ done
 say chromium_sandbox "$sandbox"
 clog="/proc/$(pgrep -u 1001 -o -x Xvnc)/root/tmp/chromium.log"
 say chromium_nosandbox_msg "$(if [ -r "$clog" ]; then grep -c 'No usable sandbox' "$clog"; else echo missing; fi)"
-# 虚拟机里只有 dev 的网页服务在听 TCP：Xvnc、输入法、浏览器都不开端口
+# 虚拟机里只有 dev 的网页服务和模拟代理在听 TCP：Xvnc、输入法、浏览器都不开端口
 say tcp_listen "$(for f in /proc/net/tcp /proc/net/tcp6; do awk 'NR>1 && $4=="0A" {split($2,a,":"); print a[2]}' "$f"; done | while read -r h; do printf '%d\n' "0x$h"; done | sort -un | paste -sd, -)"
 # dev（Claude 的代码）碰不到桌面
 say dev_vnc "$(as_dev python3 -c "import socket; socket.socket(socket.AF_UNIX).connect('/run/desk/vnc.sock')" >/dev/null 2>&1 && echo connected || echo denied)"

@@ -54,7 +54,8 @@ expect url_opened yes
 for p in Xvnc xfwm4 xfce4-panel fcitx5 chromium; do expect "run_$p" yes; done
 expect chromium_sandbox yes
 expect chromium_nosandbox_msg 0
-expect tcp_listen 3000
+expect proxy_used yes
+expect tcp_listen 3000,3128
 expect dev_vnc denied
 expect dev_x_abstract denied
 expect dev_home denied
