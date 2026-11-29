@@ -6,6 +6,22 @@
 mode=${1:-normal}
 say() { echo "SMOKE $1=$2"; }
 say mode "$mode"
+# 桌面层的核对（desktop/smoke.sh 用）：挂序列号为 wscompute-desk 的只读盘，运行它自带的核对脚本。
+# 和别的模式一样只在测试开机时有（内核命令行带 wscompute.test=），算力站从不这样启动
+if [ "$mode" = desktop ]; then
+    desk=
+    for b in /sys/block/vd*; do [ "$(cat "$b/serial" 2>/dev/null)" = wscompute-desk ] && desk=/dev/${b##*/}; done
+    mkdir -p /run/desk-test
+    if [ -n "$desk" ] && mount -t squashfs -o ro "$desk" /run/desk-test && [ -f /run/desk-test/usr/local/lib/wscompute/desk-smoke.sh ]; then
+        bash /run/desk-test/usr/local/lib/wscompute/desk-smoke.sh /run/desk-test
+    else
+        say desk_disk missing
+    fi
+    say done yes
+    sync
+    busybox poweroff -f
+    sleep 60
+fi
 say hostname "$(uname -n)"
 say ifaces "$(ls /sys/class/net | paste -sd, -)"
 say machine_id "$(cat /etc/machine-id)"
