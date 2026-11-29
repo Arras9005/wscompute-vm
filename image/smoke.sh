@@ -82,6 +82,7 @@ for n in 1 2 4; do
     expect $n gcc ok
     expect $n lang_zh 0
     expect $n apt_leftover 0
+    expect $n apt_proxy 2
     expect $n resolv none
 done
 expect 1 work_state new
