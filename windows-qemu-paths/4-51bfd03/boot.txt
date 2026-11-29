@@ -1,0 +1,18 @@
+case=release-results
+account=standard
+boot_1_whpx_elapsed_ms=9669
+boot_1=pass accel=whpx work=new count=1 interfaces=lo
+boot_2_whpx_elapsed_ms=5633
+boot_2=pass accel=whpx work=clean count=2 interfaces=lo
+result=pass
+case=original-unicode
+account=standard
+failed_stage=initialize-disk
+result=fail
+case=fixed-unicode
+account=standard
+boot_1_whpx_elapsed_ms=10813
+boot_1=pass accel=whpx work=new count=1 interfaces=lo
+boot_2_whpx_elapsed_ms=5618
+boot_2=pass accel=whpx work=clean count=2 interfaces=lo
+result=pass
