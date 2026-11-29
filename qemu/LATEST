@@ -1,2 +1,2 @@
-qemu/7-b57e0c9
-ref=refs/heads/main sha=b57e0c964c981e7b466f86891311bbb418b0012b run=https://github.com/Arras9005/wscompute-vm/actions/runs/46223339733
+qemu/8-b57e0c9
+ref=refs/tags/qemu-v11.1.3-2 sha=b57e0c964c981e7b466f86891311bbb418b0012b run=https://github.com/Arras9005/wscompute-vm/actions/runs/46224636586

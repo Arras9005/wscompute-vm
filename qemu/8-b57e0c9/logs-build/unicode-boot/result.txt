@@ -1,0 +1,6 @@
+account=standard
+boot_1_whpx_elapsed_ms=9741
+boot_1=pass accel=whpx work=new count=1 interfaces=lo
+boot_2_whpx_elapsed_ms=5628
+boot_2=pass accel=whpx work=clean count=2 interfaces=lo
+result=pass
