@@ -39,6 +39,15 @@ say apt_leftover "$(ls /var/cache/apt/archives/*.deb /var/lib/apt/lists/*_Packag
 say apt_proxy "$(apt-config dump | grep -Ec '^Acquire::https?::Proxy "http://127\.0\.0\.1:3128";$')"
 say resolv "$( [ -e /etc/resolv.conf ] && echo present || echo none)"
 say lang_zh "$(LANG=zh_CN.UTF-8 locale 2>&1 | grep -c 'Cannot set' )"
+# 字体：和隔离区一样的默认字体；系统缓存在只读盘上仍然有效（dev 跑程序时不往家目录写字体缓存）
+say font_sans "$(fc-match -f '%{family[0]}' sans-serif 2>&1)"
+say font_zh_sans "$(fc-match -f '%{family[0]}' 'sans-serif:lang=zh-cn' 2>&1)"
+say font_zh_serif "$(fc-match -f '%{family[0]}' 'serif:lang=zh-cn' 2>&1)"
+say font_mono "$(fc-match -f '%{family[0]}' monospace 2>&1)"
+fcdir=$(mktemp -d) && chown dev:dev "$fcdir"
+setpriv --reuid=1000 --regid=1000 --clear-groups env HOME="$fcdir" XDG_CACHE_HOME="$fcdir/cache" fc-list >/dev/null 2>&1
+say font_user_cache "$(find "$fcdir" -type f | wc -l)"
+rm -rf "$fcdir"
 n=$(cat /home/dev/.smoke-boots 2>/dev/null || echo 0)
 n=$((n + 1))
 echo "$n" > /home/dev/.smoke-boots

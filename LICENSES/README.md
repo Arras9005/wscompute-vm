@@ -17,6 +17,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | 部分 | 许可证 | 源码 |
 |---|---|---|
 | Debian 的软件包（系统盘里） | 各包自己的许可证，见系统盘里的 `/usr/share/doc/<包>/copyright` | `snapshot.debian.org`，日期见发布文件里的 `BUILDINFO.txt` |
+| 字体（Noto Sans/Serif CJK、Liberation、DejaVu，系统盘里） | SIL OFL 1.1（Noto CJK、Liberation）、Bitstream Vera 许可（DejaVu），全文见系统盘里各包的 `copyright` | 同上（`fonts-noto-cjk`、`fonts-liberation`、`fonts-dejavu` 源码包） |
 | Linux 内核（`vmlinuz`、系统盘里的模块） | GPL-2.0 | 同上（`linux` 源码包，版本见 `BUILDINFO.txt`） |
 | busybox（initrd 里） | GPL-2.0 | 同上（`busybox` 源码包） |
 | QEMU（`qemu-v*` 发布） | GPL-2.0（部分文件 LGPL、BSD 等，见里面的 `COPYING.txt`） | 同一个 Release 里的 `qemu-<版本>.tar.xz`（官方源码，附官方签名） |

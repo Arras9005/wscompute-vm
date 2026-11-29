@@ -24,3 +24,10 @@ less
 file
 tzdata
 locales
+# 字体（envBuilder 设计 30 v1.1）：和隔离区同一套，网页截图、PDF、画图里的中文不变成方块。
+# 默认字体：西文 DejaVu，中文 Noto Sans/Serif CJK SC；Liberation 与 Arial、Times、Courier 等宽。
+# 不放 Windows 的字体（微软雅黑等）：授权不许，字体列表也会透露宿主。
+fontconfig
+fonts-dejavu-core
+fonts-liberation
+fonts-noto-cjk

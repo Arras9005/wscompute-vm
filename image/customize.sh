@@ -77,7 +77,15 @@ fi
 install -m 755 "$HERE/smoke-guest.sh" "$root/usr/local/lib/wscompute/smoke-guest.sh"
 echo "$SNAPSHOT" > "$root/etc/wscompute/snapshot"
 
-# 7、去掉每次构建都不一样的东西
+# 7、字体缓存：fontconfig 按目录的修改时间判断缓存是否还有效。打包时 mksquashfs 把所有时间统一成
+# SOURCE_DATE_EPOCH，所以先把字体目录也改成这个时间再重建系统缓存：两次构建一样，虚拟机里缓存有效，
+# 程序不用每次重新扫描几十 MB 的中文字体、也不往家目录写缓存
+rm -rf "$root/var/cache/fontconfig"
+mkdir -p "$root/var/cache/fontconfig"
+find "$root/usr/share/fonts" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+chroot "$root" env SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" fc-cache -s -f
+
+# 8、去掉每次构建都不一样的东西
 # mmdebstrap 把构建机的 resolv.conf 抄了进来（各台构建机的搜索域不同，也不该带进发布文件）；
 # 虚拟机没有网卡，不要 DNS 设置。99mmdebstrap 是构建时的 apt 选项（关了 Release 过期检查），运行时不要
 rm -f "$root/etc/resolv.conf" "$root/etc/apt/apt.conf.d/99mmdebstrap"
