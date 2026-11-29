@@ -1,0 +1,60 @@
+Found a valid exportable SQUASHFS superblock on /tmp/tmp.4oDubGOz0v/new-image/system.img.
+	Compression used zstd
+	Inodes are compressed
+	Data is compressed
+	Fragments are compressed
+	Xattrs are compressed
+	Fragments are present in the filesystem
+	Always-use-fragments option is not specified
+	Duplicates are removed
+	Xattrs are stored
+	Filesystem size 239047.67 Kbytes (233.44 Mbytes)
+	Block size 1048576
+	Number of fragments 220
+	Number of inodes 16032
+	Number of ids 4
+
+Parallel mksquashfs: Using 2 processors
+Scanning existing filesystem...
+Read existing filesystem, 16031 inodes scanned
+Appending to existing 4.0 filesystem on /tmp/tmp.4oDubGOz0v/new-image/system.img, block size 1048576
+All -b, -noI, -noD, -noF, -noX, -noId, -no-duplicates, -no-fragments,
+-always-use-fragments, -exportable and -comp options ignored
+
+If appending is not wanted, please re-run with -noappend specified!
+
+No recovery data option specified.
+Skipping saving recovery file.
+
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 1048576
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 239048.58 Kbytes (233.45 Mbytes)
+	36.60% of uncompressed filesystem size (653218.79 Kbytes)
+Inode table size 128446 bytes (125.44 Kbytes)
+	22.64% of uncompressed inode table size (567458 bytes)
+Directory table size 144756 bytes (141.36 Kbytes)
+	42.25% of uncompressed directory table size (342596 bytes)
+Number of duplicate files found 944
+Number of inodes 16033
+Number of files 12419
+Number of fragments 221
+Number of symbolic links 1979
+Number of device nodes 8
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 1627
+Number of hard-links 0
+Number of ids (unique uids + gids) 5
+Number of uids 3
+	root (0)
+	packer (1000)
+	runner (1001)
+Number of gids 5
+	root (0)
+	shadow (42)
+	packer (1000)
+	mail (8)
+	runner (1001)
