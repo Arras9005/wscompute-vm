@@ -13,6 +13,7 @@ if (Get-ChildItem -Force -LiteralPath $RunDir) { throw 'RunDir must be empty' }
 
 $result = Join-Path $RunDir 'result.txt'
 $temp = Join-Path $RunDir ([Guid]::NewGuid().ToString('N'))
+$workDisk = Join-Path $temp 'work.qcow2'
 $stage = 'prepare'
 $success = $false
 $previousMachineId = ''
@@ -56,7 +57,7 @@ function Boot([int]$Index, [string]$Accel) {
         '-append', 'console=ttyS0 panic=1 wscompute.test=normal',
         '-drive', "if=none,id=sys,file=$sys,format=raw,readonly=on",
         '-device', 'virtio-blk-pci,drive=sys,serial=wscompute-sys',
-        '-drive', 'if=none,id=work,file=work.qcow2,format=qcow2,discard=unmap,cache=writeback',
+        '-drive', "if=none,id=work,file=$($workDisk.Replace(',', ',,')),format=qcow2,discard=unmap,cache=writeback",
         '-device', 'virtio-blk-pci,drive=work,serial=wscompute-work',
         '-device', 'virtio-serial-pci', '-chardev', 'null,id=agent',
         '-device', 'virtserialport,chardev=agent,name=org.wscompute.agent',
@@ -127,7 +128,7 @@ try {
     $seed = [byte[]]::new(32)
     [Security.Cryptography.RandomNumberGenerator]::Fill($seed)
     [IO.File]::WriteAllBytes((Join-Path $temp 'seed.bin'), $seed)
-    if ((Run-Tool 'qemu-img.exe' @('create','-q','-f','qcow2','work.qcow2','4G') 30).Code -ne 0) {
+    if ((Run-Tool 'qemu-img.exe' @('create','-q','-f','qcow2',$workDisk,'4G') 30).Code -ne 0) {
         throw 'creating work disk failed'
     }
     $stage = 'boot-1'

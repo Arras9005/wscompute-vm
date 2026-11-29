@@ -4,7 +4,7 @@ name: qemu
 on:
   push:
     branches: [main]
-    paths: ['qemu/**', 'ci/**', '.github/workflows/qemu.yml']
+    paths: ['qemu/**', 'ci/**', 'windows-release-test/**', '.github/workflows/qemu.yml']
     tags: ['qemu-v*']
   workflow_dispatch:
 permissions:
@@ -67,6 +67,17 @@ jobs:
         run: |
           pwsh qemu/smoke-windows.ps1 out logs/smoke 2>&1 | Tee-Object logs/smoke.txt
           exit $LASTEXITCODE
+      - name: Boot the published guest twice with Unicode paths as a standard user
+        shell: pwsh
+        run: |
+          $tag = 'linux-v20261127.5'
+          $zip = Join-Path $env:RUNNER_TEMP "$tag.zip"
+          $image = Join-Path $env:RUNNER_TEMP 'guest-image'
+          curl.exe --fail --silent --show-error --location --retry 3 --output $zip "https://github.com/Arras9005/wscompute-vm/releases/download/$tag/$tag-x86_64.zip"
+          if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $zip).Hash -ne '111b5482c7dafb31b94cc20389776ee348ec0a2229ccb125e08341953d3346f7') { throw 'Guest image download or digest check failed' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $image
+          ./windows-release-test/run-ordinary-windows.ps1 -QemuDir out -ImageDir $image -Logs logs/unicode-boot -UnicodePaths
+          exit $LASTEXITCODE
       - name: pack
         run: |
           set -eo pipefail
@@ -75,6 +86,7 @@ jobs:
           mkdir -p dist
           (cd out && zip -q -X -r "../dist/$ver-windows-x64.zip" .)
           cp src/qemu-*.tar.xz src/qemu-*.tar.xz.sig dist/
+          tar -czf "dist/$ver-build-scripts.tar.gz" qemu
           (cd dist && sha256sum ./* > "$ver.SHA256SUMS" && cat "$ver.SHA256SUMS") | tee logs/pack.txt
           ls -l dist out | tee -a logs/pack.txt
       - uses: actions/upload-artifact@v4

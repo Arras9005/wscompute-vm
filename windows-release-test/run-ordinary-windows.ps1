@@ -3,12 +3,14 @@
 param(
     [Parameter(Mandatory)][string]$QemuDir,
     [Parameter(Mandatory)][string]$ImageDir,
-    [Parameter(Mandatory)][string]$Logs
+    [Parameter(Mandatory)][string]$Logs,
+    [switch]$UnicodePaths
 )
 $ErrorActionPreference = 'Stop'
 $reportDir = (New-Item -ItemType Directory -Force $Logs).FullName
 $name = 'wsv' + [guid]::NewGuid().ToString('N').Substring(0, 10)
 $base = Join-Path $env:ProgramFiles $name
+if ($UnicodePaths) { $base += '-中文目录' }
 $run = Join-Path $base 'work'
 $report = Join-Path $reportDir 'result.txt'
 $phase = 'setup'

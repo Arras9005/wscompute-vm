@@ -37,7 +37,7 @@ docker run --rm --privileged -v "$PWD:/src" -w /src "$BUILDER_IMAGE" bash image/
 bash image/smoke.sh out logs        # 要 qemu-system-x86_64、qemu-img
 ```
 
-QEMU：见 `.github/workflows/qemu.yml`（MSYS2 的 UCRT64 环境）。
+QEMU 使用 MSYS2 的 UCRT64、PowerShell 7 和 Windows SDK 的 x64 `mt.exe` 构建，步骤见 `.github/workflows/qemu.yml`。两个程序的清单均启用 UTF-8。发布前在含中文的目录里用普通 Windows 账号连续启动两次虚拟机，并核对工作盘。Release 附官方源码和对应的构建脚本。
 
 ## 许可证
 
