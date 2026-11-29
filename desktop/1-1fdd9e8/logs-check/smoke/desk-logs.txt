@@ -1,0 +1,1 @@
+LOG desk.log: /run/desk-test/usr/local/lib/wscompute/desk-enter.sh: 行 33: pivot_root: 未找到命令

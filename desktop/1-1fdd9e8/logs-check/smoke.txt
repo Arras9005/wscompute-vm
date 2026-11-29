@@ -1,0 +1,24 @@
+/tmp/tmp.vCtIIjIupv/sys.zip: OK
+加速：-accel kvm -accel tcg；系统盘 linux-v20261127.10
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+开机到关机 258 秒
+  ✓ done=yes
+  ✓ desk_os=debian 13
+  ✗ desk_font_zh：期望 Noto Sans CJK SC，实际 /run/desk-test/usr/local/lib/wscompute/desk-smoke.sh: line 11: chroot: command not found
+  ✗ vnc_sock：期望 600 1001，实际 stat: cannot statx '/run/desk/vnc.sock': No such file or directory
+  ✗ page_loaded：期望 yes，实际 no
+  ✗ run_Xvnc：期望 yes，实际 no
+  ✗ run_xfwm4：期望 yes，实际 no
+  ✗ run_xfce4-panel：期望 yes，实际 （没有）
+  ✗ run_fcitx5：期望 yes，实际 no
+  ✗ run_chromium：期望 yes，实际 no
+  ✗ chromium_sandbox：期望 yes，实际 no
+  ✓ chromium_nosandbox_msg=0
+  ✓ tcp_listen=3000
+  ✓ dev_vnc=denied
+  ✓ dev_x_abstract=denied
+  ✗ dev_home：期望 denied，实际 readable
+  ✗ shot：期望 1920x1080，实际 Traceback (most recent call last):
+  ✗ 没有截图
+桌面层：debian 13，Chromium /run/desk-test/usr/local/lib/wscompute/desk-smoke.sh: line 10: chroot: command not found，快照 20261127T000000Z
