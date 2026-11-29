@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 # 经 Xvnc 的套接字文件取一张整屏截图存成 PNG（只给开机核对用）。走的就是算力站正式版要连的那个套接字。
-# 用法：rfbshot.py <vnc.sock> <输出.png>；打印「宽x高」
-import socket, struct, sys, zlib
+# 用法：rfbshot.py <vnc.sock> <输出.png> [--click X Y 按钮] [--region X Y 宽 高]
+# 打印「宽x高」；给了 --region 时再打印这一块像素的校验值。--click 先点一下（3 是右键，0 只移过去）、等两秒再截。
+import socket, struct, sys, time, zlib
+
+def option(name, n):
+    if name not in sys.argv:
+        return None
+    i = sys.argv.index(name)
+    return [int(v) for v in sys.argv[i + 1:i + 1 + n]]
 
 def recv(s, n):
     b = b''
@@ -32,6 +39,13 @@ recv(s, struct.unpack('>I', recv(s, 4))[0])
 # 32 位、小端、红在第 16 位
 s.sendall(struct.pack('>B3xBBBBHHHBBB3x', 0, 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
 s.sendall(struct.pack('>BxHi', 2, 1, 0))
+click = option('--click', 3)
+if click:
+    x, y, button = click
+    for mask in (0, (1 << (button - 1)) if button else 0, 0):
+        s.sendall(struct.pack('>BBHH', 5, mask, x, y))
+        time.sleep(.15)
+    time.sleep(2)
 s.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, w, h))
 fb = bytearray(w * h * 4)
 got = 0
@@ -63,4 +77,13 @@ def chunk(k, d):
 png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + \
       chunk(b'IDAT', zlib.compress(bytes(raw), 6)) + chunk(b'IEND', b'')
 open(sys.argv[2], 'wb').write(png)
-print('%dx%d' % (w, h))
+region = option('--region', 4)
+if region:
+    x, y, rw, rh = region
+    crc = 0
+    for row in range(y, y + rh):
+        o = (row * w + x) * 4
+        crc = zlib.crc32(bytes(fb[o:o + rw * 4]), crc)
+    print('%dx%d %08x' % (w, h, crc))
+else:
+    print('%dx%d' % (w, h))

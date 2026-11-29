@@ -1,0 +1,32 @@
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
+  "http://www.freedesktop.org/standards/menu-spec/1.0/menu.dtd">
+<!-- 右键菜单和左下角的应用菜单：只列桌面层里给人用的几样，不列安装包带进来的杂项 -->
+<Menu>
+  <Name>Xfce</Name>
+  <DefaultAppDirs/>
+  <DefaultDirectoryDirs/>
+  <Include>
+    <Filename>wscompute-browser.desktop</Filename>
+    <Filename>wscompute-terminal.desktop</Filename>
+    <Filename>wscompute-files.desktop</Filename>
+    <Filename>wscompute-editor.desktop</Filename>
+  </Include>
+  <Layout>
+    <Filename>wscompute-browser.desktop</Filename>
+    <Filename>wscompute-terminal.desktop</Filename>
+    <Filename>wscompute-files.desktop</Filename>
+    <Filename>wscompute-editor.desktop</Filename>
+    <Separator/>
+    <Menuname>Settings</Menuname>
+  </Layout>
+  <Menu>
+    <Name>Settings</Name>
+    <Directory>xfce-settings.directory</Directory>
+    <Include>
+      <Filename>xfce-ui-settings.desktop</Filename>
+      <Filename>xfce-backdrop-settings.desktop</Filename>
+      <Filename>xfce-wm-settings.desktop</Filename>
+      <Filename>xfce-mouse-settings.desktop</Filename>
+    </Include>
+  </Menu>
+</Menu>

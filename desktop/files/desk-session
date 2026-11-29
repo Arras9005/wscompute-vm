@@ -20,4 +20,9 @@ until [ -S /tmp/.X11-unix/X1 ] && [ -S /run/desk/vnc.sock ]; do
     sleep 0.1
 done
 export GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx XMODIFIERS=@im=fcitx
+# 默认设置放在 /etc/xdg/wscompute，排在系统默认前面；主人改过的存在家目录里，优先于这里
+export XDG_CONFIG_DIRS=/etc/xdg/wscompute:/etc/xdg XDG_DATA_DIRS=/usr/local/share:/usr/share
+export XDG_CURRENT_DESKTOP=XFCE DESKTOP_SESSION=xfce XCURSOR_THEME=Adwaita SHELL=/bin/bash
+# 从桌面开的程序默认在自己的家目录里（文件管理器、终端）
+cd "$HOME"
 exec dbus-run-session -- /usr/local/lib/wscompute/desk-apps "$dpi" "$url"

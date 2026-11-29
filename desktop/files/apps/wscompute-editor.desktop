@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Text Editor
+Name[zh_CN]=记事本
+Comment[zh_CN]=查看和编辑文本
+Exec=mousepad %F
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;

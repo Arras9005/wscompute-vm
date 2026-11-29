@@ -27,7 +27,25 @@ LANG=zh_CN.UTF-8 TZ=America/Los_Angeles unshare --mount --propagation private \
 i=0
 until [ -S /run/desk/vnc.sock ]; do i=$((i + 1)); [ $i -gt 600 ] && break; sleep 0.1; done
 say vnc_sock "$(stat -c '%a %u' /run/desk/vnc.sock 2>&1)"
-# 跟正式入口一样：一拿到 VNC 通道就提交第一个网址。写方等浏览器就绪后再送达。
+running() {  # running <程序名>：desk 名下有没有这个进程
+    for p in /proc/[0-9]*; do
+        [ "$(cat "$p/comm" 2>/dev/null)" = "$1" ] && [ "$(stat -c %u "$p")" = 1001 ] && { echo yes; return; }
+    done
+    echo no
+}
+# 先看空桌面：图标、面板、设置服务都起来了，浏览器还没启动
+for _ in $(seq 1 300); do [ "$(running xfdesktop)" = yes ] && [ -e /home/desk/.config/wscompute/desktop.json ] && break; sleep 0.2; done
+sleep 12
+say chromium_idle "$(running chromium)"
+say desk_icons "$(cd /home/desk/桌面 2>/dev/null && stat -c '%n:%a' * | LC_ALL=C sort | paste -sd, -)"
+# 先把光标移到要点的地方再截（光标画在画面里，位置要一样才好比较）
+icons=$(python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/idle.png --click 960 300 0 --region 900 280 360 420 2>&1)
+# 在桌面空白处点右键，应当弹出菜单：同一块像素和刚才不一样
+menu=$(python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/menu.png --click 960 300 3 --region 900 280 360 420 2>&1)
+say right_click_menu "$([ "${icons% *}" = 1920x1080 ] && [ "${menu% *}" = 1920x1080 ] && [ "${icons#* }" != "${menu#* }" ] && echo yes || echo "no $icons / $menu")"
+# 点菜单外面关掉菜单，不影响后面的核对
+python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/closed.png --click 1700 150 1 > /dev/null 2>&1
+# 跟正式入口一样提交第一个网址。写方等浏览器就绪后再送达。
 timeout 90 sh -c 'echo "http://127.0.0.1:3000/" > /run/desk/open-url'
 i=0
 until grep -q 'GET / ' /tmp/http.log 2>/dev/null; do i=$((i + 1)); [ $i -gt 180 ] && break; sleep 1; done
@@ -46,13 +64,7 @@ say proxy_used "$(grep -q 'CONNECT wscompute-proxy-check.invalid:443 ' /tmp/prox
 x=$(pgrep -u 1001 -o -x Xvnc)
 say desk_font_zh "$(chroot --userspec=1001:1001 "/proc/$x/root" /usr/bin/env HOME=/home/desk fc-match -f '%{family[0]}' 'sans-serif:lang=zh-cn')"
 
-running() {  # running <程序名>：desk 名下有没有这个进程
-    for p in /proc/[0-9]*; do
-        [ "$(cat "$p/comm" 2>/dev/null)" = "$1" ] && [ "$(stat -c %u "$p")" = 1001 ] && { echo yes; return; }
-    done
-    echo no
-}
-for prog in Xvnc xfwm4 xfce4-panel fcitx5 chromium; do say "run_$prog" "$(running "$prog")"; done
+for prog in Xvnc xfwm4 xfce4-panel xfdesktop xfsettingsd fcitx5 chromium; do say "run_$prog" "$(running "$prog")"; done
 # Chromium 的沙箱：渲染进程在自己的用户命名空间里
 sandbox=no
 for p in /proc/[0-9]*; do
@@ -70,10 +82,12 @@ say dev_x_abstract "$(as_dev python3 -c "import socket; socket.socket(socket.AF_
 say dev_home "$(as_dev ls /home/desk >/dev/null 2>&1 && echo readable || echo denied)"
 size=$(python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/shot.png 2>&1)
 say shot "$size"
-echo SMOKE-PNG-BEGIN
-base64 -w 76 /tmp/shot.png 2>/dev/null
-echo SMOKE-PNG-END
+for pair in PNG:shot IDLE:idle MENU:menu; do
+    echo "SMOKE-${pair%:*}-BEGIN"
+    base64 -w 76 "/tmp/${pair#*:}.png" 2>/dev/null
+    echo "SMOKE-${pair%:*}-END"
+done
 for f in desk.log http.log; do sed "s/^/LOG $f: /" "/tmp/$f" | tail -20; done
-x=$(pgrep -u 1001 -o -x Xvnc 2>/dev/null) && for f in xvnc.log chromium.log fcitx5.log panel.log xfwm4.log; do
+x=$(pgrep -u 1001 -o -x Xvnc 2>/dev/null) && for f in setup.log xvnc.log chromium.log fcitx5.log panel.log xfwm4.log xfdesktop.log xfsettingsd.log; do
     sed "s/^/LOG $f: /" "/proc/$x/root/tmp/$f" 2>/dev/null | tail -15
 done

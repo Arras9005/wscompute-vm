@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 桌面：纯色渐变背景（不放图片，画面传得快），图标放主文件夹和桌面上的几个程序；右键出菜单。
+     没有 gvfs，回收站和移动磁盘不显示 -->
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitorVNC-0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="color-style" type="int" value="2"/>
+          <property name="image-style" type="int" value="0"/>
+          <property name="rgba1" type="array"><value type="double" value="0.118"/><value type="double" value="0.251"/><value type="double" value="0.416"/><value type="double" value="1"/></property>
+          <property name="rgba2" type="array"><value type="double" value="0.067"/><value type="double" value="0.106"/><value type="double" value="0.192"/><value type="double" value="1"/></property>
+        </property>
+      </property>
+      <property name="monitor0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="color-style" type="int" value="2"/>
+          <property name="image-style" type="int" value="0"/>
+          <property name="rgba1" type="array"><value type="double" value="0.118"/><value type="double" value="0.251"/><value type="double" value="0.416"/><value type="double" value="1"/></property>
+          <property name="rgba2" type="array"><value type="double" value="0.067"/><value type="double" value="0.106"/><value type="double" value="0.192"/><value type="double" value="1"/></property>
+        </property>
+      </property>
+    </property>
+  </property>
+  <property name="desktop-icons" type="empty">
+    <property name="style" type="int" value="2"/>
+    <property name="icon-size" type="uint" value="48"/>
+    <property name="use-custom-label-text-color" type="bool" value="true"/>
+    <property name="label-text-color" type="array"><value type="double" value="1"/><value type="double" value="1"/><value type="double" value="1"/><value type="double" value="1"/></property>
+    <property name="use-custom-label-background-color" type="bool" value="true"/>
+    <property name="label-background-color" type="array"><value type="double" value="0"/><value type="double" value="0"/><value type="double" value="0"/><value type="double" value="0"/></property>
+    <property name="file-icons" type="empty">
+      <property name="show-home" type="bool" value="true"/>
+      <property name="show-filesystem" type="bool" value="false"/>
+      <property name="show-trash" type="bool" value="false"/>
+      <property name="show-removable" type="bool" value="false"/>
+    </property>
+  </property>
+  <property name="desktop-menu" type="empty">
+    <property name="show" type="bool" value="true"/>
+  </property>
+</channel>

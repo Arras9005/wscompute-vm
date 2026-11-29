@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Files
+Name[zh_CN]=文件管理器
+Comment[zh_CN]=浏览桌面账号的文件
+Exec=thunar %U
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;
+MimeType=inode/directory;

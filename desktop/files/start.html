@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>虚拟机浏览器</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: sans-serif; background: #f5f7fb; color: #0f172a; }
+main { width: min(640px, calc(100vw - 48px)); }
+h1 { font-size: 26px; margin: 0 0 6px; }
+p { color: #475569; line-height: 1.7; margin: 0 0 18px; }
+form { display: flex; gap: 10px; margin-bottom: 22px; }
+label { flex: 1; display: flex; align-items: center; gap: 4px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #fff; padding: 0 14px; font-family: monospace; font-size: 17px; color: #475569; }
+input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; color: #0f172a; background: none; height: 46px; }
+label:focus-within { border-color: #2456f5; }
+button { border: 0; border-radius: 12px; padding: 0 22px; font-size: 16px; font-weight: 700; color: #fff; background: #2456f5; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+a { display: block; border: 1px solid #dbe2ee; border-radius: 10px; background: #fff; padding: 8px 14px; color: #2456f5; text-decoration: none; font-family: monospace; }
+a:hover { border-color: #2456f5; }
+@media (prefers-color-scheme: dark) { body { background: #0f172a; color: #e2e8f0; } p { color: #94a3b8; } label, a { background: #1e293b; border-color: #334155; } input { color: #e2e8f0; } }
+</style></head>
+<body><main>
+<h1>打开虚拟机里的网页服务</h1>
+<p>项目的网页服务启动以后，填上它监听的端口。这个浏览器上网走隔离区所在的服务器。</p>
+<form id="f"><label>127.0.0.1:<input id="p" inputmode="numeric" placeholder="3000" autofocus autocomplete="off" aria-label="端口"></label><button>打开</button></form>
+<ul>
+<li><a href="http://127.0.0.1:3000/">:3000</a></li>
+<li><a href="http://127.0.0.1:5173/">:5173</a></li>
+<li><a href="http://127.0.0.1:8000/">:8000</a></li>
+<li><a href="http://127.0.0.1:8080/">:8080</a></li>
+</ul>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = document.getElementById('p').value.trim() || '3000';
+  var m = /^(\d{1,5})(\/.*)?$/.exec(v);
+  if (m && +m[1] > 0 && +m[1] < 65536) location.href = 'http://127.0.0.1:' + m[1] + (m[2] || '/');
+});
+</script>
+</body></html>

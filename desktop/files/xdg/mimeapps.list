@@ -1,0 +1,8 @@
+[Default Applications]
+text/html=wscompute-browser.desktop
+application/xhtml+xml=wscompute-browser.desktop
+x-scheme-handler/http=wscompute-browser.desktop
+x-scheme-handler/https=wscompute-browser.desktop
+text/plain=wscompute-editor.desktop
+text/markdown=wscompute-editor.desktop
+inode/directory=thunar.desktop

@@ -1,13 +1,18 @@
 #!/bin/sh
-# 桌面里的程序（在 desk 的会话总线里）：背景、输入法、窗口管理器、面板、Chromium。
-# Chromium 被关掉时重新打开一个空白页，桌面不会只剩一块底色。
+# 桌面里的程序（在 desk 的会话总线里）：输入法、设置服务、窗口管理器、面板、桌面（图标和右键菜单）、浏览器控制程序。
+# 浏览器点图标或有网址要开时才启动；关掉以后桌面还在。
 set -u
 dpi=$1 url=$2
-case $dpi in 120) scale=1.25 ;; 144) scale=1.5 ;; *) scale=1 ;; esac
-printf 'Xft.dpi: %s\n' "$dpi" | xrdb -merge
-xsetroot -solid '#2b3a4a'
+case $dpi in 120) scale=1.25 cursor=32 ;; 144) scale=1.5 cursor=36 ;; *) scale=1 cursor=24 ;; esac
+printf 'Xft.dpi: %s\nXcursor.theme: Adwaita\nXcursor.size: %s\n' "$dpi" "$cursor" | xrdb -merge
+export XCURSOR_SIZE="$cursor"
+xsetroot -solid '#14263f' -cursor_name left_ptr
 fcitx5 -d > /tmp/fcitx5.log 2>&1
+/usr/bin/python3 /usr/local/lib/wscompute/desk-setup.py "$dpi" > /tmp/setup.log 2>&1
+xfsettingsd --no-daemon > /tmp/xfsettingsd.log 2>&1 &
 xfwm4 --compositor=off > /tmp/xfwm4.log 2>&1 &
 xfce4-panel > /tmp/panel.log 2>&1 &
+xfdesktop > /tmp/xfdesktop.log 2>&1 &
+thunar --daemon > /tmp/thunar.log 2>&1 &
 # Private inherited pipes identify the live browser across every navigation.
 exec /usr/bin/python3 /usr/local/lib/wscompute/desk-browser.py "$scale" "$url" >> /tmp/chromium.log 2>&1

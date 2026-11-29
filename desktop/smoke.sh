@@ -37,7 +37,9 @@ echo "开机到关机 $((SECONDS - start)) 秒"
 tr -d '\r' < "$log" > "$run/console.txt"
 grep '^SMOKE [-a-z_A-Z0-9]*=' "$run/console.txt" | sed 's/^SMOKE //' > "$logs/smoke.txt" || true
 grep '^LOG ' "$run/console.txt" > "$logs/desk-logs.txt" || true
-sed -n '/^SMOKE-PNG-BEGIN$/,/^SMOKE-PNG-END$/p' "$run/console.txt" | grep -E '^[A-Za-z0-9+/=]+$' | base64 -d > "$logs/desktop.png" 2>/dev/null || true
+for pair in PNG:desktop IDLE:desktop-idle MENU:desktop-menu; do
+    sed -n "/^SMOKE-${pair%:*}-BEGIN$/,/^SMOKE-${pair%:*}-END$/p" "$run/console.txt" | grep -E '^[A-Za-z0-9+/=]+$' | base64 -d > "$logs/${pair#*:}.png" 2>/dev/null || true
+done
 
 val() { { grep -m1 "^$1=" "$logs/smoke.txt" 2>/dev/null || true; } | cut -d= -f2-; }
 fail=0
@@ -52,7 +54,10 @@ expect vnc_sock "600 1001"
 expect page_loaded yes
 expect url_opened yes
 expect foreground yes
-for p in Xvnc xfwm4 xfce4-panel fcitx5 chromium; do expect "run_$p" yes; done
+for p in Xvnc xfwm4 xfce4-panel xfdesktop xfsettingsd fcitx5 chromium; do expect "run_$p" yes; done
+expect chromium_idle no
+expect desk_icons "wscompute-browser.desktop:755,wscompute-terminal.desktop:755,使用说明.txt:600"
+expect right_click_menu yes
 expect chromium_sandbox yes
 expect chromium_nosandbox_msg 0
 expect browser_checks screen-1_locale-1_zone-1_gpu-1_os-1_cpus-1

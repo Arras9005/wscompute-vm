@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Chromium
+Name[zh_CN]=Chromium
+Comment[zh_CN]=浏览器
+Exec=/usr/local/lib/wscompute/desk-open %U
+Icon=chromium
+Terminal=false
+Categories=Network;WebBrowser;
+NoDisplay=true

@@ -4,5 +4,7 @@
   <property name="general" type="empty">
     <property name="use_compositing" type="bool" value="false"/>
     <property name="workspace_count" type="int" value="1"/>
+    <property name="theme" type="string" value="Greybird"/>
+    <property name="title_font" type="string" value="Noto Sans CJK SC Bold 10"/>
   </property>
 </channel>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 桌面里的终端：打开时先说清楚这是 desk 账号，项目操作用查看窗口里的 dev 终端 -->
+<channel name="xfce4-terminal" version="1.0">
+  <property name="font-use-system" type="bool" value="false"/>
+  <property name="font-name" type="string" value="Noto Sans Mono CJK SC 11"/>
+  <property name="run-custom-command" type="bool" value="true"/>
+  <property name="custom-command" type="string" value="/usr/local/lib/wscompute/desk-shell"/>
+  <property name="misc-default-geometry" type="string" value="100x28"/>
+</channel>

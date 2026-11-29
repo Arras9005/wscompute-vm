@@ -1,0 +1,17 @@
+#!/bin/sh
+# 让桌面的浏览器打开网址（桌面图标、菜单、别的程序点链接都走这里）。浏览器只开一个实例，
+# 由 desk-browser.py 管；这里只把网址写进它读的管道。没给网址时开一个新窗口。
+fifo=/run/desk/open-url
+[ -p "$fifo" ] || { echo "桌面浏览器还没准备好" >&2; exit 1; }
+if [ $# -eq 0 ] || [ -z "$1" ]; then
+    printf 'new-window\n' > "$fifo"
+    exit
+fi
+for u in "$@"; do
+    case $u in
+        http://*|https://*|file://*) printf '%s\n' "$u" ;;
+        /*) printf 'file://%s\n' "$u" ;;
+        about:blank) printf 'new-window\n' ;;
+        *) printf 'file://%s/%s\n' "$PWD" "$u" ;;
+    esac
+done > "$fifo"

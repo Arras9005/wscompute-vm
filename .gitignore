@@ -4,3 +4,4 @@ logs/
 src/
 image-*/
 *.qcow2
+__pycache__/

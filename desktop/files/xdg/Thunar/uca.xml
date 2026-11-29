@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 文件管理器和桌面右键菜单里的自定义项（系统默认那份只有英文） -->
+<actions>
+  <action>
+    <icon>utilities-terminal</icon>
+    <patterns>*</patterns>
+    <range/>
+    <name>Open Terminal Here</name>
+    <name xml:lang="zh_CN">在此处打开终端</name>
+    <command>xfce4-terminal --working-directory=%f</command>
+    <startup-notify/>
+    <directories/>
+  </action>
+</actions>

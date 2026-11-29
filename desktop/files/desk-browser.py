@@ -12,6 +12,9 @@ import time
 PROFILE = Path.home() / ".config/chromium"
 FIFO = "/run/desk/open-url"
 MAX_URL = 4096
+# 桌面图标、菜单没带网址时发这一行，开一个起始页
+NEW_WINDOW = "new-window"
+START = "file:///usr/local/share/wscompute/start.html"
 
 
 def profile_owner():
@@ -68,7 +71,10 @@ class BrowserPipe:
                 return reply["result"]
 
     def open(self, url):
-        target = self.call("Target.createTarget", url=url, background=False)
+        if url == NEW_WINDOW:
+            target = self.call("Target.createTarget", url=START, newWindow=True, background=False)
+        else:
+            target = self.call("Target.createTarget", url=url, background=False)
         # The owner may close this tab between creation and activation.
         try:
             self.call("Target.activateTarget", targetId=target["targetId"])
@@ -88,10 +94,45 @@ class BrowserPipe:
             time.sleep(.2)
 
 
-def run_browser(scale, initial, pending):
+class Requests:
+    """vm-agent（pc vm 打开）和桌面上的图标往同一个管道写网址，一行一个。读端一直开着：
+    浏览器没在运行时写进来的也收得到，收到后再启动浏览器。"""
+
+    def __init__(self, path):
+        self.fifo = os.fdopen(os.open(path, os.O_RDWR | os.O_NONBLOCK), "rb", buffering=0)
+        self.partial = b""
+        self.pending = []
+
+    def fileno(self):
+        return self.fifo.fileno()
+
+    def read(self):
+        data = os.read(self.fileno(), 65536)
+        self.partial += data
+        *records, self.partial = self.partial.split(b"\n")
+        if len(self.partial) >= MAX_URL:
+            self.partial = b""
+        for item in records:
+            if item == NEW_WINDOW.encode():
+                self.pending.append(NEW_WINDOW)
+            elif len(item) < MAX_URL and item.startswith((b"http://", b"https://", b"file://")):
+                try:
+                    self.pending.append(item.decode("utf-8"))
+                except UnicodeDecodeError:
+                    pass
+
+    def wait(self, timeout=None):
+        if select.select([self], [], [], timeout)[0]:
+            self.read()
+
+
+def run_browser(scale, requests):
     # Keep the original desk profile. Chromium disallows debugging its default
     # profile; CHROME_CONFIG_HOME changes only Chromium's default path calculation.
     env = dict(os.environ, CHROME_CONFIG_HOME=str(Path.home() / ".config/wscompute-default"))
+    # 第一个网址直接给启动参数，别先多开一个空白页
+    first = requests.pending.pop(0)
+    initial = START if first == NEW_WINDOW else first
     read_command, write_command = os.pipe()
     read_reply, write_reply = os.pipe()
     # If read_command already happens to be 3, dup2(3,3) leaves CLOEXEC
@@ -110,24 +151,18 @@ def run_browser(scale, initial, pending):
     try:
         browser = BrowserPipe(write_command, read_reply)
         browser.ready()
-        with os.fdopen(os.open(FIFO, os.O_RDWR | os.O_NONBLOCK), "rb", buffering=0) as fifo:
-            partial = b""
-            while True:
-                while pending:
-                    try:
-                        browser.open(pending[0])
-                    except CommandError as err:
-                        print("桌面未能打开此标签:", err, file=sys.stderr, flush=True)
-                    pending.pop(0)
-                ready, _, _ = select.select([read_reply, fifo], [], [])
-                if read_reply in ready:
-                    browser.receive()  # Includes EOF after the last browser window closes.
-                if fifo in ready:
-                    partial += os.read(fifo.fileno(), 65536)
-                    *records, partial = partial.split(b"\n")
-                    for item in records:
-                        if len(item) < MAX_URL and item.startswith((b"http://", b"https://")):
-                            pending.append(item.decode("utf-8"))
+        while True:
+            while requests.pending:
+                try:
+                    browser.open(requests.pending[0])
+                except CommandError as err:
+                    print("桌面未能打开此标签:", err, file=sys.stderr, flush=True)
+                requests.pending.pop(0)
+            ready, _, _ = select.select([read_reply, requests], [], [])
+            if read_reply in ready:
+                browser.receive()  # Includes EOF after the last browser window closes.
+            if requests in ready:
+                requests.read()
     except Disconnected:
         pass
     except BaseException:
@@ -146,18 +181,22 @@ def run_browser(scale, initial, pending):
 
 def main():
     scale, initial = sys.argv[1:]
-    pending = []
+    requests = Requests(FIFO)
+    if initial != "about:blank":
+        requests.pending.append(initial)
     while True:
+        # 浏览器没开着时只等请求：关掉浏览器以后桌面还在，点图标或有网址来时再开
+        while not requests.pending:
+            requests.wait()
         # An already-live profile can take a little time to finish on restart.
         # Do not send it a launch URL or remove its singleton files.
         while profile_owner() is not None:
-            time.sleep(.5)
+            requests.wait(.5)
         try:
-            run_browser(scale, initial, pending)
+            run_browser(scale, requests)
         except (OSError, CommandError, ValueError) as err:
             print("桌面浏览器:", type(err).__name__, str(err)[:160], file=sys.stderr, flush=True)
-        initial = "about:blank"
-        time.sleep(1)
+            time.sleep(1)
 
 
 if __name__ == "__main__":
