@@ -70,11 +70,10 @@ class BrowserPipe:
                     raise CommandError(method + ": " + str(reply["error"].get("code")))
                 return reply["result"]
 
-    def open(self, url):
+    def open(self, url, window=False):
         if url == NEW_WINDOW:
-            target = self.call("Target.createTarget", url=START, newWindow=True, background=False)
-        else:
-            target = self.call("Target.createTarget", url=url, background=False)
+            url = START
+        target = self.call("Target.createTarget", url=url, newWindow=window, background=False)
         # The owner may close this tab between creation and activation.
         try:
             self.call("Target.activateTarget", targetId=target["targetId"])
@@ -82,6 +81,7 @@ class BrowserPipe:
             pass
 
     def ready(self):
+        """等浏览器的窗口出来，返回里面那个页面的编号。"""
         while True:
             for t in self.call("Target.getTargets")["targetInfos"]:
                 if t["type"] == "page":
@@ -90,7 +90,7 @@ class BrowserPipe:
                     except CommandError:
                         continue
                     if isinstance(window.get("windowId"), int):
-                        return
+                        return t["targetId"]
             time.sleep(.2)
 
 
@@ -130,9 +130,6 @@ def run_browser(scale, requests):
     # Keep the original desk profile. Chromium disallows debugging its default
     # profile; CHROME_CONFIG_HOME changes only Chromium's default path calculation.
     env = dict(os.environ, CHROME_CONFIG_HOME=str(Path.home() / ".config/wscompute-default"))
-    # 第一个网址直接给启动参数，别先多开一个空白页
-    first = requests.pending.pop(0)
-    initial = START if first == NEW_WINDOW else first
     read_command, write_command = os.pipe()
     read_reply, write_reply = os.pipe()
     # If read_command already happens to be 3, dup2(3,3) leaves CLOEXEC
@@ -144,19 +141,25 @@ def run_browser(scale, requests):
         proc = os.posix_spawn("/usr/bin/chromium", ["chromium", "--remote-debugging-pipe",
             "--user-data-dir=" + str(PROFILE), "--no-first-run", "--no-default-browser-check",
             "--password-store=basic", "--start-maximized", "--force-device-scale-factor=" + scale,
-            initial], env, file_actions=actions)
+            "about:blank"], env, file_actions=actions)
     finally:
         for fd in (read_command, write_reply, child_in, child_out):
             os.close(fd)
     try:
         browser = BrowserPipe(write_command, read_reply)
-        browser.ready()
+        # 网址一律等浏览器就绪后从管道送：直接放进启动参数时，慢机器上第一页可能一直空白、没发出请求
+        blank = browser.ready()
         while True:
             while requests.pending:
+                url = requests.pending[0]
                 try:
-                    browser.open(requests.pending[0])
+                    # 第一个网址开在启动时那个最大化的窗口里，开成了就关掉空白页
+                    browser.open(url, window=url == NEW_WINDOW and blank is None)
+                    if blank is not None:
+                        browser.call("Target.closeTarget", targetId=blank)
                 except CommandError as err:
                     print("桌面未能打开此标签:", err, file=sys.stderr, flush=True)
+                blank = None
                 requests.pending.pop(0)
             ready, _, _ = select.select([read_reply, requests], [], [])
             if read_reply in ready:
