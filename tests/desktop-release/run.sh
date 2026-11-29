@@ -8,7 +8,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 for item in 'linux-v20261127.11 1317554e85f3df4611fead1a81ab8c3c3a44ca6606781cf12ffb56752c1ded00' \
-            'desktop-v20261127.2 c38ff2b6636b15bbf0840806be9b994c397436dbadf0d787c406ae95c0cef4c3'; do
+            'desktop-v20261127.3 107cd4df6fc20c24f6176d7e97299429838ecdad9c723aa8bffab91da4125a3b'; do
     read -r tag digest <<<"$item"
     archive="$tag-x86_64.zip"
     curl -fsSL --retry 3 "https://github.com/Arras9005/wscompute-vm/releases/download/$tag/$archive" -o "$archive"

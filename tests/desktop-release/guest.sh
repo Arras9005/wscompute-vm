@@ -24,7 +24,12 @@ if [ "$?" = 0 ]; then result=pass; else result=fail; fi
 echo "KEYS=$result"
 tail -30 /tmp/keys-http.log
 # Save the actual desktop pixels in either case for diagnosis.
-if timeout 30 python3 /run/desk-test/usr/local/lib/wscompute/rfbshot.py /run/desk/vnc.sock /tmp/result.png; then
+if [ "$result" = pass ] && [ -s /tmp/typed.png ]; then
+    mv /tmp/typed.png /tmp/result.png
+else
+    timeout 30 python3 /run/desk-test/usr/local/lib/wscompute/rfbshot.py /run/desk/vnc.sock /tmp/result.png
+fi
+if [ -s /tmp/result.png ]; then
     echo PNG-BEGIN
     base64 -w 76 /tmp/result.png
     echo PNG-END

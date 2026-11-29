@@ -9,4 +9,5 @@ field.addEventListener("focus", () => report("focused"));
 field.addEventListener("input", () => report(field.value));
 field.addEventListener("compositionend", () => setTimeout(() => report(field.value), 0));
 report("loaded");
+setInterval(() => { if (!document.hidden && document.hasFocus()) report("foreground"); }, 1000);
 </script></html>
