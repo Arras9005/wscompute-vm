@@ -33,6 +33,8 @@ say net "$(curl -s -m 5 -o /dev/null https://1.1.1.1 && echo connected || echo f
 say python "$(python3 -c 'print(6*7)' 2>&1)"
 say gcc "$(printf 'int main(){return 0;}' | gcc -x c -o /tmp/t - 2>&1 && /tmp/t && echo ok)"
 # 构建时的东西不能带进来：下载的安装包、包列表、构建机的 resolv.conf
+say base_packages "$(grep -Ecx 'bash|apt|dpkg' /usr/local/share/wscompute/base-packages)"
+say resize2fs "$(test -x /usr/sbin/resize2fs && echo present || echo missing)"
 say apt_leftover "$(ls /var/cache/apt/archives/*.deb /var/lib/apt/lists/*_Packages* 2>/dev/null | wc -l)"
 say apt_proxy "$(apt-config dump | grep -Ec '^Acquire::https?::Proxy "http://127\.0\.0\.1:3128";$')"
 say resolv "$( [ -e /etc/resolv.conf ] && echo present || echo none)"

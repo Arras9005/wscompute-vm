@@ -46,6 +46,10 @@ kver=$(cat "$out/kernel-version")
     cat "$out/kernel-package"
 } > "$out/BUILDINFO.txt"
 
+# Preserve the installed base so an owner can distinguish additional packages.
+install -d -m 0755 "$work/rootfs/usr/local/share/wscompute"
+chroot "$work/rootfs" dpkg-query -W -f '${Package}\n' | LC_ALL=C sort -u > "$work/rootfs/usr/local/share/wscompute/base-packages"
+
 # mmdebstrap 说清理了 apt，实际系统盘里留着下载的 .deb（126 MB）和包列表（56 MB）、pkgcache.bin（带生成时间）：
 # 在它全部结束后、打包前再删一遍。虚拟机里用 apt 时先 update，会重建
 rm -rf "$work/rootfs"/var/cache/apt/archives/*.deb "$work/rootfs"/var/cache/apt/archives/partial/* "$work/rootfs"/var/cache/apt/*.bin

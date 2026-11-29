@@ -101,6 +101,8 @@ for n in 1 2 4; do
     expect $n python 42
     expect $n gcc ok
     expect $n lang_zh 0
+    expect $n base_packages 3
+    expect $n resize2fs present
     expect $n apt_leftover 0
     expect $n apt_proxy 2
     expect $n resolv none
