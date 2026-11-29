@@ -1,0 +1,67 @@
+linux-v20261127.11-x86_64.zip: OK
+system.img: OK
+vmlinuz: OK
+initrd.img: OK
+desktop-v20261127.3-x86_64.zip: OK
+desktop.img: OK
+QEMU acceleration: KVM (required)
+SMOKE run_xfce4-panel=yes
+SMOKE run_fcitx5=yes
+SMOKE run_chromium=yes
+SMOKE chromium_sandbox=yes
+SMOKE chromium_nosandbox_msg=0
+SMOKE tcp_listen=3000,3128
+SMOKE dev_vnc=denied
+SMOKE dev_x_abstract=denied
+SMOKE dev_home=denied
+SMOKE shot=1920x1080
+DOM tab 1: loaded
+DOM tab 2: loaded
+DOM tab 2: focused
+DOM tab 2: abc
+DOM tab 2: abc你好
+DOM tab 2: abc你好xyz
+DOM tab 2: foreground
+DOM tab 1: foreground
+DOM tab 1: foreground
+DOM tab 2: foreground
+DOM tab 2: foreground
+five tabs, latest URL remains foreground
+1920x1080
+DOM tab reopened: loaded
+DOM tab recovered: loaded
+DOM tab recovered: foreground
+navigation recovered after last window closed and after primary process exited
+KEYS=pass
+127.0.0.1 - - [29/Nov/2026 16:28:34] "GET /?seen=2%3Aabcn HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:34] "GET /?seen=2%3Aabcni HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:34] "GET /?seen=2%3Aforeground HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:34] "GET /?seen=2%3Aabcni%20h HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:35] "GET /?seen=2%3Aabcni%20ha HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:35] "GET /?seen=2%3Aabcni%20hao HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:35] "GET /?seen=2%3Aabc%E4%BD%A0%E5%A5%BD HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:35] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:35] "GET /?seen=2%3Aabc%E4%BD%A0%E5%A5%BDx HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:36] "GET /?seen=2%3Aabc%E4%BD%A0%E5%A5%BDxy HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:36] "GET /?seen=2%3Aabc%E4%BD%A0%E5%A5%BDxyz HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:37] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:39] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:41] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:43] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:45] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:48] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:49] "GET /?seen=1%3Aforeground HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:28:52] "GET /?seen=1%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:52] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:52] "GET /?seen=2%3Afocused HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:55] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:28:59] "GET /?seen=2%3Aforeground HTTP/1.1" 304 -
+127.0.0.1 - - [29/Nov/2026 16:29:01] "GET /?tab=reopened HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:29:01] "GET /?seen=reopened%3Aloaded HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:29:03] "GET /?tab=recovered HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:29:03] "GET /?seen=recovered%3Aloaded HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 16:29:03] code 404, message File not found
+127.0.0.1 - - [29/Nov/2026 16:29:03] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 16:29:04] "GET /?seen=recovered%3Aforeground HTTP/1.1" 200 -
+[   49.720093] ACPI: PM: Preparing to enter system sleep state S5
+[   49.721119] reboot: Power down
