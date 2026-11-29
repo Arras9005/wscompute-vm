@@ -18,7 +18,10 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get -qq update && sudo apt-get -qq install -y qemu-system-x86 e2fsprogs unzip >/dev/null
       - name: Boot releases and type into Chromium
-        run: bash tests/desktop-release/run.sh logs
+        run: |
+          mkdir -p logs
+          set -o pipefail
+          bash tests/desktop-release/run.sh logs 2>&1 | tee logs/host.log
       - name: Publish check log and screenshot
         if: always()
         env:

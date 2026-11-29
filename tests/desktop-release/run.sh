@@ -16,7 +16,7 @@ for item in 'linux-v20261127.11 1317554e85f3df4611fead1a81ab8c3c3a44ca6606781cf1
     mkdir "$tag" && (cd "$tag" && unzip -qo "../$archive" && sha256sum -c SHA256SUMS)
 done
 sys=linux-v20261127.11
-data=desktop-v20261127.2
+data=desktop-v20261127.3
 read -r key _ < <(sha256sum "$sys/system.img")
 upper="stage/sys/images/$key/upper"
 install -D -m 0755 "$here/guest.sh" "$upper/usr/local/lib/wscompute/smoke-guest.sh"
