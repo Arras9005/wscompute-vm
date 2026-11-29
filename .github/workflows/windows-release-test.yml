@@ -3,15 +3,23 @@ name: windows-release-test
 on:
   push:
     branches: [main]
+    tags: ['ci-windows-paths-*']
     paths: ['windows-release-test/**', '.github/workflows/windows-release-test.yml']
   workflow_dispatch:
+    inputs:
+      compare_paths:
+        description: 'Compare English and Chinese paths using the original release, then enable UTF-8 in the same executables'
+        type: boolean
+        default: false
+env:
+  COMPARE_PATHS: ${{ inputs.compare_paths || startsWith(github.ref, 'refs/tags/ci-windows-paths-') }}
 permissions:
   contents: read
 jobs:
   boot:
     if: github.event.repository.private == false
     runs-on: windows-2025
-    timeout-minutes: 35
+    timeout-minutes: ${{ (inputs.compare_paths || startsWith(github.ref, 'refs/tags/ci-windows-paths-')) && 85 || 35 }}
     outputs:
       summary: ${{ steps.summary.outputs.text }}
     steps:
@@ -31,24 +39,58 @@ jobs:
             Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP $out)
           }
           Get-ReleaseZip 'qemu-v11.1.3-1' 'windows-x64' 'ec0f23ededcf0109defa38da9c9798db32ef4f5e32594565d64d59ce367054cb' 'qemu'
-          Get-ReleaseZip 'linux-v20261127.3' 'x86_64' 'c890d0fe17b7b3e0f6f20ec6636bb8db2d69269d770c85282af08f9bcad15af9' 'image'
+          if ($env:COMPARE_PATHS -eq 'true') {
+            Get-ReleaseZip 'linux-v20261127.5' 'x86_64' '111b5482c7dafb31b94cc20389776ee348ec0a2229ccb125e08341953d3346f7' 'image'
+          } else {
+            Get-ReleaseZip 'linux-v20261127.3' 'x86_64' 'c890d0fe17b7b3e0f6f20ec6636bb8db2d69269d770c85282af08f9bcad15af9' 'image'
+          }
       - name: Boot the release as a local standard user
         shell: pwsh
         run: |
           ./windows-release-test/run-ordinary-windows.ps1 -QemuDir "$env:RUNNER_TEMP/qemu" -ImageDir "$env:RUNNER_TEMP/image" -Logs "$env:RUNNER_TEMP/release-results"
+      - name: Observe the unmodified QEMU release in a Chinese path
+        if: env.COMPARE_PATHS == 'true'
+        shell: pwsh
+        run: |
+          $logs = Join-Path $env:RUNNER_TEMP 'original-unicode'
+          ./windows-release-test/run-ordinary-windows.ps1 -QemuDir "$env:RUNNER_TEMP/qemu" -ImageDir "$env:RUNNER_TEMP/image" -Logs $logs -UnicodePaths
+          $exit = $LASTEXITCODE
+          $rows = @(Get-Content -LiteralPath (Join-Path $logs 'result.txt'))
+          if ($exit -eq 0 -and $rows -ccontains 'result=pass') { exit 0 }
+          # Count only a real guest/disk test failure. Wrapper, account creation,
+          # cleanup and runner timeouts must not masquerade as a reproduction.
+          if ($exit -ne 1 -or $rows -cnotcontains 'account=standard' -or
+              $rows -cnotcontains 'result=fail' -or $rows -ccontains 'cleanup=failed' -or
+              ($rows -match '^timeout_seconds=') -or
+              !($rows -match '^failed_stage=(initialize-disk|boot-1|boot-2)$')) {
+            throw 'The ordinary-user test did not produce a conclusive baseline'
+          }
+          exit 0
+      - name: Enable UTF-8 in those same two binaries and repeat in a Chinese path
+        if: env.COMPARE_PATHS == 'true'
+        shell: pwsh
+        run: |
+          ./qemu/enable-utf8.ps1 -QemuDir "$env:RUNNER_TEMP/qemu"
+          ./windows-release-test/run-ordinary-windows.ps1 -QemuDir "$env:RUNNER_TEMP/qemu" -ImageDir "$env:RUNNER_TEMP/image" -Logs "$env:RUNNER_TEMP/fixed-unicode" -UnicodePaths
+          exit $LASTEXITCODE
       - name: Record public boot checks
         if: always()
         id: summary
         shell: pwsh
         run: |
-          $p = Join-Path $env:RUNNER_TEMP 'release-results/result.txt'
-          $rows = if (Test-Path -LiteralPath $p) { Get-Content -LiteralPath $p } else { 'No guest results' }
+          $dirs = @('release-results')
+          if ($env:COMPARE_PATHS -eq 'true') { $dirs += 'original-unicode', 'fixed-unicode' }
+          $rows = foreach ($dir in $dirs) {
+            if ($env:COMPARE_PATHS -eq 'true') { "case=$dir" }
+            $p = Join-Path $env:RUNNER_TEMP "$dir/result.txt"
+            if (Test-Path -LiteralPath $p) { Get-Content -LiteralPath $p } else { 'No guest results' }
+          }
           $rows | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
           "text<<END_BOOT_CHECKS" >> $env:GITHUB_OUTPUT
           $rows >> $env:GITHUB_OUTPUT
           "END_BOOT_CHECKS" >> $env:GITHUB_OUTPUT
   results:
-    if: always() && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: always() && github.event.repository.private == false && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/ci-windows-paths-'))
     needs: boot
     runs-on: ubuntu-24.04
     permissions:
@@ -66,4 +108,6 @@ jobs:
           mkdir release-results
           printf 'boot=%s\n' "$BOOT" > release-results/RESULT.txt
           printf '%s\n' "$SUMMARY" > release-results/boot.txt
-          bash ci/publish-results.sh windows-release-test release-results
+          suite=windows-release-test
+          if [[ "$COMPARE_PATHS" == true ]]; then suite=windows-qemu-paths; fi
+          bash ci/publish-results.sh "$suite" release-results
