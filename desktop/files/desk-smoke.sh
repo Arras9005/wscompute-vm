@@ -22,11 +22,13 @@ install -d -m 0700 -o 1001 -g 1001 /home/desk /run/desk
 [ -e /home/desk/.config ] || { cp -a "$R/etc/skel/." /home/desk/ && chmod 0700 /home/desk && chown -R 1001:1001 /home/desk; }
 mkfifo -m 0600 /run/desk/open-url && chown 1001:1001 /run/desk/open-url
 LANG=zh_CN.UTF-8 TZ=America/Los_Angeles unshare --mount --propagation private \
-    bash "$R/usr/local/lib/wscompute/desk-enter.sh" "$R" /home/desk /run/desk 1920x1080 96 http://127.0.0.1:3000/ > /tmp/desk.log 2>&1 &
+    bash "$R/usr/local/lib/wscompute/desk-enter.sh" "$R" /home/desk /run/desk 1920x1080 96 about:blank > /tmp/desk.log 2>&1 &
 
 i=0
 until [ -S /run/desk/vnc.sock ]; do i=$((i + 1)); [ $i -gt 600 ] && break; sleep 0.1; done
 say vnc_sock "$(stat -c '%a %u' /run/desk/vnc.sock 2>&1)"
+# 跟正式入口一样：一拿到 VNC 通道就提交第一个网址。写方等浏览器就绪后再送达。
+timeout 90 sh -c 'echo "http://127.0.0.1:3000/" > /run/desk/open-url'
 i=0
 until grep -q 'GET / ' /tmp/http.log 2>/dev/null; do i=$((i + 1)); [ $i -gt 180 ] && break; sleep 1; done
 say page_loaded "$(grep -q 'GET / ' /tmp/http.log && echo yes || echo no)"
