@@ -1,0 +1,5 @@
+66dbd1a64b984768f3de4ca5b414f6e1fc47da2453948aa17c5d7274ebb94483  desktop.img
+107cd4df6fc20c24f6176d7e97299429838ecdad9c723aa8bffab91da4125a3b  desktop-v20261127.3-x86_64.zip
+total 401832
+-rw-r--r-- 1 runner runner       175 Nov 29 16:25 desktop-v20261127.3-x86_64.SHA256SUMS
+-rw-r--r-- 1 runner runner 411471480 Nov 29 16:25 desktop-v20261127.3-x86_64.zip
