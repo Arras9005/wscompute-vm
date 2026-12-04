@@ -1,0 +1,73 @@
+# Intel Mac 虚拟机启动程序：官方 vfkit 原样打包（vfkit/pack.py）。打两次逐字节一样、
+# 在 Intel macOS 上核对官方签名和虚拟化权限后，打标签 vfkit-v* 时发布。
+name: vfkit
+on:
+  push:
+    branches: [main]
+    paths: ['vfkit/**', '.github/workflows/vfkit.yml']
+    tags: ['vfkit-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vfkit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: download the pinned official release and pack twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p src
+          python3 vfkit/pack.py --urls | while read -r name url; do
+            curl -fsSL --retry 3 -o "src/$name" "$url"
+          done
+          ver=${GITHUB_REF_NAME}
+          case $ver in vfkit-v*) ;; *) ver=vfkit-dev ;; esac
+          python3 vfkit/pack.py src dist "$ver" | tee pack.txt
+          python3 vfkit/pack.py src again "$ver" > /dev/null
+          cmp dist/"$ver"-macos.zip again/"$ver"-macos.zip
+          echo "两次打包逐字节一样" | tee -a pack.txt
+          mv pack.txt dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+  verify-mac:
+    needs: pack
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: check the official signature and entitlement
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir x && ditto -x -k dist/*-macos.zip x
+          (cd x && shasum -a 256 -c SHA256SUMS)
+          codesign --verify --strict --verbose=2 x/vfkit
+          codesign -d --entitlements - x/vfkit 2>&1 | tee ent.txt
+          grep -q com.apple.security.virtualization ent.txt
+          x/vfkit --version
+  release:
+    if: startsWith(github.ref, 'refs/tags/vfkit-v')
+    needs: [pack, verify-mac]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f dist/pack.txt
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes "Intel Mac 虚拟机启动程序：Red Hat 官方 vfkit v0.6.4 原样打包（Apache-2.0）。算力站只认 envBuilder 里写死的哈希；这里的 SHA256SUMS 只作参考。"
