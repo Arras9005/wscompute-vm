@@ -1,2 +1,2 @@
-image/36-e0735f3
-ref=refs/heads/main sha=e0735f356681b319bf5603ed22009a7da88b14ee run=https://github.com/Arras9005/wscompute-vm/actions/runs/47333399035
+image/37-e0735f3
+ref=refs/tags/linux-v20261204.1 sha=e0735f356681b319bf5603ed22009a7da88b14ee run=https://github.com/Arras9005/wscompute-vm/actions/runs/47334902737
