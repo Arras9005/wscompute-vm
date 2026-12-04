@@ -23,9 +23,11 @@ for a in sh mount umount mkdir cat echo ls sleep switch_root insmod poweroff dd 
     ln -s busybox "$ird/bin/$a"
 done
 
-# 开机要的模块：按 modules.dep 带上依赖、依赖在前；内核里已经编进去的跳过
+# 开机要的模块：按 modules.dep 带上依赖、依赖在前；内核里已经编进去的跳过。
+# Windows 的 QEMU 用 virtio 串口和 fw_cfg；Intel Mac 的虚拟化框架用虚拟套接字（vsock）和种子盘。
+# 两种都带上，没有对应设备的模块加载后不起作用。virtio_rng 给客机内核补随机数。
 mdir="$root/usr/lib/modules/$kver"
-want="virtio_pci virtio_blk virtio_console squashfs overlay ext4 qemu_fw_cfg"
+want="virtio_pci virtio_blk virtio_console virtio_rng squashfs overlay ext4 qemu_fw_cfg vmw_vsock_virtio_transport"
 declare -A seen=()
 order=()
 resolve() {
