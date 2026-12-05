@@ -48,7 +48,7 @@ boot() {  # boot <序号> <normal|hang|upgrade> [系统盘目录]
     local start=$SECONDS
     if [ "$mode" = hang ]; then
         "$qemu" "${args[@]}" & local pid=$!
-        for _ in $(seq 600); do grep -q '^SMOKE hang=writing' "$log" 2>/dev/null && break; sleep 1; done
+        for _ in $(seq 600); do kill -0 "$pid" 2>/dev/null || { tail -40 "$log"; return 1; }; grep -q '^SMOKE hang=writing' "$log" 2>/dev/null && break; sleep 1; done
         sleep 3
         kill -9 "$pid"; wait "$pid" || true
         echo "第 $n 次：写文件时强制结束（$((SECONDS - start)) 秒）"
@@ -67,6 +67,7 @@ expect() {  # expect <序号> <键> <期望值>
 }
 
 boot 1 normal
+if [ "$(val 1 done)" != yes ]; then tail -40 "$logs/console-1.log"; exit 1; fi
 boot 2 normal
 boot 3 hang
 boot 4 normal

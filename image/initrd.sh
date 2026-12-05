@@ -30,7 +30,8 @@ mdir="$root/usr/lib/modules/$kver"
 want="virtio_pci virtio_blk virtio_console virtio_rng squashfs overlay ext4 qemu_fw_cfg vmw_vsock_virtio_transport"
 if [ "${ARCH:-amd64}" = arm64 ]; then
     # Apple presents virtio devices over MMIO or PCI; direct-boot QEMU uses PCI.
-    want+=" virtio_mmio"
+    # ext4 requests this crypto algorithm at mount time (no modules.dep edge).
+    want+=" virtio_mmio crc32c_generic"
 fi
 declare -A seen=()
 order=()
