@@ -11,6 +11,8 @@ say desk_os "$(. "$R/etc/os-release"; echo "$ID $VERSION_ID")"
 say desk_snapshot "$(cat "$R/usr/local/share/wscompute/snapshot")"
 say desk_chromium "$(chroot "$R" dpkg-query -W -f '${Version}' chromium 2>&1)"
 
+say chromium_machine "$(od -An -tu2 -j18 -N2 "$R/usr/lib/chromium/chromium" | tr -d ' ')"
+
 mkdir -p /home/dev/site
 cp "$R/usr/local/share/wscompute/desk-test.html" /home/dev/site/index.html
 chown -R 1000:1000 /home/dev/site
@@ -35,13 +37,25 @@ running() {  # running <程序名>：desk 名下有没有这个进程
 }
 # 先看空桌面：图标、面板、设置服务都起来了，浏览器还没启动
 for _ in $(seq 1 300); do [ "$(running xfdesktop)" = yes ] && [ -e /home/desk/.config/wscompute/desktop.json ] && break; sleep 0.2; done
-sleep 12
 say chromium_idle "$(running chromium)"
 say desk_icons "$(cd /home/desk/桌面 2>/dev/null && stat -c '%n:%a' * | LC_ALL=C sort | paste -sd, -)"
 # 先把光标移到要点的地方再截（光标画在画面里，位置要一样才好比较）
-icons=$(python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/idle.png --click 960 300 0 --region 900 280 360 420 2>&1)
-# 在桌面空白处点右键，应当弹出菜单：同一块像素和刚才不一样
-menu=$(python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/menu.png --click 960 300 3 --region 900 280 360 420 2>&1)
+shot() { python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock "$@"; }
+# 测试机的软件模拟可能要一分钟以上才能画出图标。光标留在中央，
+# 从左边图标区取样，确认它已有内容后再点。
+icons=
+deadline=$((SECONDS + 180))
+while (( SECONDS < deadline )); do
+    icons=$(shot /tmp/idle.png --click 960 300 0 --icons --region 900 280 360 420) && break
+    sleep 2
+done
+say desktop_painted "$([ -n "$icons" ] && echo yes || echo no)"
+menu=$(shot /tmp/menu.png --click 960 300 3 --region 900 280 360 420)
+deadline=$((SECONDS + 30))
+while [ "$icons" = "$menu" ] && (( SECONDS < deadline )); do
+    sleep 1
+    menu=$(shot /tmp/menu.png --region 900 280 360 420)
+done
 say right_click_menu "$([ "${icons% *}" = 1920x1080 ] && [ "${menu% *}" = 1920x1080 ] && [ "${icons#* }" != "${menu#* }" ] && echo yes || echo "no $icons / $menu")"
 # 点菜单外面关掉菜单，不影响后面的核对
 python3 "$R/usr/local/lib/wscompute/rfbshot.py" /run/desk/vnc.sock /tmp/closed.png --click 1700 150 1 > /dev/null 2>&1

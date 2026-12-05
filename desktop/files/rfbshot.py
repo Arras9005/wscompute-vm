@@ -77,6 +77,13 @@ def chunk(k, d):
 png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + \
       chunk(b'IDAT', zlib.compress(bytes(raw), 6)) + chunk(b'IEND', b'')
 open(sys.argv[2], 'wb').write(png)
+if '--icons' in sys.argv:
+    # Sample the icon area away from the pointer and panel. The unpainted X
+    # background is solid, while the desktop launchers have colored pixels.
+    colors = {bytes(fb[(y*w+x)*4:(y*w+x)*4+3])
+              for y in range(20, min(h, 600), 4) for x in range(4, min(w, 192), 4)}
+    if len(colors) < 32:
+        sys.exit(1)
 region = option('--region', 4)
 if region:
     x, y, rw, rh = region

@@ -71,7 +71,9 @@ expect foreground yes
 for p in Xvnc xfwm4 xfce4-panel xfdesktop xfsettingsd fcitx5 chromium; do expect "run_$p" yes; done
 expect chromium_idle no
 expect desk_icons "wscompute-browser.desktop:755,wscompute-terminal.desktop:755,使用说明.txt:600"
+expect desktop_painted yes
 expect right_click_menu yes
+case ${4:-amd64} in arm64) expect chromium_machine 183 ;; amd64) expect chromium_machine 62 ;; esac
 expect chromium_sandbox yes
 expect chromium_nosandbox_msg 0
 expect browser_checks screen-1_locale-1_zone-1_gpu-1_os-1_cpus-1
