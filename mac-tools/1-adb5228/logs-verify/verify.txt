@@ -1,0 +1,239 @@
+ProductName:		macOS
+ProductVersion:		15.8.2
+BuildVersion:		24H232
+== mupdf
+mutool: Mach-O 64-bit executable arm64
+mutool:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+mutool: valid on disk
+mutool: satisfies its Designated Requirement
+mutool version 1.28.5
+JavaScript 0
+2
+page merged.pdf 1
+page merged.pdf 2
+chi_sim.traineddata: OK
+page zh.pdf 1warning: FT_Get_Advance(Courier,26376): invalid glyph index
+
+本地算力站
+
+识别测试:苹果世上
+
+月
+
+
+== mupdf 结果 0
+== whisper
+whisper-cli: Mach-O 64-bit executable arm64
+whisper-cli:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+whisper-cli: valid on disk
+whisper-cli: satisfies its Designated Requirement
+ggml-small-q5_1.bin: OK
+whisper_init_from_file_with_params_no_state: loading model from 'ggml-small-q5_1.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 9
+whisper_model_load: qntvr         = 1
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   189.49 MB
+whisper_model_load: model size    =  189.49 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+
+system_info: n_threads = 3 / 3 | WHISPER : COREML = 0 | OPENVINO = 0 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | REPACK = 1 | 
+
+main: processing 'audio.wav' (39946 samples, 2.5 sec), 3 threads, 1 processors, 5 beams + best of 5, lang = en, task = transcribe, timestamps = 1 ...
+
+
+[00:00:00.000 --> 00:00:02.460]   The quick brown fox jumps over the lazy dog.
+output_txt: saving output to 'transcript.txt'
+
+whisper_print_timings:     load time =   940.79 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =     8.32 ms
+whisper_print_timings:   sample time =    19.61 ms /    60 runs (     0.33 ms per run)
+whisper_print_timings:   encode time =  5499.82 ms /     1 runs (  5499.82 ms per run)
+whisper_print_timings:   decode time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:   batchd time =   295.56 ms /    58 runs (     5.10 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time =  7183.50 ms
+
+real	0m7.325s
+user	0m15.440s
+sys	0m1.527s
+ The quick brown fox jumps over the lazy dog.
+== whisper 结果 0
+== ffmpeg_arm64
+ffmpeg.zip: OK
+bc18dd239c4e699e080f0d92d3707004a160da54e12f8d4946e4145080143d40  x/ffmpeg
+-rwxr-xr-x  1 runner  staff  66848272 Nov 20 20:36 x/ffmpeg
+x/ffmpeg: Mach-O 64-bit executable arm64
+x/ffmpeg:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 1858.112.0)
+	/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox (compatibility version 1.0.0, current version 1000.0.0)
+	/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1311.100.3)
+	/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation (compatibility version 1.0.0, current version 2.0.0)
+	/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo (compatibility version 1.2.0, current version 1.5.0)
+	/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1557.5.4)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libbz2.1.0.dylib (compatibility version 1.0.0, current version 1.0.8)
+	/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 56.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1858.112.0)
+	/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage (compatibility version 1.0.1, current version 5.0.0)
+	/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2113.40.126)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1141.1.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1300.23.0)
+	/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+x/ffmpeg: valid on disk
+x/ffmpeg: satisfies its Designated Requirement
+Identifier=ffmpeg
+CodeDirectory v=20500 size=518258 flags=0x10000(runtime) hashes=16190+2 location=embedded
+TeamIdentifier=KU3N25YGLU
+Runtime Version=12.3.0
+ffmpeg version 9.1-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers
+built with Apple clang version 14.0.0 (clang-1400.0.29.102)
+configuration: --prefix=/Volumes/ffmpeg_arm64/out --pkg-config-flags=--static --extra-version='https://www.martin-riedl.de' --enable-gray --enable-libxml2 --enable-version3 --enable-gpl --enable-openssl --enable-libfreetype --enable-fontconfig --enable-libharfbuzz --enable-libbluray --enable-libsnappy --enable-libsrt --enable-libvmaf --enable-libass --enable-libklvanc --enable-libzimg --enable-libzvbi --enable-libaom --enable-libdav1d --enable-libopenh264 --enable-libopenjpeg --enable-librav1e --enable-libsvtav1 --enable-libvpx --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libmp3lame --enable-libopus --enable-libvorbis --enable-libtheora
+ V....D libopenh264          OpenH264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ A....D aac                  AAC (Advanced Audio Coding)
+ A..... aac_at               aac (AudioToolbox) (codec aac)
+ .. aresample         A->A       Resample audio data.
+ .. loudnorm          A->A       EBU R128 loudness normalization
+ .. ass               V->V       Render ASS subtitles onto input video using the libass library.
+ .. subtitles         V->V       Render text subtitles onto input video using the libass library.
+Input #0, lavfi, from 'testsrc2=size=640x360:rate=30':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 640x360 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
+Input #1, lavfi, from 'sine=frequency=440:sample_rate=48000':
+  Duration: N/A, start: 0.000000, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s
+[Parsed_subtitles_0 @ 0x600001720f20] libass API version: 0x1705000
+[Parsed_subtitles_0 @ 0x600001720f20] libass source: tarball: 0.17.5
+[Parsed_subtitles_0 @ 0x600001720f20] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 14.4.0 (COMPLEX)
+[Parsed_subtitles_0 @ 0x600001720f20] Loading font file 'fonts/subtitle.ttc'
+[Parsed_subtitles_0 @ 0x600001720f20] Using font provider coretext
+[Parsed_subtitles_0 @ 0x600001720f20] libass wasn't built with ASS_FEATURE_WRAP_UNICODE support
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> h264 (libopenh264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+[Parsed_subtitles_0 @ 0x600001724000] libass API version: 0x1705000
+[Parsed_subtitles_0 @ 0x600001724000] libass source: tarball: 0.17.5
+[Parsed_subtitles_0 @ 0x600001724000] Shaper: FriBidi 1.0.18 (SIMPLE) HarfBuzz-ng 14.4.0 (COMPLEX)
+[Parsed_subtitles_0 @ 0x600001724000] Loading font file 'fonts/subtitle.ttc'
+[Parsed_subtitles_0 @ 0x600001724000] Using font provider coretext
+[Parsed_subtitles_0 @ 0x600001724000] libass wasn't built with ASS_FEATURE_WRAP_UNICODE support
+[Parsed_subtitles_0 @ 0x600001724000] fontselect: (Heiti SC, 400, 0) -> STHeitiSC-Light, 1, STHeitiSC-Light
+[libopenh264 @ 0x15560a7e0] [OpenH264] this = 0x0x600002e28960, Warning:layerId(0) doesn't support profile(578), change to UNSPECIFIC profile
+[libopenh264 @ 0x15560a7e0] [OpenH264] this = 0x0x600002e28960, Warning:bEnableFrameSkip = 0,bitrate can't be controlled for RC_QUALITY_MODE,RC_BITRATE_MODE and RC_TIMESTAMP_MODE without enabling skip frame.
+Output #0, mp4, to 'burned.mp4':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 2000 kb/s, 30 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.24.100 libopenh264
+    Side data:
+      CPB properties: bitrate max/min/avg: 2000000/0/2000000 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 160 kb/s
+    Metadata:
+      encoder         : Lavc63.24.100 aac
+[mp4 @ 0x1556099b0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x6000015206c0] video:488KiB audio:39KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.579231%
+frame=   60 fps=0.0 q=-0.0 Lsize=     530KiB time=00:00:02.00 bitrate=2170.5kbits/s speed=  36x elapsed=0:00:00.05    
+[aac @ 0x15560c8c0] Qavg: 0.013  Tr: 1.1%  TNS(L): 1.1%  TNS(S): 0.0%  M/S: 0.0%  I/S: 0.0%  PNS: 0.0%
+Input Integrated:    -21.8 LUFS
+Input True Peak:     -18.0 dBTP
+Input LRA:             0.0 LU
+Input Threshold:     -31.8 LUFS
+
+Output Integrated:   -16.1 LUFS
+Output True Peak:    -12.3 dBTP
+Output LRA:            0.0 LU
+Output Threshold:    -26.1 LUFS
+
+Normalization Type:   Linear
+Target Offset:        +0.1 LU
+[out#0/null @ 0x60000172c180] video:25KiB audio:750KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   60 fps=0.0 q=-0.0 Lsize=N/A time=00:00:02.00 bitrate=N/A speed=90.7x elapsed=0:00:00.02    
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'burned.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.16.100
+  Duration: 00:00:02.00, start: 0.000000, bitrate: 2170 kb/s
+  Stream #0:0[0x1](und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 1998 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.24.100 libopenh264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 157 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Output #0, image2, to 'frame.png':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 png
+      handler_name    : VideoHandler
+[image2 @ 0x12ee087b0] The specified filename 'frame.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x12ee087b0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x6000013746c0] video:78KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=1.86x elapsed=0:00:00.01    
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'burned.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.16.100
+  Duration: 00:00:02.00, start: 0.000000, bitrate: 2170 kb/s
+  Stream #0:0[0x1](und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 1998 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.24.100 libopenh264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 157 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Output #0, wav, to 'audio16k.wav':
+  Metadata:
+    ISFT            : Lavf63.16.100
+  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 16000 Hz, mono, s16, 256 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.24.100 pcm_s16le
+      handler_name    : SoundHandler
+[out#0/wav @ 0x600002804540] video:0KiB audio:62KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.121875%
+size=      63KiB time=00:00:02.00 bitrate= 256.3kbits/s speed=1.18e+03x elapsed=0:00:00.00    
+== ffmpeg_arm64 结果 0
