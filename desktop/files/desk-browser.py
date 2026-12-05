@@ -53,9 +53,12 @@ class BrowserPipe:
                 raise Disconnected()
             self.buf.extend(data)
 
-    def call(self, method, **params):
+    def call(self, method, session=None, **params):
         self.seq += 1
-        data = json.dumps(dict(id=self.seq, method=method, params=params)).encode() + b"\0"
+        packet = dict(id=self.seq, method=method, params=params)
+        if session is not None:
+            packet["sessionId"] = session
+        data = json.dumps(packet).encode() + b"\0"
         try:
             with memoryview(data) as buf:
                 offset = 0
@@ -70,13 +73,25 @@ class BrowserPipe:
                     raise CommandError(method + ": " + str(reply["error"].get("code")))
                 return reply["result"]
 
-    def open(self, url, window=False):
-        if url == NEW_WINDOW:
-            url = START
-        target = self.call("Target.createTarget", url=url, newWindow=window, background=False)
+    def open(self, url, initial=None):
+        target = initial
+        if target is None:
+            target = self.call("Target.createTarget", url="about:blank", newWindow=url == NEW_WINDOW,
+                               background=False)["targetId"]
+        # A window can exist before its renderer has started. Navigate only
+        # after this particular tab answers on Chromium's inherited pipe.
+        session = self.call("Target.attachToTarget", targetId=target, flatten=True)["sessionId"]
+        try:
+            self.call("Runtime.evaluate", session=session, expression="document.readyState")
+            self.call("Page.navigate", session=session, url=START if url == NEW_WINDOW else url)
+        finally:
+            try:
+                self.call("Target.detachFromTarget", sessionId=session)
+            except CommandError:
+                pass
         # The owner may close this tab between creation and activation.
         try:
-            self.call("Target.activateTarget", targetId=target["targetId"])
+            self.call("Target.activateTarget", targetId=target)
         except CommandError:
             pass
 
@@ -154,9 +169,7 @@ def run_browser(scale, requests):
                 url = requests.pending[0]
                 try:
                     # 第一个网址开在启动时那个最大化的窗口里，开成了就关掉空白页
-                    browser.open(url, window=url == NEW_WINDOW and blank is None)
-                    if blank is not None:
-                        browser.call("Target.closeTarget", targetId=blank)
+                    browser.open(url, initial=blank)
                 except CommandError as err:
                     print("桌面未能打开此标签:", err, file=sys.stderr, flush=True)
                 blank = None

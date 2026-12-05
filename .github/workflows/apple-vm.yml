@@ -27,6 +27,10 @@ jobs:
           retention-days: 3
           compression-level: 0
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [system, desktop]
     needs: build
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
@@ -35,18 +39,29 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: builds
-      - name: Compare both builds and boot the system and desktop
+      - name: Compare both builds and install QEMU
         run: |
           for layer in image desktop; do diff -qr "builds/$layer-1" "builds/$layer-2"; done
           sudo apt-get -qq update
           sudo apt-get -qq install -y qemu-system-arm qemu-utils squashfs-tools cpio
-          bash image/smoke.sh builds/image-1 logs/system arm64
-          bash desktop/smoke.sh builds/desktop-1 logs/desktop builds/image-1 arm64
+      - if: matrix.check == 'system'
+        run: bash image/smoke.sh builds/image-1 logs/system arm64
+      - if: matrix.check == 'desktop'
+        run: bash desktop/smoke.sh builds/desktop-1 logs/desktop builds/image-1 arm64
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: arm-boot-logs
+          name: arm-boot-logs-${{ matrix.check }}
           path: logs
+  pack:
+    needs: verify
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-1'
+          path: builds
       - name: Package tested images
         run: |
           version=${GITHUB_REF_NAME#apple-vm-v}
@@ -68,7 +83,7 @@ jobs:
           compression-level: 0
           retention-days: 3
   release:
-    needs: verify
+    needs: pack
     if: startsWith(github.ref, 'refs/tags/apple-vm-v')
     runs-on: ubuntu-24.04
     permissions:
