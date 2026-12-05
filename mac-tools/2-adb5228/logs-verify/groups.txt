@@ -1,0 +1,3 @@
+mupdf=0
+whisper=0
+ffmpeg_arm64=0

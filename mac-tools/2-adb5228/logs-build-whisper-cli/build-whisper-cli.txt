@@ -1,0 +1,89 @@
+source.tar.gz: OK
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is Clang 19.1.7
+-- The CXX compiler identification is Clang 19.1.7
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /tmp/tmp.Uozg4X9f0P/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /tmp/tmp.Uozg4X9f0P/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Git: /usr/bin/git (found version "2.56.1")
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+-- The ASM compiler identification is Clang with GNU-like command-line
+-- Found assembler: /tmp/tmp.Uozg4X9f0P/cc
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- CMAKE_SYSTEM_PROCESSOR: arm64
+-- GGML_SYSTEM_ARCH: ARM
+-- Including CPU backend
+-- ARM detected
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E - Failed
+zig: error: unsupported argument 'baseline' to option '-mcpu='
+CMake Warning at ggml/src/ggml-cpu/CMakeLists.txt:222 (message):
+  Failed to get ARM features
+Call Stack (most recent call first):
+  ggml/src/CMakeLists.txt:378 (ggml_add_cpu_backend_variant_impl)
+
+
+-- Adding CPU backend variant ggml-cpu:  
+-- ggml version: 0.9.4-dirty
+-- ggml commit:  unknown
+-- Configuring done (70.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp.Uozg4X9f0P/build
+[1/35] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[2/35] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[3/35] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[4/35] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[5/35] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[6/35] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[7/35] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[8/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[9/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[10/35] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[11/35] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[12/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[13/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[14/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[15/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[16/35] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[17/35] Linking CXX static library ggml/src/libggml-base.a
+[18/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[19/35] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/quants.c.o
+[20/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[21/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[22/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/repack.cpp.o
+[23/35] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[24/35] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[25/35] Linking CXX static library ggml/src/libggml-cpu.a
+[26/35] Linking CXX static library ggml/src/libggml.a
+[27/35] Building CXX object examples/CMakeFiles/common.dir/common-ggml.cpp.o
+[28/35] Building CXX object examples/CMakeFiles/common.dir/common.cpp.o
+[29/35] Building CXX object examples/CMakeFiles/common.dir/grammar-parser.cpp.o
+[30/35] Building CXX object examples/cli/CMakeFiles/whisper-cli.dir/cli.cpp.o
+[31/35] Building CXX object src/CMakeFiles/whisper.dir/whisper.cpp.o
+[32/35] Linking CXX static library src/libwhisper.a
+[33/35] Building CXX object examples/CMakeFiles/common.dir/common-whisper.cpp.o
+[34/35] Linking CXX static library examples/libcommon.a
+[35/35] Linking CXX executable bin/whisper-cli
+0e124240d3997d0b83bf1340a3b03bf29875329095c38df94f2631231f940bd9 1963496 whisper-cli
+2da659a01d5080e300de7907a375f13a95ffe62d689d0c99ee96b8c6391a1fc0 760335 whisper-1.8.2-darwin-arm64.zip
+whisper-1.8.2-darwin-arm64.zip: OK

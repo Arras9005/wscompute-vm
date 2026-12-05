@@ -1,2 +1,2 @@
-mac-tools/1-adb5228
-ref=refs/heads/main sha=adb5228bee5d50853a2fd41314c5147a9f3993ab run=https://github.com/Arras9005/wscompute-vm/actions/runs/47492301987
+mac-tools/2-adb5228
+ref=refs/tags/mac-tools-v20261205.1 sha=adb5228bee5d50853a2fd41314c5147a9f3993ab run=https://github.com/Arras9005/wscompute-vm/actions/runs/47493171904
