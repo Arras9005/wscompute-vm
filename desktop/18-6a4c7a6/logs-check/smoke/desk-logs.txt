@@ -1,0 +1,78 @@
+LOG desk.log: dbus-daemon[264]: [session uid=1001 pid=264 pidfd=5] Activating service name='org.xfce.Xfconf' requested by ':1.5' (uid=1001 pid=422 comm="xfconf-query -c xsettings -p /Xft/DPI --create -t")
+LOG desk.log: dbus-daemon[264]: [session uid=1001 pid=264 pidfd=5] Successfully activated service 'org.xfce.Xfconf'
+LOG http.log: 127.0.0.1 - - [05/Dec/2026 10:29:06] "GET / HTTP/1.1" 200 -
+LOG http.log: 127.0.0.1 - - [05/Dec/2026 10:29:06] "GET /?guest-check=screen-1_locale-1_zone-1_gpu-1_os-1_cpus-1 HTTP/1.1" 200 -
+LOG http.log: 127.0.0.1 - - [05/Dec/2026 10:29:06] code 404, message File not found
+LOG http.log: 127.0.0.1 - - [05/Dec/2026 10:29:06] "GET /favicon.ico HTTP/1.1" 404 -
+LOG http.log: 127.0.0.1 - - [05/Dec/2026 10:29:06] "GET /?opened=1 HTTP/1.1" 200 -
+LOG http.log: 127.0.0.1 - - [05/Dec/2026 10:29:18] "GET /?foreground=1 HTTP/1.1" 200 -
+LOG xvnc.log:  VNCSConnST:  Client pixel format depth 24 (32bpp) little-endian rgb888
+LOG xvnc.log:  VNCSConnST:  Closing /run/desk/vnc.sock: Clean disconnection
+LOG xvnc.log:  EncodeManager: Framebuffer updates: 1
+LOG xvnc.log:  EncodeManager:   Raw:
+LOG xvnc.log:  EncodeManager:     Solid: 13 rects, 788.098 kpixels
+LOG xvnc.log:  EncodeManager:            3.0065 MiB (1:1 ratio)
+LOG xvnc.log:  EncodeManager:     Indexed RLE: 17 rects, 1.04513 Mpixels
+LOG xvnc.log:  EncodeManager:                  3.98706 MiB (1:1 ratio)
+LOG xvnc.log:  EncodeManager:     Full Colour: 5 rects, 240.368 kpixels
+LOG xvnc.log:  EncodeManager:                  938.996 KiB (1:1 ratio)
+LOG xvnc.log:  EncodeManager:   Total: 35 rects, 2.0736 Mpixels
+LOG xvnc.log:  EncodeManager:          7.91056 MiB (1:1 ratio)
+LOG xvnc.log:  Connections: Closed: /run/desk/vnc.sock
+LOG xvnc.log:  ComparingUpdateTracker: 2.0736 Mpixels in / 2.00538 Mpixels out
+LOG xvnc.log:  ComparingUpdateTracker: (1:1.03402 ratio)
+LOG chromium.log: [967:1003:1205/022905.789849:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: 没有那个文件或目录
+LOG chromium.log: [967:1003:1205/022905.901817:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: 没有那个文件或目录
+LOG chromium.log: [967:1003:1205/022905.901846:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: 没有那个文件或目录
+LOG chromium.log: [967:1003:1205/022905.901861:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: 没有那个文件或目录
+LOG chromium.log: [967:1003:1205/022906.216683:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: 没有那个文件或目录
+LOG chromium.log: [967:1003:1205/022906.216706:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: 没有那个文件或目录
+LOG chromium.log: [967:967:1205/022906.232566:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+LOG fcitx5.log: I2026-12-05 02:28:56.260554 addonmanager.cpp:205] Loaded addon xim
+LOG fcitx5.log: I2026-12-05 02:28:56.268704 inputmethodmanager.cpp:209] Found 738 input method(s) in addon keyboard
+LOG fcitx5.log: I2026-12-05 02:28:56.287834 addonmanager.cpp:205] Loaded addon kimpanel
+LOG fcitx5.log: I2026-12-05 02:28:56.289431 addonmanager.cpp:205] Loaded addon virtualkeyboard
+LOG fcitx5.log: I2026-12-05 02:28:56.341860 classicui.cpp:88] Created classicui for x11 display::1
+LOG fcitx5.log: I2026-12-05 02:28:56.341891 addonmanager.cpp:205] Loaded addon classicui
+LOG fcitx5.log: I2026-12-05 02:28:56.344628 addonmanager.cpp:205] Loaded addon notificationitem
+LOG fcitx5.log: I2026-12-05 02:28:56.345512 addonmanager.cpp:205] Loaded addon notifications
+LOG fcitx5.log: I2026-12-05 02:28:56.368521 dbusmodule.cpp:790] Service name change: org.fcitx.Fcitx5  :1.0
+LOG fcitx5.log: I2026-12-05 02:28:56.368772 kimpanel.cpp:116] Kimpanel new owner: 
+LOG fcitx5.log: I2026-12-05 02:28:56.368832 virtualkeyboard.cpp:218] VirtualKeyboard new owner: 
+LOG fcitx5.log: E2026-12-05 02:28:56.368936 portalsettingmonitor.cpp:121] DBus call error: org.freedesktop.DBus.Error.ServiceUnknown The name org.freedesktop.portal.Desktop was not provided by any .service files
+LOG fcitx5.log: I2026-12-05 02:28:57.504891 addonmanager.cpp:205] Loaded addon punctuation
+LOG fcitx5.log: E2026-12-05 02:28:57.788245 pinyin.cpp:737] Failed to load pinyin history: io fail: iostream error
+LOG fcitx5.log: I2026-12-05 02:28:57.795954 addonmanager.cpp:205] Loaded addon pinyin
+LOG panel.log: 
+LOG panel.log: (xfce4-panel:530): dbind-WARNING **: 02:28:56.872: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+LOG panel.log: 
+LOG panel.log: (xfce4-panel:530): xfce4-panel-WARNING **: 02:28:56.880: Failed to connect to session manager: 无法与会话管理器连接：SESSION_MANAGER environment variable not defined
+LOG panel.log: ** Message: 02:28:57.086: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+LOG panel.log: ** Message: 02:28:57.086: Failed to get _NET_WORKAREA; using full screen dimensions
+LOG panel.log: ** Message: 02:28:57.086: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+LOG panel.log: ** Message: 02:28:57.086: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+LOG panel.log: 
+LOG panel.log: (wrapper-2.0:950): dbind-WARNING **: 02:28:57.484: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+LOG xfwm4.log: 
+LOG xfwm4.log: (xfwm4:529): dbind-WARNING **: 02:28:56.870: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+LOG xfwm4.log: 
+LOG xfwm4.log: (xfwm4:529): xfwm4-WARNING **: 02:28:57.496: Failed to connect to session manager: 无法与会话管理器连接：SESSION_MANAGER environment variable not defined
+LOG xfdesktop.log: 
+LOG xfdesktop.log: (xfdesktop:531): dbind-WARNING **: 02:28:56.874: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+LOG xfdesktop.log: ** Message: 02:28:57.074: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+LOG xfdesktop.log: ** Message: 02:28:57.074: Failed to get _NET_WORKAREA; using full screen dimensions
+LOG xfdesktop.log: ** Message: 02:28:57.074: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+LOG xfdesktop.log: ** Message: 02:28:57.074: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+LOG xfdesktop.log: Failed to connect to session manager: 无法与会话管理器连接：SESSION_MANAGER environment variable not defined
+LOG xfdesktop.log: 
+LOG xfdesktop.log: ** (xfdesktop:531): WARNING **: 02:28:57.234: Thumbnailer failed calling GetFlavors
+LOG xfdesktop.log: 
+LOG xfdesktop.log: ** (xfdesktop:531): WARNING **: 02:28:57.334: Failed to get system bus: Could not connect: 没有那个文件或目录
+LOG xfdesktop.log: ** Message: 02:28:57.335: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+LOG xfsettingsd.log: 
+LOG xfsettingsd.log: (xfsettingsd:528): dbind-WARNING **: 02:28:56.872: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+LOG xfsettingsd.log: 
+LOG xfsettingsd.log: (xfsettingsd:528): xfsettingsd-WARNING **: 02:28:57.042: Failed to connect to session manager: 无法与会话管理器连接：SESSION_MANAGER environment variable not defined
+LOG xfsettingsd.log: 
+LOG xfsettingsd.log: (xfsettingsd:528): xfsettingsd-WARNING **: 02:28:57.132: Failed to get the _NET_NUMBER_OF_DESKTOPS property.
+LOG xfsettingsd.log: Xlib:  extension "DPMS" missing on display ":1".

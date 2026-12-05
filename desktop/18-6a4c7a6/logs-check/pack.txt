@@ -1,0 +1,5 @@
+1c5ee8ac9e39110903beded5c8c4818b64b187528e119c74a767073f9387a9e0  desktop.img
+6b0f5c631e55138d1f02437254952a0866afeebe3510973d68dbf9b4c58fc66b  desktop-dev-x86_64.zip
+total 443984
+-rw-r--r-- 1 runner runner       167 Dec  5 10:30 desktop-dev-x86_64.SHA256SUMS
+-rw-r--r-- 1 runner runner 454632064 Dec  5 10:29 desktop-dev-x86_64.zip
