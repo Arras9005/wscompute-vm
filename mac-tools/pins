@@ -1,0 +1,10 @@
+# 苹果芯片实测用到的固定输入，和 envBuilder 的 pc（TOOL_PACKAGES）写死的一样。
+# 由 verify-apple-silicon.sh 用 . 读入；macOS 自带 bash 3.2。
+tessdata_url=https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/chi_sim.traineddata
+tessdata_sha=a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730
+whisper_model_url=https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin
+whisper_model_sha=ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb
+# FFmpeg：Martin Riedl 构建站的 macOS arm64 正式版 9.1（带 OpenH264、libass，开发者签名）。
+# 算力站直接从构建站下载，这里只实测，不转发布。
+ffmpeg_url=https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/ffmpeg.zip
+ffmpeg_zip_sha=1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1

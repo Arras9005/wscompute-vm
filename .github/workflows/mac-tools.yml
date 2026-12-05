@@ -1,0 +1,126 @@
+# 苹果芯片 Mac 的固定任务工具：MuPDF（mutool）和 Whisper.cpp（whisper-cli）用 Zig 0.14.1 从官方源码
+# 交叉编译（mac-tools/build-mac-document-tools.sh，和 envBuilder 里的同一份），必须和开发机编出的
+# mac-tools/SHA256SUMS 逐字节一样；在苹果芯片 macOS 上实测（连同算力站从构建站下载的 FFmpeg 9.1 arm64），
+# 打标签 mac-tools-v* 时发布。算力站只认 envBuilder 里写死的哈希。日志推到 ci-results 分支的 mac-tools/。
+name: mac-tools
+on:
+  push:
+    branches: [main]
+    paths: ['mac-tools/**', '.github/workflows/mac-tools.yml']
+    tags: ['mac-tools-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mac-tools-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [mutool, whisper-cli]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zig 0.14.1, CMake 4.5.1, Ninja 1.13.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o zig.tar.xz https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz
+          echo "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c  zig.tar.xz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/zig"
+          tar -xJf zig.tar.xz --strip-components=1 -C "$RUNNER_TEMP/zig"
+          rm zig.tar.xz
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q cmake==4.5.1 ninja==1.13.2
+          echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: build ${{ matrix.tool }} for Apple silicon and compare with the developer build
+        shell: bash
+        env:
+          CMAKE_BUILD_PARALLEL_LEVEL: 4
+        run: |
+          set -euo pipefail
+          mkdir -p logs
+          bash mac-tools/build-mac-document-tools.sh ${{ matrix.tool }} dist arm64 > logs/build-${{ matrix.tool }}.txt 2>&1 \
+            || { tail -60 logs/build-${{ matrix.tool }}.txt; exit 1; }
+          tail -3 logs/build-${{ matrix.tool }}.txt
+          cd dist
+          name=$(ls *.zip)
+          grep "  $name\$" ../mac-tools/SHA256SUMS | sha256sum -c - | tee -a ../logs/build-${{ matrix.tool }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tool-${{ matrix.tool }}
+          path: dist
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-build-${{ matrix.tool }}
+          path: logs
+          retention-days: 7
+  verify-apple-silicon:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tool-*
+          merge-multiple: true
+          path: dist
+      - name: run the tools on Apple silicon
+        shell: bash
+        run: bash mac-tools/verify-apple-silicon.sh dist logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-verify
+          path: logs
+          retention-days: 7
+  results:
+    if: always()
+    needs: [build, verify-apple-silicon]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: logs-*
+          path: logs
+      - name: publish results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p logs
+          printf 'build=%s\nverify=%s\n' "${{ needs.build.result }}" "${{ needs.verify-apple-silicon.result }}" > logs/RESULT.txt
+          bash ci/publish-results.sh mac-tools logs
+  release:
+    if: startsWith(github.ref, 'refs/tags/mac-tools-v')
+    needs: [build, verify-apple-silicon]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tool-*
+          merge-multiple: true
+          path: dist
+      - name: create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp mac-tools/SHA256SUMS dist/
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "苹果芯片 Mac 的固定任务工具：MuPDF 1.28.5 mutool（AGPL-3.0，源码 https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.5/mupdf-1.28.5-source.tar.gz）和 Whisper.cpp 1.8.2 whisper-cli（MIT），用 Zig 0.14.1 按 mac-tools/build-mac-document-tools.sh 从官方源码编成 aarch64-macos.15.0 的独立程序，和开发机的构建逐字节一样，已在苹果芯片 macOS 上实测。算力站只认 envBuilder 里写死的哈希；这里的 SHA256SUMS 只作参考。"

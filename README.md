@@ -13,6 +13,7 @@
 | `desktop/` | 可按需安装的桌面层。Xvnc、Xfce、Debian Chromium 与 fcitx5 在独立账号下渲染客机网页。开机检查从真实 Chromium 网页核对字体、代理和虚拟设备参数 |
 | `qemu/` | Windows 版精简 QEMU 的构建脚本：只要 x86_64、WHPX（Windows 虚拟机监控程序平台）、qemu-img，关掉图形、声音、USB、网络后端 |
 | `vfkit/` | Intel Mac 开虚拟机用的 vfkit（Red Hat 官方发布，Apache-2.0）：核对固定哈希后原样打包，不改程序、保留官方签名 |
+| `mac-tools/` | 苹果芯片 Mac 的固定任务工具：MuPDF 1.28.5（mutool）、Whisper.cpp 1.8.2（whisper-cli）用 Zig 0.14.1 从官方源码交叉编译；在苹果芯片 macOS 上实测（连同算力站用的 FFmpeg 9.1 arm64） |
 | `inputs/` | 构建时带进系统盘的程序（vm-agent），按 `SHA256SUMS` 核对 |
 | `ci/` | 自动任务用的小脚本（日志推到 `ci-results` 分支） |
 | `LICENSES/` | 发布文件里各部分的许可证说明 |
@@ -21,7 +22,7 @@
 
 ## 发布
 
-- 打标签触发：`linux-v<年月日>.<序号>`（系统盘）、`desktop-v<年月日>.<序号>`（桌面层）、`qemu-v<QEMU 版本>-<序号>`（QEMU）、`vfkit-v<vfkit 版本>-<序号>`（Mac 的 vfkit，打两次逐字节一样、在 Intel macOS 上核对签名和虚拟化权限后发布）。
+- 打标签触发：`mac-tools-v<年月日>.<序号>`（苹果芯片的 MuPDF、Whisper，和开发机构建逐字节一样、在苹果芯片 macOS 上实测后发布）、`linux-v<年月日>.<序号>`（系统盘）、`desktop-v<年月日>.<序号>`（桌面层）、`qemu-v<QEMU 版本>-<序号>`（QEMU）、`vfkit-v<vfkit 版本>-<序号>`（Mac 的 vfkit，打两次逐字节一样、在 Intel macOS 上核对签名和虚拟化权限后发布）。
 - 桌面层打标签 `desktop-v<快照日期>.<序号>` 发布，同样两次构建逐字节一样、开机核对通过才发布。
 - 系统盘在两台测试机上各构建一次，**逐字节一样**才发布；发布前用 QEMU 开机核对八次，包括断电恢复、系统盘升级、换回旧版和明确选择后的系统层重置，核对工作盘上的项目和工具仍在。
 - QEMU 的源码包核对官方签名（指纹写在 `qemu/config`），和编好的程序放在同一个 Release 里。
