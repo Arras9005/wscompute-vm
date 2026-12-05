@@ -12,7 +12,7 @@
 | `desktop/` | 可选的桌面层（单独的只读根目录）：Xfce 的窗口管理器、面板、桌面、文件管理器、终端，Chromium 和拼音输入法；开机核对会截空桌面、右键菜单和打开网页后的画面 |
 | `desktop/` | 可按需安装的桌面层。Xvnc、Xfce、Debian Chromium 与 fcitx5 在独立账号下渲染客机网页。开机检查从真实 Chromium 网页核对字体、代理和虚拟设备参数 |
 | `qemu/` | Windows 版精简 QEMU 的构建脚本：只要 x86_64、WHPX（Windows 虚拟机监控程序平台）、qemu-img，关掉图形、声音、USB、网络后端 |
-| `vfkit/` | Intel Mac 开虚拟机用的 vfkit（Red Hat 官方发布，Apache-2.0）：核对固定哈希后原样打包，不改程序、保留官方签名 |
+| `vfkit/` | Intel 和苹果芯片 Mac 共用的 vfkit（Red Hat 官方发布，Apache-2.0）：核对固定哈希后原样打包，不改程序、保留官方签名 |
 | `mac-tools/` | 苹果芯片 Mac 的固定任务工具：MuPDF 1.28.5（mutool）、Whisper.cpp 1.8.2（whisper-cli）用 Zig 0.14.1 从官方源码交叉编译；在苹果芯片 macOS 上实测（连同算力站用的 FFmpeg 9.1 arm64） |
 | `inputs/` | 构建时带进系统盘的程序（vm-agent），按 `SHA256SUMS` 核对 |
 | `ci/` | 自动任务用的小脚本（日志推到 `ci-results` 分支） |
@@ -31,6 +31,12 @@
 ## 在 Windows 上测试发布版本
 
 `windows-release-test` 在标准 Windows 测试机上下载指定版本的 QEMU 和系统镜像，核对两个 ZIP 的 SHA-256，以临时普通账号连续开机两次，使用镜像自带的开机核对模式检查工作盘、网卡和隔离设置。结果在 `ci-results` 分支的 `windows-release-test/LATEST` 指向的目录。每次记录实际使用 WHPX 或 TCG。
+
+## 苹果芯片系统盘和桌面
+
+苹果芯片用的两个发布文件均以 `-arm64.zip` 结尾。系统包里有 Debian ARM64 内核、启动盘和只读系统盘，桌面包单独下载。算力站使用通用版 vfkit。电脑已有的文件存放在独立的工作盘上。
+
+维护者推送 `apple-vm-v<年月日>.<序号>` 标签会启动 `.github/workflows/apple-vm.yml`。选一个系统盘和桌面都未占用的版本号。两份系统盘、两份桌面分别在独立 ARM 构建机生成。逐字节核对一致后，用 QEMU 启动 ARM 客机，核对工作盘恢复、桌面右键菜单、中文页面和浏览器沙箱。通过后分别发布 `linux-v<年月日>.<序号>` 和 `desktop-v<年月日>.<序号>`。客户 Mac 的首次开机还需验证苹果虚拟化框架、vfkit 和客机之间的连接。
 
 ## 自己构建
 
