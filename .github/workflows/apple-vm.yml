@@ -1,0 +1,86 @@
+name: Apple silicon Linux VM
+on:
+  push:
+    tags: ['apple-vm-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: [image, desktop]
+        copy: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build on native ARM from the pinned Debian snapshot
+        run: |
+          . image/config
+          docker run --rm --privileged -v "$PWD:/src" -w /src "$BUILDER_IMAGE" bash "${{ matrix.layer }}/ci-build.sh" arm64 out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.layer }}-${{ matrix.copy }}
+          path: out
+          retention-days: 3
+          compression-level: 0
+  verify:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: builds
+      - name: Compare both builds and boot the system and desktop
+        run: |
+          for layer in image desktop; do diff -qr "builds/$layer-1" "builds/$layer-2"; done
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y qemu-system-arm qemu-utils squashfs-tools cpio
+          bash image/smoke.sh builds/image-1 logs/system arm64
+          bash desktop/smoke.sh builds/desktop-1 logs/desktop builds/image-1 arm64
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arm-boot-logs
+          path: logs
+      - name: Package tested images
+        run: |
+          version=${GITHUB_REF_NAME#apple-vm-v}
+          [[ "$version" =~ ^[0-9]{8}\.[0-9]+$ ]] || version=dev
+          bash image/pack.sh builds/image-1 dist/linux "linux-v$version" arm64
+          bash desktop/pack.sh builds/desktop-1 dist/desktop "desktop-v$version" arm64
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile
+          for archive in pathlib.Path('dist').glob('*/*.zip'):
+              with zipfile.ZipFile(archive) as z, archive.with_suffix('.members').open('w') as out:
+                  for i in z.infolist():
+                      with z.open(i) as f:
+                          print(i.filename, i.file_size, hashlib.file_digest(f, 'sha256').hexdigest(), file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arm-dist
+          path: dist
+          compression-level: 0
+          retention-days: 3
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/apple-vm-v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: arm-dist, path: dist}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#apple-vm-v}
+          [[ "$version" =~ ^[0-9]{8}\.[0-9]+$ ]]
+          for layer in linux desktop; do
+            gh release create "$layer-v$version" "dist/$layer/"* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$layer-v$version (arm64)" --notes "ARM64 Debian guest for Apple silicon. Two native builds compared and boot-tested under QEMU."
+          done

@@ -12,6 +12,16 @@ qemu-img create -q -f qcow2 "$run/work.qcow2" 4G
 head -c 32 /dev/urandom > "$run/seed"
 accel=(-accel tcg)
 if [ -w /dev/kvm ]; then accel=(-accel kvm -accel tcg); fi
+qemu=qemu-system-x86_64
+machine=(-machine q35)
+console=ttyS0
+arch=${3:-amd64}
+if [ "$arch" = arm64 ]; then
+    qemu=qemu-system-aarch64
+    machine=(-machine virt -cpu max)
+    accel=(-accel tcg)
+    console=ttyAMA0
+fi
 echo "加速：${accel[*]}"
 
 boot() {  # boot <序号> <normal|hang|upgrade> [系统盘目录]
@@ -21,9 +31,9 @@ boot() {  # boot <序号> <normal|hang|upgrade> [系统盘目录]
     local args=(
         -nodefaults -no-user-config -display none -vga none -monitor none -parallel none
         -nic none -no-reboot
-        -machine q35 "${accel[@]}" -smp 2 -m 1024
+        "${machine[@]}" "${accel[@]}" -smp 2 -m 1024
         -kernel "$bootimg/vmlinuz" -initrd "$bootimg/initrd.img"
-        -append "console=ttyS0 panic=1 lockdown=integrity wscompute.test=$mode$reset"
+        -append "console=$console panic=1 lockdown=integrity wscompute.test=$mode$reset"
         -drive "if=none,id=sys,file=$bootimg/system.img,format=raw,readonly=on"
         -device virtio-blk-pci,drive=sys,serial=wscompute-sys
         -drive "if=none,id=work,file=$run/work.qcow2,format=qcow2,discard=unmap,cache=writeback"
@@ -37,13 +47,13 @@ boot() {  # boot <序号> <normal|hang|upgrade> [系统盘目录]
     )
     local start=$SECONDS
     if [ "$mode" = hang ]; then
-        qemu-system-x86_64 "${args[@]}" & local pid=$!
+        "$qemu" "${args[@]}" & local pid=$!
         for _ in $(seq 600); do grep -q '^SMOKE hang=writing' "$log" 2>/dev/null && break; sleep 1; done
         sleep 3
         kill -9 "$pid"; wait "$pid" || true
         echo "第 $n 次：写文件时强制结束（$((SECONDS - start)) 秒）"
     else
-        timeout 900 qemu-system-x86_64 "${args[@]}" || echo "第 $n 次：QEMU 退出码 $?"
+        timeout 900 "$qemu" "${args[@]}" || echo "第 $n 次：QEMU 退出码 $?"
         echo "第 $n 次：$((SECONDS - start)) 秒关机"
     fi
     tr -d '\r' < "$log" | grep '^SMOKE ' | sed 's/^SMOKE //' > "$logs/smoke-$n.txt" || true
@@ -87,10 +97,14 @@ for n in 1 2 4; do
     expect $n done yes
     expect $n hostname compute
     expect $n ifaces lo
-    expect $n dmi_vendor wscompute
-    expect $n dmi_product compute
-    expect $n dmi_serial compute
-    expect $n dmi_uuid 3f6b2c7e-1d4a-4c59-9b2e-5a1f0c7d8e91
+    if [ "$arch" = arm64 ]; then
+        expect $n arch aarch64
+    else
+        expect $n dmi_vendor wscompute
+        expect $n dmi_product compute
+        expect $n dmi_serial compute
+        expect $n dmi_uuid 3f6b2c7e-1d4a-4c59-9b2e-5a1f0c7d8e91
+    fi
     expect $n disk_serials wscompute-sys,wscompute-work
     expect $n cpus 2
     expect $n root_fs overlay

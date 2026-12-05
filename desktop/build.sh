@@ -7,7 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 . "$here/../image/config"
 arch=${1:?架构}
 out=$(realpath -m "${2:?输出目录}")
-[ "$arch" = amd64 ] || { echo "这一版只做 amd64" >&2; exit 2; }
+case "$arch" in amd64|arm64) ;; *) echo "unsupported architecture: $arch" >&2; exit 2 ;; esac
 [ "$(id -u)" = 0 ] || { echo "要以 root 运行" >&2; exit 2; }
 SOURCE_DATE_EPOCH=$(date -u -d "${SNAPSHOT:0:4}-${SNAPSHOT:4:2}-${SNAPSHOT:6:2}" +%s)
 export SOURCE_DATE_EPOCH SNAPSHOT HERE=$here

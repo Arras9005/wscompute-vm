@@ -56,6 +56,11 @@ mkdir -p "$root/var/cache/fontconfig"
 find "$root/usr/share/fonts" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
 chroot "$root" env SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" fc-cache -s -f
 
+# Check Chromium against the architecture of this desktop.
+if [ "$(chroot "$root" dpkg --print-architecture)" = arm64 ]; then
+    sed -i "s/Linux x86_64/Linux aarch64/" "$root/usr/local/share/wscompute/desk-test.html"
+fi
+
 # 7、去掉每次构建都不一样的东西（同系统盘）
 rm -f "$root/etc/resolv.conf" "$root/etc/apt/apt.conf.d/99mmdebstrap"
 rm -rf "$root"/tmp/* "$root"/var/tmp/* "$root"/var/cache/ldconfig/aux-cache

@@ -11,22 +11,36 @@ mkdir -p "$logs"
 run=$(mktemp -d)
 trap 'rm -rf "$run"' EXIT
 repo=${GITHUB_REPOSITORY:-Arras9005/wscompute-vm}
-curl -fsSL --retry 5 -o "$run/sys.zip" "https://github.com/$repo/releases/download/$SYSTEM_RELEASE/$SYSTEM_RELEASE-x86_64.zip"
-echo "$SYSTEM_ZIP_SHA256  $run/sys.zip" | sha256sum -c -
-mkdir "$run/sys"
-(cd "$run/sys" && unzip -q "$run/sys.zip")
+if [ -n "${3:-}" ]; then
+    sys=$(realpath "$3")
+else
+    sys="$run/sys"
+    curl -fsSL --retry 5 -o "$run/sys.zip" "https://github.com/$repo/releases/download/$SYSTEM_RELEASE/$SYSTEM_RELEASE-x86_64.zip"
+    echo "$SYSTEM_ZIP_SHA256  $run/sys.zip" | sha256sum -c -
+    mkdir "$run/sys"
+    (cd "$run/sys" && unzip -q "$run/sys.zip")
+fi
 qemu-img create -q -f qcow2 "$run/work.qcow2" 4G
 head -c 32 /dev/urandom > "$run/seed"
 accel=(-accel tcg)
 if [ -w /dev/kvm ]; then accel=(-accel kvm -accel tcg); fi
+qemu=qemu-system-x86_64
+machine=(-machine q35)
+console=ttyS0
+if [ "${4:-amd64}" = arm64 ]; then
+    qemu=qemu-system-aarch64
+    machine=(-machine virt -cpu max)
+    accel=(-accel tcg)
+    console=ttyAMA0
+fi
 echo "加速：${accel[*]}；系统盘 $SYSTEM_RELEASE"
 log="$logs/console.log"
 start=$SECONDS
-timeout 900 qemu-system-x86_64 \
+timeout 900 "$qemu" \
     -nodefaults -no-user-config -display none -vga none -monitor none -parallel none -nic none -no-reboot \
-    -machine q35 "${accel[@]}" -smp 2 -m 3072 \
-    -kernel "$run/sys/vmlinuz" -initrd "$run/sys/initrd.img" -append "console=ttyS0 panic=1 wscompute.test=desktop" \
-    -drive "if=none,id=sys,file=$run/sys/system.img,format=raw,readonly=on" -device virtio-blk-pci,drive=sys,serial=wscompute-sys \
+    "${machine[@]}" "${accel[@]}" -smp 2 -m 3072 \
+    -kernel "$sys/vmlinuz" -initrd "$sys/initrd.img" -append "console=$console panic=1 wscompute.test=desktop" \
+    -drive "if=none,id=sys,file=$sys/system.img,format=raw,readonly=on" -device virtio-blk-pci,drive=sys,serial=wscompute-sys \
     -drive "if=none,id=work,file=$run/work.qcow2,format=qcow2,discard=unmap,cache=writeback" -device virtio-blk-pci,drive=work,serial=wscompute-work \
     -drive "if=none,id=desk,file=$desk/desktop.img,format=raw,readonly=on" -device virtio-blk-pci,drive=desk,serial=wscompute-desk \
     -device virtio-serial-pci -chardev null,id=agent -device virtserialport,chardev=agent,name=org.wscompute.agent \

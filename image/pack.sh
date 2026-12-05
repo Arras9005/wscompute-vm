@@ -12,7 +12,12 @@ trap 'rm -rf "$stage"' EXIT
 cp "$src"/{system.img,vmlinuz,initrd.img,BUILDINFO.txt,SHA256SUMS} "$stage/"
 cp "$here/../LICENSES/README.md" "$stage/LICENSES.md"
 find "$stage" -type f -exec touch -d "@$sde" {} +
-name="$ver-x86_64.zip"
+case ${4:-amd64} in
+    amd64) suffix=x86_64 ;;
+    arm64) suffix=arm64 ;;
+    *) exit 2 ;;
+esac
+name="$ver-$suffix.zip"
 (cd "$stage" && LC_ALL=C ls | TZ=UTC zip -q -X -D -0 "$dist/$name" -@)
-cp "$src/SHA256SUMS" "$dist/$ver-x86_64.SHA256SUMS"
-(cd "$dist" && sha256sum "$name" >> "$ver-x86_64.SHA256SUMS" && cat "$ver-x86_64.SHA256SUMS")
+cp "$src/SHA256SUMS" "$dist/$ver-$suffix.SHA256SUMS"
+(cd "$dist" && sha256sum "$name" >> "$ver-$suffix.SHA256SUMS" && cat "$ver-$suffix.SHA256SUMS")

@@ -1,13 +1,12 @@
 #!/bin/bash
 # 构建虚拟机的系统盘 system.img（只读 squashfs）、内核 vmlinuz、initrd.img（envBuilder 设计 30 十七·1、十七·4）。
 # 在 Debian 上以 root 运行（CI 里在 image/ci-build.sh 的容器里）。用法：image/build.sh amd64 <输出目录>
-# 第一版只做 amd64；arm64（苹果芯片）等 Mac 那一步：那里要不压缩的内核。
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/config"
 arch=${1:?架构}
 out=$(realpath -m "${2:?输出目录}")
-[ "$arch" = amd64 ] || { echo "这一版只做 amd64" >&2; exit 2; }
+case "$arch" in amd64|arm64) ;; *) echo "unsupported architecture: $arch" >&2; exit 2 ;; esac
 [ "$(id -u)" = 0 ] || { echo "要以 root 运行" >&2; exit 2; }
 SOURCE_DATE_EPOCH=$(date -u -d "${SNAPSHOT:0:4}-${SNAPSHOT:4:2}-${SNAPSHOT:6:2}" +%s)
 export SOURCE_DATE_EPOCH SNAPSHOT ARCH=$arch KARCH=$arch OUT=$out HERE=$here

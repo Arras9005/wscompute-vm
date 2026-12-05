@@ -5,6 +5,7 @@ root=$1
 
 # 1、内核：单独下载、解包，不装 initramfs-tools（initrd 我们自己做，见 initrd.sh）
 meta=linux-image-cloud-$KARCH
+if [ "$ARCH" = arm64 ]; then meta=linux-image-arm64; fi
 # awk 不提前退出：开着 pipefail，提前退出会让 apt-cache 收到 SIGPIPE、整条算失败
 kpkg=$(chroot "$root" apt-cache depends "$meta" | awk '/Depends: linux-image-/ && !p {print $2; p=1}')
 [ -n "$kpkg" ] || { echo "找不到 $meta 依赖的内核包" >&2; exit 1; }
@@ -18,7 +19,18 @@ for d in "$root"/tmp/k/x/usr/lib/modules/* "$root"/tmp/k/x/lib/modules/*; do
 done
 [ -n "$moddir" ] || { echo "内核包里没有模块目录" >&2; exit 1; }
 kver=$(basename "$moddir")
-cp "$root/tmp/k/x/boot/vmlinuz-$kver" "$OUT/vmlinuz"
+kernel="$root/tmp/k/x/boot/vmlinuz-$kver"
+if [ "$ARCH" = arm64 ]; then
+    case "$(od -An -tx1 -N2 "$kernel" | tr -d ' ')" in
+        1f8b) gzip -dc "$kernel" > "$OUT/vmlinuz" ;;
+        *) cp "$kernel" "$OUT/vmlinuz" ;;
+    esac
+    # VZLinuxBootLoader consumes an uncompressed AArch64 Image.
+    [ "$(od -An -tx1 -j56 -N4 "$OUT/vmlinuz" | tr -d ' ')" = 41524d64 ] ||
+        { echo "invalid arm64 Linux Image: $(file "$kernel")" >&2; exit 1; }
+else
+    cp "$kernel" "$OUT/vmlinuz"
+fi
 cp "$root/tmp/k/x/boot/config-$kver" "$OUT/kernel-config"
 mkdir -p "$root/usr/lib/modules"
 cp -a "$moddir" "$root/usr/lib/modules/"
@@ -70,7 +82,7 @@ chmod 755 "$root/usr/sbin/policy-rc.d"
 # 6、vm-agent：在 envBuilder 里编好，放在本仓库 inputs/（按 SHA256SUMS 核对）；还没有时系统盘里就没有它
 mkdir -p "$root/usr/local/sbin" "$root/usr/local/lib/wscompute" "$root/etc/wscompute"
 agent="$HERE/../inputs/vm-agent-linux-$ARCH"
-if [ -f "$agent" ]; then
+if [ "$ARCH" = arm64 ] || [ -f "$agent" ]; then
     (cd "$HERE/../inputs" && grep " vm-agent-linux-$ARCH\$" SHA256SUMS | sha256sum -c -)
     install -m 755 "$agent" "$root/usr/local/sbin/vm-agent"
 fi

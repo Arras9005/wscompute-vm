@@ -28,6 +28,10 @@ done
 # 两种都带上，没有对应设备的模块加载后不起作用。virtio_rng 给客机内核补随机数。
 mdir="$root/usr/lib/modules/$kver"
 want="virtio_pci virtio_blk virtio_console virtio_rng squashfs overlay ext4 qemu_fw_cfg vmw_vsock_virtio_transport"
+if [ "${ARCH:-amd64}" = arm64 ]; then
+    # Apple presents virtio devices over MMIO or PCI; direct-boot QEMU uses PCI.
+    want+=" virtio_mmio"
+fi
 declare -A seen=()
 order=()
 resolve() {
@@ -40,7 +44,7 @@ resolve() {
 for name in $want; do
     pat="/${name//_/[_-]}\\.ko(\\.(xz|zst|gz))?\$"
     if grep -qE "$pat" "$mdir/modules.builtin"; then echo "内建：$name"; continue; fi
-    rel=$(cut -d: -f1 "$mdir/modules.dep" | grep -m1 -E "$pat" || true)
+    rel=$(cut -d: -f1 "$mdir/modules.dep" | grep -E "$pat" || true)
     [ -n "$rel" ] || { echo "找不到模块 $name" >&2; exit 1; }
     resolve "$rel"
 done

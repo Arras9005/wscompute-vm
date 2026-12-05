@@ -22,6 +22,7 @@ if [ "$mode" = desktop ]; then
     busybox poweroff -f
     sleep 60
 fi
+say arch "$(uname -m)"
 say hostname "$(uname -n)"
 say ifaces "$(ls /sys/class/net | paste -sd, -)"
 say machine_id "$(cat /etc/machine-id)"
